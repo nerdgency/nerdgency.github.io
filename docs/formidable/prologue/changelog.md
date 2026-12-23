@@ -16,6 +16,21 @@ Every release and every change a site might notice, newest first. Formidable fol
 - **Minor releases** (1.x.0) add things without breaking anything.
 - **Nothing breaking** ships before 2.0.0, so any 1.x update is a matter of copying the files and running ExpressionEngine's update. See the [upgrade guide](./upgrade-guide.md).
 
+## 1.2.0 — 23 December 2026
+
+Adds a preview of workflow emails, and fixes one email's attachments being carried over to the next. Copy the new files over the old ones and run ExpressionEngine's update. Nothing in your templates needs to change.
+
+### Added
+
+- **Previewing workflow emails:** a **Preview** tab on the workflow editor shows the email as it would be sent with the settings as they are now, saved or not: who receives it and why, the subject, the message in its email theme and the plain text. Fill it with sample answers or a real submission. Warnings point out unfilled variables, an email nobody would receive, relative links and encrypted answers. See [Previewing an email](/docs/formidable/automation/workflows#previewing-an-email).
+- **Send a test:** sends the previewed email to your own address, and nobody else's.
+- **Email themes:** **Preview emails** on the Themes screen shows each of a theme's messages with sample answers. See [Email themes](/docs/formidable/displaying-forms/themes#previewing-an-email-theme).
+- **For developers:** [`formidable_workflow_email`](/docs/formidable/extending/hooks#formidable_workflow_email) has a sixth argument, `$preview`, which is true when a preview or test send composed the email. Extensions written for earlier versions keep working, but the hook now runs for previews too.
+
+### Fixed
+
+- **Workflow emails:** a request that sent more than one workflow email could attach the first email's files to the next. Attachments are now cleared between emails.
+
 ## 1.1.0 — 18 October 2026
 
 Adds capture-tag success messages and forms kept in code, and fixes the command line on ExpressionEngine 7.5. Copy the new files over the old ones and run ExpressionEngine's update. Nothing in your templates needs to change.

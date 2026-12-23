@@ -55,6 +55,25 @@ A **form field** recipient only sends to an address the field can safely resolve
 
 See [Email notifications](/docs/formidable/automation/email-notifications) for a worked example.
 
+### Previewing an email
+
+The **Preview** tab shows the email as it would be sent with the settings as they are now, saved or not: who receives it and why, the subject, any attachments, the message in its email theme at **Desktop** or **Phone** width, and the **Plain text** version. Choose **Refresh** after changing a setting. Webhook and connection workflows have no email to preview.
+
+Under **Answers**, choose what fills the message:
+
+- **Sample answers**, made up to suit the form's fields.
+- **The latest submission**, or another recent one. This needs the **View submissions** [permission](/docs/formidable/control-panel/permissions).
+
+Warnings point out what's easy to miss before an email goes out:
+
+- nobody would receive it;
+- it has no subject of its own, so the form's name is used;
+- a variable isn't filled in, because it's misspelled or its field was renamed or deleted;
+- a link or image has a relative address, which won't work in an inbox;
+- the message includes answers from encrypted fields, which leave the site in plain text.
+
+**Send a test to** your address sends the previewed email to you, marked `[Test]`, through the site's real mail settings. The workflow's own recipients don't receive it, and it isn't recorded in the workflow log. You can send five tests a minute.
+
 ## Call a webhook
 
 Posts the submission as JSON to a URL.

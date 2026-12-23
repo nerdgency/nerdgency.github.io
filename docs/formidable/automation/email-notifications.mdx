@@ -29,13 +29,18 @@ Add a recipient row for each address: a typed address, a member, or every member
   </Step>
   <Step title="Write the subject and choose the message">
 
-Leave **From** blank to use the site's webmaster address, or set your own. **Reply-to** is optional and takes a fixed address. The subject can include answers with `{field:HANDLE}`:
+Leave **From** blank to use the site's webmaster address, or set your own. **Reply-to** is optional: a fixed address, or an answer such as `{field:email}` so replies go to the visitor. The subject can include answers with `{field:HANDLE}`:
 
 ```text title="Subject"
 New enquiry from {field:first_name} {field:last_name}
 ```
 
 For the message, choose the email theme's **Submission** message, which lists every answer in a table, and keep **Use the email layout** on.
+
+  </Step>
+  <Step title="Preview it">
+
+Open the workflow's **Preview** tab to see the email filled with sample answers, who would receive it and anything to check first. To see it in your own inbox, choose **Send a test to** your address. See [Previewing an email](/docs/formidable/automation/workflows#previewing-an-email).
 
   </Step>
   <Step title="Test it">

@@ -207,6 +207,7 @@ public function formidable_workflow_email(
     $form,
     $submission,
     array $values,
+    bool $preview = false,
 ): array
 {
     $message['bcc'][] = 'archive@example.com';
@@ -214,6 +215,8 @@ public function formidable_workflow_email(
     return $message;
 }
 ```
+
+`$preview`, added in 1.2.0, is `true` when the workflow editor's [Preview tab](/docs/formidable/automation/workflows#previewing-an-email) or a test send composed the email. The submission may then be a stand-in with sample answers, so an extension that does more than change the email, such as logging it or calling an API, should skip that part.
 
 ### `formidable_webhook_payload`
 

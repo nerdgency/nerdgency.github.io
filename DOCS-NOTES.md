@@ -44,10 +44,10 @@ PHP examples (custom fieldtype, custom connection, webhook receiver) were linted
 1. **Dangling `aria-describedby`.** `FieldRenderer` adds `{handle}-instructions` to `{field_attributes}` whenever the field has instructions, even when the template never prints them. Custom markup that omits instructions references a missing id. The docs tell authors to print the instructions with that id.
 2. **API error wording.** `Actions/Api.php:65` builds "This caller may not submissions read." from the scope string. Shown as-is in the JSON API doc with a note.
 3. **`fields[].attributes` is `[]` when empty** in Form JSON (PHP empty array), while `templating.attributes` is `{}`. Clients should handle both.
-4. **Reply-to is not interpolated** in workflow emails (`WorkflowRunner::sendEmail`), unlike the subject. A "reply to the visitor" setup is not possible. Documented as a limitation.
+4. **Reply-to in workflow emails.** Resolved: it can include answers (`{field:email}`), like the subject, and only valid addresses are kept (`WorkflowRunner::composeEmail`).
 5. **Lang string drift:** `permissions.formidable_manage_registry_desc` says "templates"; the permission guards Themes.
 6. **The add-on's own docs have drifted** from the code. Examples: `tags/form.md` documents `js_honeypot=` (code reads `honeypot_js=`), `columns=` (code reads `template_columns=`, default 12 not 16), `{has_errors}`/`{errors}` (code: `{form_has_errors}`/`{form_errors}`), `{field_has_conditions}`, `{field_conditions}`, `{field_condition_attributes}` (code: `_show`/`_require` variants), `{form_uses_captcha}` (not published), `form:setting:submission_prefix` (code: `submission_name`). `templating-regions.md` uses `form="contact"` and "thirteen regions". `concepts.md` uses `label_attribute`. `channel-field.md` uses `columns=` and `template=`. `fieldtypes.mdx` lists the wrong encryptable fieldtypes. Run `node scripts/check-docs.mjs <path>` against that folder to find more.
-7. **Version.** Resolved: `FORMIDABLE_VERSION` is 1.1.0 (released 18 October 2026), and `sync:source` records it.
+7. **Version.** Resolved: `FORMIDABLE_VERSION` is 1.2.0 (dated 23 December 2026), and `sync:source` records it.
 
 ## Unresolved questions
 
