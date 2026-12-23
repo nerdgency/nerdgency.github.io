@@ -96,17 +96,30 @@ The **Builder | Overview** switch above the builder shows a map of the form: eve
 
 Duplicating needs the **Manage forms** permission.
 
+### Duplicating part of a form
+
+You can also copy one thing within a form:
+
+| | Where | The copy |
+| --- | --- | --- |
+| **A field** | **Duplicate field** on its ⋯ menu in the builder | Goes right after the original, with its settings, conditions and library link. Its handle ends in `_copy`. |
+| **A workflow** | The copy button on the **Workflows** tab | Starts switched off, so nobody gets the same email twice before you've changed it. |
+| **A submission action** | The copy button on the **Actions** tab | Starts switched off. Needs **Manage submission actions**. |
+
+Conditions, emails and templates that name the original field still use the original.
+
 ## Limits and access
 
-A form's **General** tab can close it automatically:
+A form's **General** tab can open and close it automatically:
 
 | Setting | Effect |
 | --- | --- |
-| **Accept submissions until** | After this date, the form shows its closed message instead of its fields. |
+| **Accept submissions from** | Before this date and time, in the site's time zone, the form shows a message instead of its fields. The message can include the date with `{form_opens_at}`. |
+| **Accept submissions until** | From this date and time, in the site's time zone, the form shows its closed message instead of its fields. A closing date set before 1.2.0, which had no time, closes the form as that day starts. |
 | **Maximum submissions** | Once this many submissions are stored, the form closes. |
 | **Members only** | Only logged-in members may fill it in, and guests see a message. Follows the site setting unless the form sets its own. |
 
-Each has its own message. The form is checked again when a submission arrives, so a page cached before the form closed can't sneak one through. Templates can place the message themselves with `{if form_closed}`. See [the form tag](/docs/formidable/reference/tags/form#closed-forms).
+Each has its own message. The form is checked again when a submission arrives, so a page cached before the form closed can't sneak one through. A page cached before the form opens keeps showing the message until the cache expires, so don't cache it past the opening time. Templates can place the message themselves with `{if form_closed}`. See [the form tag](/docs/formidable/reference/tags/form#closed-forms).
 
 ## Statuses
 

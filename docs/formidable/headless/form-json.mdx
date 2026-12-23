@@ -35,7 +35,7 @@ A form as data instead of markup: its pages and fields, their choices, the rules
 | Key | |
 | --- | --- |
 | `schema` | The document version. It changes only when a published key changes meaning or is removed. New keys may appear at any time. |
-| `form` | Id, handle, name, `open`, `closed_message`, `members_only`, `success_message`, `templating`, and `pages` with their sections, navigation labels and conditions. |
+| `form` | Id, handle, name, `open`, `closed_message`, `opens_at` (the opening date, or null), `members_only`, `success_message`, `templating`, and `pages` with their sections, navigation labels and conditions. |
 | `fields` | One entry per field in builder order: handle, label, fieldtype, whether it stores a value or several, hidden, required, instructions, default, page, section, width, `templating`, `attributes`, `options`, `rules` and `conditions`. |
 | `submit` | Where and how to submit: the API's submissions URL, the submit action URL, the signed `meta`, the session's `csrf_token`, the honeypot input names, and whether the form needs `multipart/form-data`. |
 

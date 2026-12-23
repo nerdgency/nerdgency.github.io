@@ -18,18 +18,26 @@ Every release and every change a site might notice, newest first. Formidable fol
 
 ## 1.2.0 — 23 December 2026
 
-Adds a preview of workflow emails, and fixes one email's attachments being carried over to the next. Copy the new files over the old ones and run ExpressionEngine's update. Nothing in your templates needs to change.
+Adds previews for workflows, a report for each form, opening dates and more ways to duplicate, and fixes one email's attachments being carried over to the next. Copy the new files over the old ones and run ExpressionEngine's update. Nothing in your templates needs to change.
 
 ### Added
 
 - **Previewing workflow emails:** a **Preview** tab on the workflow editor shows the email as it would be sent with the settings as they are now, saved or not: who receives it and why, the subject, the message in its email theme and the plain text. Fill it with sample answers or a real submission. Warnings point out unfilled variables, an email nobody would receive, relative links and encrypted answers. See [Previewing an email](/docs/formidable/automation/workflows#previewing-an-email).
 - **Send a test:** sends the previewed email to your own address, and nobody else's.
+- **Previewing webhooks:** the Preview tab shows where a webhook posts and the exact JSON it would send, without sending it. See [Previewing a webhook](/docs/formidable/automation/workflows#previewing-a-webhook).
+- **Previewing connections:** the Preview tab lists each value a connection would send, by the service's key, with the field it comes from. The service isn't contacted. See [Previewing a connection](/docs/formidable/automation/workflows#previewing-a-connection).
+- **Reports:** a **Report** tab on each form shows its submissions over time, by status, and how its workflows did. See [Reports](/docs/formidable/submissions/managing-submissions#reports).
+- **Duplicating:** copy a single field, workflow or submission action. A copied workflow or action starts switched off. See [Duplicating part of a form](/docs/formidable/building-forms/forms#duplicating-part-of-a-form).
+- **Would this run?** The Preview tab says whether any workflow would run for the sample answers or a real submission, and which conditions decide it. See [Would this run?](/docs/formidable/automation/workflows#would-this-run)
+- **Opening dates:** a form can start accepting submissions at a date and time, with its own message until then. See [Limits and access](/docs/formidable/building-forms/forms#limits-and-access). The form tag has `{form_not_yet_open}`, `{form_opens_at}` and `{form_opens_in}`, and [form JSON](/docs/formidable/headless/form-json) has `opens_at`.
+- **Closing dates have a time:** **Accept submissions until** takes a time as well as a date. Closing dates already set keep closing the form as that day starts.
 - **Email themes:** **Preview emails** on the Themes screen shows each of a theme's messages with sample answers. See [Email themes](/docs/formidable/displaying-forms/themes#previewing-an-email-theme).
-- **For developers:** [`formidable_workflow_email`](/docs/formidable/extending/hooks#formidable_workflow_email) has a sixth argument, `$preview`, which is true when a preview or test send composed the email. Extensions written for earlier versions keep working, but the hook now runs for previews too.
+- **For developers:** [`formidable_workflow_email`](/docs/formidable/extending/hooks#formidable_workflow_email), [`formidable_workflow_should_run`](/docs/formidable/extending/hooks#formidable_workflow_should_run), [`formidable_webhook_payload`](/docs/formidable/extending/hooks#formidable_webhook_payload) and [`formidable_connection_payload`](/docs/formidable/extending/hooks#formidable_connection_payload) have a new last argument, `$preview`, which is true for a preview or test send. Extensions written for earlier versions keep working, but these hooks now run for previews too.
 
 ### Fixed
 
 - **Workflow emails:** a request that sent more than one workflow email could attach the first email's files to the next. Attachments are now cleared between emails.
+- **Closing dates:** a form's closing date was read in each signed-in member's own time zone, so it closed at different moments for different members. It's now the site's time zone for everyone, as it already was for guests.
 
 ## 1.1.0 — 18 October 2026
 

@@ -47,7 +47,7 @@ Here's everything that happens between a visitor pressing **Submit** and seeing 
 1. **The page is rendered.** The form tag writes a signed, encrypted `_formidable_meta` value into the form. It records which form this is, where it was rendered, and any settings the tag overrode. The server trusts nothing in a submission that this signature doesn't cover.
 2. **The visitor submits.** On a page with conditions, pages or repeating sections, `formidable.js` shows and hides fields and moves between pages first. The server will decide all of that again.
 3. **Spam checks run:** the honeypots, the per-IP rate limit and duplicate detection. CAPTCHA, Turnstile and hCaptcha are fields, so they're checked with the rest of the answers.
-4. **The form must still be open.** A form past its closing date or submission limit, or a members-only form submitted by a guest, is refused, even from a page cached before it closed.
+4. **The form must still be open.** A form before its opening date, past its closing date or submission limit, or a members-only form submitted by a guest, is refused, even from a page cached before it closed.
 5. **Answers are validated** on the server. Fields hidden by conditions, or on pages and sections that were skipped, are left out and blanked.
 6. **If anything fails,** the visitor goes back to the form with the errors shown and their answers filled in.
 7. **Otherwise the submission is stored,** unless the form is set not to store submissions. Encrypted fields are encrypted before they're written.

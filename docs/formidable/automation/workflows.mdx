@@ -57,7 +57,7 @@ See [Email notifications](/docs/formidable/automation/email-notifications) for a
 
 ### Previewing an email
 
-The **Preview** tab shows the email as it would be sent with the settings as they are now, saved or not: who receives it and why, the subject, any attachments, the message in its email theme at **Desktop** or **Phone** width, and the **Plain text** version. Choose **Refresh** after changing a setting. Webhook and connection workflows have no email to preview.
+The **Preview** tab shows the email as it would be sent with the settings as they are now, saved or not: who receives it and why, the subject, any attachments, the message in its email theme at **Desktop** or **Phone** width, and the **Plain text** version. It updates by itself when you change a setting. Choose **Refresh** after changing something outside the workflow, such as the email theme's templates.
 
 Under **Answers**, choose what fills the message:
 
@@ -103,6 +103,12 @@ $payload = json_decode($body, true);
 // $payload['event'] is always present; the rest depends on "What to send".
 ```
 
+### Previewing a webhook
+
+The **Preview** tab shows where the webhook posts, whether it's signed, and the exact JSON it would send with the settings as they are now, saved or not. Nothing is posted. Choose the answers as for [an email](#previewing-an-email). Sample answers have no member, so any member details shown are your own.
+
+Warnings point out a missing URL, one that isn't `http://` or `https://`, one that sends the submission unencrypted, and answers from encrypted fields.
+
 ## Send to a connection
 
 Pushes the submission to a third-party service through a saved [connection](/docs/formidable/automation/connections): a mailing list or a CRM.
@@ -114,6 +120,22 @@ Pushes the submission to a third-party service through a saved [connection](/doc
 | **Mapping** | Which form field fills which of the provider's fields. |
 
 Map form fields to `email`, `name`, `first_name`, `last_name`, `phone` and `company`, and each provider translates them into its own field names, so one mapping works with any provider. Any other key is sent as that provider's own custom field, named exactly as the provider knows it.
+
+### Previewing a connection
+
+The **Preview** tab shows which service the workflow sends to, into what, and each value it would send, with the field it comes from. Nothing is sent, and the service isn't contacted. Each service then uses its own names for the common keys, such as `FNAME` for `first_name` in Mailchimp. After a real run, the [workflow log](/docs/formidable/automation/workflow-log) shows the exact request.
+
+Warnings point out a connection that's missing or switched off, nothing mapped, a mapped field that's no longer on the form, no valid email address for a service that needs one, and answers from encrypted fields.
+
+## Would this run?
+
+At the top of every workflow's **Preview** tab, **Would this run?** checks its conditions against the sample answers or the submission you choose. It lists each condition, whether it's met, and the answer it was asked about, so you can see which one stops a workflow.
+
+- A submission is checked as it is now. If it has changed since the event, the answer can differ from what happened then.
+- A condition on the previous status or the submission action uses a made-up one, because only the event itself has it. The tab says when that's the case.
+- A workflow that's switched off is still checked, with a reminder that it's off.
+
+For what happened on a real event, see the [workflow log](/docs/formidable/automation/workflow-log).
 
 ## Reading the results
 

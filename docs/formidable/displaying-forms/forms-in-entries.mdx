@@ -57,7 +57,7 @@ The field tag accepts the [form tag's parameters](/docs/formidable/reference/tag
 | --- | --- |
 | `{form:id}`, `{form:handle}`, `{form:name}` | The chosen form |
 
-As a pair, `{form}…{/form}` prints nothing when no form is chosen, and inside it `{form_id}`, `{form_handle}`, `{form_name}`, `{form_closed}` and the rendered `{form}` are available:
+As a pair, `{form}…{/form}` prints nothing when no form is chosen, and inside it `{form_id}`, `{form_handle}`, `{form_name}`, `{form_closed}`, `{form_not_yet_open}` and the rendered `{form}` are available:
 
 ```ee title="templates/default_site/events.group/entry.html"
 {form}

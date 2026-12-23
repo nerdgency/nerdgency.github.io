@@ -87,3 +87,16 @@ Fields with **Encrypt Stored Value** on (Advanced tab) are encrypted before they
 - [`{exp:formidable:submissions}`](/docs/formidable/reference/tags/submissions) lists submissions in a template, or one submission by its public handle.
 - [`submission_handle=`](/docs/formidable/reference/tags/form#submission-handle) on the form tag pre-fills a form from a stored submission, so a visitor can [edit their answers](/docs/formidable/submissions/front-end-editing).
 - The [JSON API](/docs/formidable/headless/json-api) lists and reads submissions, and creates new ones.
+
+## Reports
+
+A form's **Report** tab shows how it has been doing over the last 7 days, 30 days, 12 weeks or 12 months:
+
+- **Submissions** in the period, compared with the period before, beside the all-time total, unfinished drafts and spam caught.
+- **Submissions over time**, per day, week or month in the site's time zone. Point at a bar for its number, or choose **Show as a table**.
+- **By status**: the status the period's submissions have now.
+- **Workflow runs**: how many of each workflow's runs succeeded, failed or were skipped, from the [workflow log](/docs/formidable/automation/workflow-log). The log keeps 30 days unless you change `formidable_workflow_log_days`, so longer periods may not count every run. The tab says when that's the case.
+
+Drafts and spam aren't counted as submissions, and deleted submissions are no longer counted.
+
+The tab needs the **View submissions** [permission](/docs/formidable/control-panel/permissions), and the workflow figures need **View workflow log** too.

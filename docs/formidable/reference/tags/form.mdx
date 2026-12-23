@@ -498,7 +498,7 @@ A form shows its success state once, on the next page load after a successful su
 
 ## Closed forms
 
-A form past its closing date or submission limit, or a members-only form shown to a guest, renders its message instead of its fields. To place the message inside your own markup, mention `form_closed` in the tag body:
+A form before its opening date, past its closing date or submission limit, or a members-only form shown to a guest, renders its message instead of its fields. To place the message inside your own markup, mention `form_closed` in the tag body:
 
 ```ee title="templates/default_site/contact.group/index.html"
 {exp:formidable:form form_handle="contact_us"}
@@ -511,8 +511,11 @@ A form past its closing date or submission limit, or a members-only form shown t
 | Variable | |
 | --- | --- |
 | `{form_closed}` | True when the form is closed |
-| `{form_closed_reason}` | `date`, `maximum` or `members` |
+| `{form_closed_reason}` | `not_open`, `date`, `maximum` or `members` |
 | `{form_closed_message}` | The message for that reason |
+| `{form_not_yet_open}` | True when it's closed because its opening date hasn't come |
+| `{form_opens_at}` | The opening date and time, in the site's time zone. Takes `format=`: `{form_opens_at format="%l %j %F at %g:%i%a"}` |
+| `{form_opens_in}` | Seconds until it opens, for a countdown |
 
 ## The `:bag` modifier
 

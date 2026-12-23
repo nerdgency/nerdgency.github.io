@@ -60,7 +60,7 @@ Check whether a `<form>` element is in the page source.
 
 - **No `<form>`:** the tag stopped early. `debug="on"` says why. If it says nothing, suspect a cached page.
 - **A `<form>` with nothing inside:** read the comment inside it.
-- **A closed form:** a form past its closing date or submission limit, or a members-only form shown to a guest, renders its message instead of its fields. See [Limits and access](/docs/formidable/building-forms/forms#limits-and-access).
+- **A closed form:** a form before its opening date, past its closing date or submission limit, or a members-only form shown to a guest, renders its message instead of its fields. See [Limits and access](/docs/formidable/building-forms/forms#limits-and-access).
 
 ### A class or attribute never appears
 

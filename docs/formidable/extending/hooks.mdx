@@ -193,8 +193,11 @@ public function formidable_workflow_should_run(
     $form,
     $submission,
     array $values,
+    bool $preview = false,
 ): bool
 ```
+
+`$preview`, added in 1.2.0, is `true` when the workflow editor asks [Would this run?](/docs/formidable/automation/workflows#would-this-run)
 
 ### `formidable_workflow_email`
 
@@ -223,8 +226,16 @@ public function formidable_workflow_email(
 **Filter.** A webhook's body, before it is encoded and signed.
 
 ```php title="system/user/addons/my_addon/ext.my_addon.php"
-public function formidable_webhook_payload(array $body, $workflow, $form, $submission): array
+public function formidable_webhook_payload(
+    array $body,
+    $workflow,
+    $form,
+    $submission,
+    bool $preview = false,
+): array
 ```
+
+`$preview`, added in 1.2.0, is `true` when the workflow editor's [Preview tab](/docs/formidable/automation/workflows#previewing-a-webhook) composed the body, and nothing is sent.
 
 ### `formidable_connection_payload`
 
@@ -236,8 +247,11 @@ public function formidable_connection_payload(
     $workflow,
     $connection,
     array $values,
+    bool $preview = false,
 ): array
 ```
+
+`$preview`, added in 1.2.0, is `true` when the workflow editor's [Preview tab](/docs/formidable/automation/workflows#previewing-a-connection) composed the values, and nothing is sent.
 
 ### `formidable_workflow_complete`
 
