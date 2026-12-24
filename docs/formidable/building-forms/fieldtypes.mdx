@@ -40,9 +40,19 @@ Several lines of text, for messages and comments.
 
 An email address. New Email fields arrive with the `email` rule, which is what rejects an invalid address on the server; the input's `type="email"` is only a hint to the browser. Turn on **Allow as Workflow Recipient** to let a workflow email the address, for a "send me a copy" box.
 
+To catch typing mistakes, turn on **Ask for It Twice** on the **Confirmation** tab. Visitors type it again in a second box, and the form is refused if the two differ. Only the first is stored.
+
 ### Telephone {#tel}
 
 A phone number, with `type="tel"` so phones show their number pad. Formats vary too much around the world for Formidable to impose one; add a `startsWith` or pattern rule if yours needs it.
+
+Turn on **International Numbers** on the **Phone Number** tab to add a list of countries beside it:
+
+- Visitors pick a country and type the number as they would at home, or type it in full with a `+`.
+- The number is checked against that country's numbering rules. That shows it could exist, not that somebody has it.
+- It's stored in full, such as `+14165550123`, which is what text message and CRM services expect.
+
+**Starting Country** is the one chosen until the visitor picks another. Numbers stored before you turned it on don't change.
 
 ### URL {#url}
 
@@ -51,6 +61,8 @@ A web address. Pair it with the `url` rule to require a valid one.
 ### Password {#password}
 
 Masks what's typed, but only on screen. Turn on **Encrypt Stored Value** (Advanced tab, when creating the field) when the answer is sensitive.
+
+It can be asked for twice, like Email.
 
 ### Number {#number}
 
@@ -139,6 +151,22 @@ A calendar date: `2026-10-12`.
 
 A date and a time together: `2026-10-12T14:30`.
 
+### Date Range {#date_range}
+
+A start and an end date, for a booking, a leave request or an event. Visitors get two date boxes, and the end can't be before the start.
+
+| Setting (**Date Range** tab) | What it does |
+| --- | --- |
+| **Earliest Date**, **Latest Date** | The first day it can start and the last day it can end. A date such as `2026-07-01`, `today`, or so long from today: `+2 weeks`, `-3 days`. Today is the site's. |
+| **Shortest**, **Longest** | How many days, counting both the first and the last. One night away is 2 days. |
+| **Start date Label**, **End date Label** | Other words for the boxes, such as *Arrive* and *Leave*. |
+
+The browser offers only dates that fit, and the server checks all of it again. Someone who fills in one date is asked for the other, whether or not the field is required.
+
+The answer is stored as `2026-07-01 to 2026-07-05`. In an email, `{field:HANDLE:start}` and `{field:HANDLE:end}` are the dates and `{field:HANDLE:days}` is how many days there are.
+
+A Date Range can't go in a repeating section, and a [Computed](#computed) field can't use its dates.
+
 ### Time {#time}
 
 A time of day: `14:30`.
@@ -193,6 +221,18 @@ Several statements answered on the same scale, a Likert grid: "The staff were fr
 
 Each answer is stored as `Statement: Choice`, so the field's answer is a list such as `Staff: Agree; Room: Neutral`. Exports, conditions and filters read it like a Checkboxes answer, and a condition can ask for *Matrix is any of "Room: Strongly disagree"*. **Required** means every statement has to be answered. Turn on **Offer "no answer"** to add a last column, set apart from the scale, for a statement the visitor would rather not rate. Its label is yours to change (*No answer* unless you do). It's stored like any choice, such as `Staff: No answer`, and it counts as answered when the field is required. On a phone, each statement stacks with its choices under it. On a submission's page in the control panel, the answer is the same table, with an **Unanswered** column to clear a statement. A matrix can't go in a repeating section.
 
+### Ranking {#ranking}
+
+Choices to put in order of preference. Visitors drag them, or move them with the buttons beside each one, which also work from a keyboard. Without JavaScript there's a dropdown for each position.
+
+The **Options** tab has the choices, from [any source](#where-choices-come-from), and **How Many to Rank**: leave it blank to rank them all, or enter `3` to ask for a top three.
+
+Nothing counts as ranked until the visitor moves a choice or selects **Keep this order**, so skipping the question doesn't look like an answer. **Required** means every position has to be filled.
+
+The answer is a list, best first, such as `Beans, Apples, Carrots`. A form's [Report tab](/docs/formidable/submissions/managing-submissions#reports) shows each choice's average position, how often it was put first and how many people ranked it. Conditions and filters can ask whether a choice was ranked, but not where.
+
+A Ranking can't go in a repeating section.
+
 ### Where choices come from
 
 | Source | Choices are |
@@ -218,6 +258,12 @@ Two separate fields can work as a pair: pick a country, and a second dropdown of
 While the visitor fills in the form, the choices that don't fit are hidden, and a choice that stops fitting is cleared. Until the first field is answered, only the choices with no parent are offered. On submit, a value that doesn't belong to the other field's answer fails validation.
 
 The two fields stay ordinary fields: each has its own label, required setting, conditions and column in exports. A field can depend on one that itself depends on a third, such as region → country → state.
+
+### Offering "Other" {#offering-other}
+
+Select, Checkboxes and Radio Buttons can end with an **Other** choice that asks the visitor to write their answer in. Turn on **Offer "Other"** on the **Options** tab, and change what it's called if you like.
+
+What they write is stored as the answer, so it reads the same in listings, exports, emails and connections. Because of that, a condition can't ask whether Other was chosen, only what was written.
 
 ## Special
 

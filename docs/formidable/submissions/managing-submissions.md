@@ -96,6 +96,7 @@ A form's **Report** tab shows how it has been doing over the last 7 days, 30 day
 - **Submissions over time**, per day, week or month in the site's time zone. Point at a bar for its number, or choose **Show as a table**.
 - **By status**: the status the period's submissions have now.
 - **Workflow runs**: how many of each workflow's runs succeeded, failed or were skipped, from the [workflow log](/docs/formidable/automation/workflow-log). The log keeps 30 days unless you change `formidable_workflow_log_days`, so longer periods may not count every run. The tab says when that's the case.
+- **Rankings:** for each [Ranking](/docs/formidable/building-forms/fieldtypes#ranking) field, every choice's average position, how often it was put first and how many people ranked it, most preferred first. Worked out from the newest 5,000 submissions in the period.
 
 Drafts and spam aren't counted as submissions, and deleted submissions are no longer counted.
 

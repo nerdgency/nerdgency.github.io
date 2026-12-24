@@ -40,6 +40,11 @@ Adds previews for workflows, a report for each form, security checks, an access 
 
 - **Stronger encryption:** connection credentials, the workflow log and submission activity are now signed as well as encrypted, as encrypted answers already were, so an altered value is refused instead of misread. What's already stored keeps working. To upgrade it all at once, run **Upgrade encrypted answers** on [Utilities](/docs/formidable/control-panel/utilities). If you later go back to 1.1, connection credentials saved or upgraded in 1.2 have to be entered again.
 - **Deleting old submissions:** a form, or the whole site, can delete submissions after a number of days, with their files. Off by default. See [Deleting old submissions](/docs/formidable/submissions/managing-submissions#deleting-old-submissions).
+- **Date Range fieldtype:** a start and an end date in one field, with an earliest and latest date and a shortest and longest length. See [Date Range](/docs/formidable/building-forms/fieldtypes#date_range).
+- **Ranking fieldtype:** visitors put choices in order, and the Report tab shows how each one did. See [Ranking](/docs/formidable/building-forms/fieldtypes#ranking).
+- **"Other, please specify":** Select, Radio Buttons and Checkboxes can offer a last choice with a box to write the answer in. See [Offering "Other"](/docs/formidable/building-forms/fieldtypes#offering-other).
+- **Ask for it twice:** an Email or Password can have a second box, and the form is refused if the two differ. See [Email](/docs/formidable/building-forms/fieldtypes#email).
+- **International phone numbers:** a Telephone can have a country to choose, check the number could exist there, and store it in full. See [Telephone](/docs/formidable/building-forms/fieldtypes#tel).
 - **Encrypted uploads:** a File field can encrypt what it receives before it reaches the upload directory. See [Encrypted uploads](/docs/formidable/building-forms/fields#encrypted-uploads).
 - **Sealed forms:** give a form a public key, and its encrypted answers can only be read with the private key you keep. See [Sealed forms](/docs/formidable/submissions/sealed-forms).
 - **One person's data:** find, export and erase the submissions of one person, by email address or member. See [One person's data](/docs/formidable/submissions/managing-submissions#one-persons-data).
@@ -49,6 +54,11 @@ Adds previews for workflows, a report for each form, security checks, an access 
 
 ### Fixed
 
+- **Security, Name and Address fields:** when a form came back with errors, or a submission was edited in a template, an answer holding both kinds of quote could add attributes to its input, and one holding an ExpressionEngine tag reached the template parser. Both are now escaped, as other fields' answers already were.
+- **Choices in repeating sections:** Radio Buttons, Checkboxes, Rating, Scale and Image Choice posted every row under one name, so their answers were lost. If you write their inputs yourself in a repeating section, name them with the new `{field_input_name}`.
+- **Repeating rows:** editing a submission cleared a row's answer that was no longer one of the field's choices.
+- **Computed fields:** a calculation that couldn't be saved gave no reason and left **Save** disabled. The message now says what's wrong.
+- **Conditions on Name and Address fields:** the browser didn't see their answers, so a field that depended on one only showed or hid correctly once the form was sent.
 - Editing a form with a stored upload printed `{field_files}` before the file and left out the note above it.
 - **Workflow emails:** a request that sent more than one workflow email could attach the first email's files to the next. Attachments are now cleared between emails.
 - **Image uploads:** a file sent to an upload directory that only accepts images could pass the form's checks and then be turned away by ExpressionEngine as it was saved, so the visitor saw a thank-you while the file was quietly dropped. Formidable now runs the same image check while validating, so the file is refused with a message instead. Ordinary images are unaffected.

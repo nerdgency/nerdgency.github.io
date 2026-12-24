@@ -346,6 +346,7 @@ Loops over every field that renders in the layout, in builder order (page, then 
 | --- | --- |
 | `{field_template}` | The field rendered in full by the theme: its `_field` shell around its `_control` |
 | `{field_id}`, `{field_handle}`, `{field_name}` | The field's id, handle (also its default `id` and `name`), and label text |
+| `{field_input_name}` | What the field's input is called: its handle, or `qty[2]` for a row of a repeating section. Add `[]` for a field with several answers |
 | `{field_type}`, `{field_group}` | The fieldtype's handle (`email`) and its group's (`inputs`) |
 | `{field_label}` | A complete `<label>` bound to the input |
 | `{field_instructions}` | The instructions as plain text |
