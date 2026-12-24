@@ -511,7 +511,7 @@ A form before its opening date, past its closing date or submission limit, or a 
 | Variable | |
 | --- | --- |
 | `{form_closed}` | True when the form is closed |
-| `{form_closed_reason}` | `not_open`, `date`, `maximum` or `members` |
+| `{form_closed_reason}` | `not_open`, `date`, `maximum`, `members` or `sealed` (a submission with [sealed answers](/docs/formidable/submissions/sealed-forms), which can't be edited) |
 | `{form_closed_message}` | The message for that reason |
 | `{form_not_yet_open}` | True when it's closed because its opening date hasn't come |
 | `{form_opens_at}` | The opening date and time, in the site's time zone. Takes `format=`: `{form_opens_at format="%l %j %F at %g:%i%a"}` |

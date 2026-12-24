@@ -64,7 +64,20 @@ The same variables are filled in for the form's JSON (`output="json"`) and the [
 
 Turn on **Encrypt Stored Value** on the **Advanced** tab to encrypt a field's answer before it's stored. It's decrypted only where it's displayed: the submission's page, exports, workflows and the `{exp:formidable:submissions}` tag. The submissions listing never decrypts answers, so a glance at the list can't disclose them in bulk.
 
-Encryption is chosen when the field is **created** and can't be changed afterwards. Answers stored before the switch would still be in the clear, and turning it on later would suggest otherwise. [Fieldtypes](./fieldtypes.mdx#which-fields-can-be-encrypted) lists the fieldtypes that can be encrypted.
+You can turn encryption on at any time, not only when the field is created. Switching it on encrypts every answer already stored for the field, not just new ones, so the whole column is protected. It can't be turned off again, because the stored answers would then be unreadable. [Fieldtypes](./fieldtypes.mdx#which-fields-can-be-encrypted) lists the fieldtypes that can be encrypted.
+
+### Encrypted uploads
+
+**Encrypt Stored Value** doesn't apply to files. For those, turn on **Encrypt Uploaded Files** on a File field's **File** tab. Each upload is encrypted before it reaches the upload directory, so having its address, or a copy of the folder, is no use to anyone.
+
+- **In the control panel**, files open from the submission's page, for members with **View encrypted answers**. Each time is on the [access log](/docs/formidable/submissions/spam-and-security#the-access-log).
+- **In templates**, a file's `{url}` is a link that works for an hour. Anyone who can see the page can use it, so don't cache a page that shows one. Images can't be resized with `:resize` and the like.
+- **In email**, attached files arrive as normal, readable files.
+- **In ExpressionEngine's file manager**, they're listed under the visitor's file name but can't be previewed or edited there.
+
+For files uploaded before you turned it on, run **Utilities › Encrypt existing files**. Any link to those files from elsewhere stops working.
+
+You can turn it off again. Files already encrypted stay that way and still open. File names aren't encrypted, and neither are files staff add with the file picker.
 
 ## Storage casting
 

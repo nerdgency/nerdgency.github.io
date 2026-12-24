@@ -18,7 +18,7 @@ Every release and every change a site might notice, newest first. Formidable fol
 
 ## 1.2.0 — 23 December 2026
 
-Adds previews for workflows, a report for each form, opening dates and more ways to duplicate, and fixes one email's attachments being carried over to the next. Copy the new files over the old ones and run ExpressionEngine's update. Nothing in your templates needs to change.
+Adds previews for workflows, a report for each form, security checks, an access log, opening dates and more ways to duplicate, and fixes one email's attachments being carried over to the next. Copy the new files over the old ones and run ExpressionEngine's update. Nothing in your templates needs to change.
 
 ### Added
 
@@ -29,14 +29,29 @@ Adds previews for workflows, a report for each form, opening dates and more ways
 - **Reports:** a **Report** tab on each form shows its submissions over time, by status, and how its workflows did. See [Reports](/docs/formidable/submissions/managing-submissions#reports).
 - **Duplicating:** copy a single field, workflow or submission action. A copied workflow or action starts switched off. See [Duplicating part of a form](/docs/formidable/building-forms/forms#duplicating-part-of-a-form).
 - **Would this run?** The Preview tab says whether any workflow would run for the sample answers or a real submission, and which conditions decide it. See [Would this run?](/docs/formidable/automation/workflows#would-this-run)
+- **Security checks:** the [health checks](/docs/formidable/control-panel/configuration#health-checks) now also look at how well your site protects what people send: the encryption key, https, spam protection, sensitive fields that aren't encrypted, encrypted answers sent by email, and upload folders.
+- **Access log:** who opened, exported or read through the API the submissions of any form with an encrypted field, and when. See [The access log](/docs/formidable/submissions/spam-and-security#the-access-log). It needs the new [**View access log**](/docs/formidable/control-panel/permissions) permission, which only Super Admins have until you grant it.
 - **Opening dates:** a form can start accepting submissions at a date and time, with its own message until then. See [Limits and access](/docs/formidable/building-forms/forms#limits-and-access). The form tag has `{form_not_yet_open}`, `{form_opens_at}` and `{form_opens_in}`, and [form JSON](/docs/formidable/headless/form-json) has `opens_at`.
 - **Closing dates have a time:** **Accept submissions until** takes a time as well as a date. Closing dates already set keep closing the form as that day starts.
 - **Email themes:** **Preview emails** on the Themes screen shows each of a theme's messages with sample answers. See [Email themes](/docs/formidable/displaying-forms/themes#previewing-an-email-theme).
 - **For developers:** [`formidable_workflow_email`](/docs/formidable/extending/hooks#formidable_workflow_email), [`formidable_workflow_should_run`](/docs/formidable/extending/hooks#formidable_workflow_should_run), [`formidable_webhook_payload`](/docs/formidable/extending/hooks#formidable_webhook_payload) and [`formidable_connection_payload`](/docs/formidable/extending/hooks#formidable_connection_payload) have a new last argument, `$preview`, which is true for a preview or test send. Extensions written for earlier versions keep working, but these hooks now run for previews too.
 
+### Changed
+
+- **Stronger encryption:** connection credentials, the workflow log and submission activity are now signed as well as encrypted, as encrypted answers already were, so an altered value is refused instead of misread. What's already stored keeps working. To upgrade it all at once, run **Upgrade encrypted answers** on [Utilities](/docs/formidable/control-panel/utilities). If you later go back to 1.1, connection credentials saved or upgraded in 1.2 have to be entered again.
+- **Deleting old submissions:** a form, or the whole site, can delete submissions after a number of days, with their files. Off by default. See [Deleting old submissions](/docs/formidable/submissions/managing-submissions#deleting-old-submissions).
+- **Encrypted uploads:** a File field can encrypt what it receives before it reaches the upload directory. See [Encrypted uploads](/docs/formidable/building-forms/fields#encrypted-uploads).
+- **Sealed forms:** give a form a public key, and its encrypted answers can only be read with the private key you keep. See [Sealed forms](/docs/formidable/submissions/sealed-forms).
+- **One person's data:** find, export and erase the submissions of one person, by email address or member. See [One person's data](/docs/formidable/submissions/managing-submissions#one-persons-data).
+- **View encrypted answers permission:** a new permission controls who sees the decrypted answers of encrypted fields, in the control panel, exports and the API. Without it, submissions still open, but those answers are masked. Updating grants it to every role with **View submissions** or **Manage submissions**. See [Permissions](/docs/formidable/control-panel/permissions).
+- **Encrypt a field after the fact:** a field's **Encrypt Stored Value** can now be turned on at any time, not only when the field is created. Turning it on encrypts every answer already stored for that field. It still can't be turned off. See [Encryption](/docs/formidable/building-forms/fields#encryption).
+- **Your own encryption key, and key rotation:** Formidable can now use its own encryption key instead of ExpressionEngine's. Set `$config['formidable_encryption_key']` to key your form data separately, or leave it unset to use ExpressionEngine's key as before. To rotate, set a new key, keep the old one in `$config['formidable_encryption_keys']`, run the new **Re-encrypt under the current key** command, then drop the old key. See [Encryption keys](/docs/formidable/submissions/spam-and-security#encryption-keys). Values written by earlier versions still read.
+
 ### Fixed
 
+- Editing a form with a stored upload printed `{field_files}` before the file and left out the note above it.
 - **Workflow emails:** a request that sent more than one workflow email could attach the first email's files to the next. Attachments are now cleared between emails.
+- **Image uploads:** a file sent to an upload directory that only accepts images could pass the form's checks and then be turned away by ExpressionEngine as it was saved, so the visitor saw a thank-you while the file was quietly dropped. Formidable now runs the same image check while validating, so the file is refused with a message instead. Ordinary images are unaffected.
 - **Closing dates:** a form's closing date was read in each signed-in member's own time zone, so it closed at different moments for different members. It's now the site's time zone for everyone, as it already was for guests.
 
 ## 1.1.0 — 18 October 2026

@@ -199,8 +199,10 @@
     "enable_storage",
     "members_only",
     "members_only_message",
+    "retention_days",
     "return",
     "return_on_error",
+    "sealing_key",
     "show_instructions",
     "store_submission_data",
     "submission_name",
@@ -686,16 +688,23 @@
     }
   ],
   "commands": [
+    "formidable:answers:seal",
     "formidable:capture-status",
     "formidable:connections:test",
     "formidable:drafts:prune",
     "formidable:drafts:remind",
+    "formidable:files:encrypt",
     "formidable:form:export",
     "formidable:form:import",
     "formidable:forms",
+    "formidable:person:erase",
+    "formidable:person:export",
+    "formidable:person:find",
     "formidable:recalculate",
+    "formidable:rotate-key",
     "formidable:seal-encrypted",
     "formidable:submissions",
+    "formidable:submissions:prune",
     "formidable:sync-fieldtypes",
     "formidable:theme:classes",
     "formidable:theme:copy",
@@ -703,6 +712,14 @@
     "formidable:workflows:work"
   ],
   "configKeys": [
+    {
+      "key": "formidable_access_log",
+      "default": "'y'"
+    },
+    {
+      "key": "formidable_access_log_days",
+      "default": "365"
+    },
     {
       "key": "formidable_api",
       "default": "'y'"
@@ -726,6 +743,14 @@
     {
       "key": "formidable_duplicate_window",
       "default": "30"
+    },
+    {
+      "key": "formidable_encryption_key",
+      "default": null
+    },
+    {
+      "key": "formidable_encryption_keys",
+      "default": null
     },
     {
       "key": "formidable_fieldtypes",

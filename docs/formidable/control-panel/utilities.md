@@ -46,11 +46,18 @@ Every one of Formidable's [command-line commands](/docs/formidable/reference/com
 | | Delete expired drafts | `formidable:drafts:prune` |
 | | Send draft reminders | `formidable:drafts:remind` |
 | | Upgrade encrypted answers | `formidable:seal-encrypted` |
+| **Privacy** | Find one person's submissions | `formidable:person:find` |
+| | Export one person's submissions | `formidable:person:export` |
+| | Erase one person's submissions | `formidable:person:erase` |
+| | Delete old submissions | `formidable:submissions:prune` |
+| | Encrypt existing files | `formidable:files:encrypt` |
+| | Seal existing answers | `formidable:answers:seal` |
 | **Workflows** | Run queued workflows | `formidable:workflows:work` |
 | **Themes** | Show where theme parts come from | `formidable:theme:status` |
 | | Copy a theme into a template group | `formidable:theme:copy` |
 | | Write classes for a CSS build | `formidable:theme:classes` |
 | **Registry** | Add missing fieldtypes | `formidable:sync-fieldtypes` |
+| | Re-encrypt under the current key | `formidable:rotate-key` |
 
 Commands are listed one per row, with their name, a short description and badges: **Changes data**, **Runs in the queue**, and how many options they take. Open a row to fill in any options and choose **Run**. The output appears at the top of the page, exactly as the command line would print it. Each open row also shows its command-line equivalent, so you can move a job to cron later, and the permissions it needs.
 

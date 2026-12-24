@@ -41,8 +41,58 @@ These need no configuration.
 - **Encrypted fields** are encrypted before they are stored, and decrypted only where they are displayed.
 - **Failed uploads are held briefly.** When a submission with uploads fails validation, the files are held for 15 minutes so the visitor need not choose them again, then discarded (`$config['formidable_upload_quarantine_ttl']`).
 - **Answers are escaped on output.** `{exp:formidable:submissions}` HTML-escapes every answer and encodes `{` and `}`, so a stored `{exp:…}` tag can never run in your template.
-- **The workflow log is encrypted at rest**, because it holds copies of answers.
+- **The workflow log, submission activity and connection credentials are encrypted at rest** too, because they hold copies of answers or passwords.
+- **Encrypted values are signed.** One altered in the database is refused instead of being misread. Values stored by an earlier version have no signature but still work; **Upgrade encrypted answers** on [Utilities](/docs/formidable/control-panel/utilities) signs them.
 - **API keys are stored as hashes.** A key is shown once, when it is issued.
+
+### Encryption keys
+
+By default everything is encrypted with ExpressionEngine's own `encryption_key`, from `system/user/config/config.php`. Back it up somewhere other than the database's backups: without it, encrypted answers can't be read, and anyone with both can read them.
+
+To key Formidable's data separately from the rest of ExpressionEngine — so that changing `encryption_key` doesn't make your form answers unreadable — set your own:
+
+```php title="system/user/config/config.php"
+$config['formidable_encryption_key'] = 'a long random string';
+```
+
+Leave it unset and Formidable uses `encryption_key`, exactly as before.
+
+**Rotating the key.** Every encrypted value records which key it was written with, so you can change keys without losing anything:
+
+1. Put a new value in `formidable_encryption_key`, and keep the previous one so stored data still reads:
+   ```php
+   $config['formidable_encryption_key']  = 'the new key';
+   $config['formidable_encryption_keys'] = ['the old key'];
+   ```
+2. Run **Formidable › Utilities › Re-encrypt under the current key** (or `php eecli.php formidable:rotate-key`). It rewrites answers, credentials, the workflow log and activity under the new key, and is safe to run again.
+3. Once it reports nothing left to move, remove the old key from `formidable_encryption_keys`.
+
+### Answers only you can read
+
+Encrypted answers can be read by the site, since it has the key. To keep them from the site too, give the form a [Sealing Key](/docs/formidable/submissions/sealed-forms).
+
+## Checking your site
+
+**Formidable › Configuration** checks your site's security along with its [health](/docs/formidable/control-panel/configuration#health-checks): fields that look sensitive but aren't encrypted, encrypted answers going out by email, forms with no spam protection, and more. It names each form and field to look at.
+
+## The access log
+
+When a form has at least one encrypted field, Formidable records who reads its submissions. **Formidable › Access Log** lists, newest first:
+
+| What | When it's recorded |
+| --- | --- |
+| **Opened a submission** | Someone opens a submission in the control panel. |
+| **Exported** | An export includes an encrypted field. The number of submissions is filled in when the export finishes, so one cancelled partway shows 0. |
+| **Opened a workflow run** | Someone opens a run in the [workflow log](/docs/formidable/automation/workflow-log), which holds copies of answers. |
+| **Previewed a workflow** | A workflow's **Preview** tab is filled with a real submission. |
+| **Opened a file** | Someone opens an [encrypted upload](/docs/formidable/building-forms/fields#encrypted-uploads) from a submission. |
+| **Read through the API** | Submissions are read with an API key or by a member with **View submissions**. |
+
+Each row has the member or API key, the form, the submission, how many submissions were read and the IP address. The answers themselves are never recorded. Opening the same submission again within ten minutes doesn't add another row.
+
+A page of yours that shows answers with `{exp:formidable:submissions}` isn't recorded, and neither is a member reading their own submissions through the API.
+
+Seeing the decrypted answers of encrypted fields needs the **View encrypted answers** [permission](/docs/formidable/control-panel/permissions); without it, a member who can read submissions sees those answers masked in the control panel, exports and the API. Seeing the log needs the **View access log** permission. Rows are kept for 365 days. Change that with `$config['formidable_access_log_days']`, where `0` keeps them forever, or switch the log off with `$config['formidable_access_log'] = 'n'`. If your privacy policy covers staff activity, the log is worth a mention in it.
 
 ## Things to be careful with
 

@@ -100,3 +100,34 @@ A form's **Report** tab shows how it has been doing over the last 7 days, 30 day
 Drafts and spam aren't counted as submissions, and deleted submissions are no longer counted.
 
 The tab needs the **View submissions** [permission](/docs/formidable/control-panel/permissions), and the workflow figures need **View workflow log** too.
+
+## Deleting old submissions
+
+To keep submissions only as long as you need them, set **Delete Submissions After (Days)** on a form's **General** tab, or for the whole site in **Configuration › Forms**. A form's own setting wins, `0` keeps that form's submissions forever, and by default nothing is deleted.
+
+Submissions past that age are deleted for good, along with the files uploaded to them and their entries in the [workflow log](/docs/formidable/automation/workflow-log). Deleting is done by a command, so run it daily from cron:
+
+```bash
+php system/ee/eecli.php formidable:submissions:prune
+```
+
+Add `--dry-run` to see how many would go. If submissions become overdue because it isn't running, the [health checks](/docs/formidable/control-panel/configuration#health-checks) say so. Unfinished drafts have [their own expiry](/docs/formidable/submissions/save-and-resume).
+
+Deleting submissions lowers the form's count, so a form that closed at its submission limit can open again.
+
+## One person's data
+
+When someone asks what you hold about them, or asks you to delete it, use the **Privacy** commands on **Formidable › Utilities**, or the [command line](/docs/formidable/reference/command-line). Give an email address, a member ID or both. They find submissions, drafts included, that:
+
+- the member sent while signed in, including the member with that email address
+- have the address in an email field, even an encrypted one
+
+1. **Find** lists them and says why each matched. Check the list: an address can be in a submission somebody else sent, such as a referral.
+2. **Export** prints them as JSON with their answers, to pass on.
+3. **Erase** lists them again. Tick **Erase them now** to delete them with their files and workflow log entries. To erase only some, give their submission numbers.
+
+Erasing can't be undone. It doesn't reach emails already sent, other services your workflows sent answers to, your backups, or a form with no email field that was filled in by a guest. A file is left in the file manager if it wasn't uploaded with the submission, and the result says how many were.
+
+An address in a [sealed answer](/docs/formidable/submissions/sealed-forms) can't be found either. The commands say which forms that applies to. Open an export of those forms with your private key to search it, then erase by submission number from the submissions list.
+
+These commands need **Manage submissions**, **View encrypted answers** and **Run commands**.
