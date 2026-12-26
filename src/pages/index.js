@@ -27,6 +27,13 @@ const hero = `{exp:formidable:form form_handle="contact"}`;
 // the weight of its full hero image.
 const posts = [
   {
+    to: '/blog/formidable-1-2',
+    meta: 'Release · Formidable · 26 December 2026',
+    title: 'Formidable 1.2: better locks, and a few new fields',
+    body: 'Seal answers so only you can read them, encrypt uploads, see who has been looking, and preview an email before it goes out.',
+    image: '/img/blog/formidable-1-2-social.png',
+  },
+  {
     to: '/blog/introducing-vitesse-1-0',
     meta: 'Release · Vitesse · 18 October 2026',
     title: 'Introducing Vitesse: Vite for ExpressionEngine',
@@ -40,13 +47,6 @@ const posts = [
     body: 'Signatures as files, a responsive pad, Grid and Fluid, and a JavaScript API, now for $15.',
     image: '/img/blog/autograph-2-0-social.png',
   },
-  {
-    to: '/blog/introducing-formidable-1-0',
-    meta: 'Release · Formidable · 14 October 2026',
-    title: 'Introducing Formidable 1.0',
-    body: 'Forms that render from one tag, give way to your own markup one layer at a time, and decide everything again on the server.',
-    image: '/img/blog/formidable-1-0-social.png',
-  },
 ];
 
 export default function Home() {
@@ -57,9 +57,9 @@ export default function Home() {
       <header className={styles.hero}>
         <div className={styles.heroInner}>
           <div className={styles.heroCopy}>
-            <Link to="/blog/introducing-vitesse-1-0" className={styles.announce}>
+            <Link to="/blog/formidable-1-2" className={styles.announce}>
               <span className={styles.announceTag}>New</span>
-              Vitesse 1.0 brings Vite to ExpressionEngine, free →
+              Formidable 1.2 can lock up answers so only you can read them →
             </Link>
             <Eyebrow>ExpressionEngine add-ons</Eyebrow>
             <h1 className={styles.heroTitle}>
@@ -103,7 +103,7 @@ export default function Home() {
                 <h3>Formidable</h3>
                 <p>Forms for ExpressionEngine</p>
               </div>
-              <span className={styles.badge}>1.1</span>
+              <span className={styles.badge}>1.2</span>
             </div>
             <p className={styles.productBody}>
               Build forms in the control panel or keep the ones you wrote. Conditions, multi-page and repeating
@@ -113,6 +113,7 @@ export default function Home() {
               <li>Visual builder, or capture your own markup</li>
               <li>Themes you change one part at a time</li>
               <li>Email, webhooks and CRM connections</li>
+              <li>Encrypted answers and uploads</li>
             </ul>
             <ProductFoot product="formidable" cta="Explore Formidable →" />
           </Link>

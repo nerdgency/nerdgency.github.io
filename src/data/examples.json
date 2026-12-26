@@ -112,12 +112,12 @@
   "api-unauthorised": {
     "request": "GET https://example.com/index.php?ACT=104&endpoint=forms/contact_us/submissions",
     "status": 403,
-    "output": "{\n  \"error\": {\n    \"code\": \"forbidden\",\n    \"message\": \"This caller may not submissions read.\"\n  }\n}",
+    "output": "{\n  \"error\": {\n    \"code\": \"forbidden\",\n    \"message\": \"This caller may not read submissions.\"\n  }\n}",
     "language": "json",
     "renderedBy": {
-      "formidable": "0.9.5",
-      "expressionEngine": "7.5.26",
-      "capturedAt": "2026-10-11"
+      "formidable": "1.2.0",
+      "expressionEngine": "7.5.27",
+      "capturedAt": "2026-12-26"
     }
   }
 }
