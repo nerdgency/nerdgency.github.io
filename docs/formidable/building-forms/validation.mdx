@@ -1,6 +1,6 @@
 ---
 title: Validation
-description: Required fields, validation rules, per-render rule changes on the tag, and adding your own checks from an extension.
+description: Make fields required, add validation rules, change rules on the tag, and add your own checks.
 keywords:
   - formidable
   - validation
@@ -10,23 +10,21 @@ keywords:
 
 # Validation
 
-## Introduction
+Formidable checks every answer on the server when a form is submitted. If a required field is empty or an answer breaks a rule, the visitor goes back to the form. Each problem is shown beside its field, and their answers are still filled in.
 
-Every answer is validated on the server when the form is submitted, whatever the browser did first. A field fails validation when it's **required** and empty, or when it breaks one of its **rules**. The visitor then goes back to the form with an error beside each field that failed, and everything they typed is still there.
-
-Fields that are hidden by [conditions](./conditions.md), or sit on a page or in a section that was skipped, aren't validated at all.
+Fields that are hidden by [conditions](./conditions.md), or on a skipped page or section, aren't checked.
 
 ## Required fields
 
-Turn on **Required** on a field's **Validation** tab. A field can also be required only sometimes, with **Require if** on its **Conditions** tab: "require *Phone* if *Contact me by* is *Phone*".
+Turn on **Required** on a field's **Validation** tab. To require it only sometimes, use **Require if** on the **Conditions** tab. For example, require *Phone* if *Contact me by* is *Phone*.
 
-The browser is told too: a required field gets the `required` attribute, so most browsers point at it before the form is even sent.
+Required fields also get the HTML `required` attribute, so most browsers point them out before the form is sent.
 
 ## Rules
 
-Rules are ExpressionEngine's own validation rules, added on the same **Validation** tab. Some rules take a value, written in brackets: `minLength[8]`, `enum[red|green|blue]`.
+Add rules on the same **Validation** tab. They're ExpressionEngine's own rules. Some take a value in brackets, such as `minLength[8]` or `enum[red|green|blue]`.
 
-Each field also gets the rules its settings imply. A Text field's **Maximum Length**, for example, sets both `maxlength` on the input and a `maxLength` rule, and an Email field arrives with the `email` rule already added. These are the rules Formidable offers:
+Some settings add a rule for you. A Text field's **Maximum Length** adds a `maxLength` rule, and new Email fields come with the `email` rule. These are the rules you can use:
 
 <RuleTable descriptions={{
   alpha: 'contains only letters',
@@ -58,19 +56,19 @@ Each field also gets the rules its settings imply. A Text field's **Maximum Leng
   whenPresent: 'is only validated when the field was submitted',
 }} />
 
-More rules can be added under **Registry › Validation Rules**, as long as each is a rule ExpressionEngine knows.
+You can add more ExpressionEngine rules under **Registry › Validation Rules**.
 
-:::tip An input type is only a hint
-An Email field's `type="email"` asks the browser to check the address, and anyone can switch that off. The `email` rule is what rejects an invalid address on the server.
+:::tip Keep the email rule
+`type="email"` only checks the address in the browser, which people can get around. The `email` rule checks it on the server.
 :::
 
 ## Choices are checked too
 
-For Select, Multi-select, Checkboxes and Radio Buttons whose choices are typed on the field, come from a built-in list or are **Recipients**, the answer must be one of the choices you offered. A tampered form can't post a value you never listed, or one you excluded.
+Select, Multi-select, Checkboxes and Radio Buttons only accept the choices you offer. This applies to choices typed on the field, built-in lists and **Recipients**.
 
 ## Changing rules for one render
 
-A template can add, replace or remove a field's rules for one render with `field:HANDLE:rules=`. Rules merge with the field's saved rules by name; start the value with `=` to replace them:
+Use `field:HANDLE:rules=` on the tag to change a field's rules in one place. The rules are added to the field's saved ones. To replace them, start the value with `=`:
 
 ```ee title="templates/default_site/apply.group/index.html"
 {exp:formidable:form
@@ -81,12 +79,12 @@ A template can add, replace or remove a field's rules for one render with `field
 }
 ```
 
-Here `phone` becomes required, `website` keeps only the `url` rule, and `nickname` loses all of its rules. The changes travel to the server inside the signed form meta, so they change real validation and a visitor can't alter them. See [`field:HANDLE:rules=`](/docs/formidable/reference/tags/form#field-handle-rules).
+Here, `phone` becomes required, `website` keeps only the `url` rule, and `nickname` has no rules. Visitors can't change these. See [`field:HANDLE:rules=`](/docs/formidable/reference/tags/form#field-handle-rules).
 
 ## Showing errors
 
-The shipped themes print each error beside its field, and a summary above the form. In your own markup, `{field_error}` and `{field_has_error}` give one field's error, and `{form_errors}` lists them all. See [Errors](/docs/formidable/reference/tags/form#errors).
+The included themes show each error beside its field, with a summary above the form. In your own markup, use `{field_error}` and `{field_has_error}` for one field, or `{form_errors}` for the whole list. See [Errors](/docs/formidable/reference/tags/form#errors).
 
 ## Your own checks
 
-When a rule isn't enough, such as "orders over ten need a PO number", add the check from your own add-on with the [`formidable_submission_validate`](/docs/formidable/extending/hooks#formidable_submission_validate) hook. Return an error under a field's handle and it appears beside that field, just like Formidable's own.
+If you need a check the rules can't do, such as "orders over ten need a PO number", write an extension that uses the [`formidable_submission_validate`](/docs/formidable/extending/hooks#formidable_submission_validate) hook. Return an error under a field's handle to show it beside that field.

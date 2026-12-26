@@ -1,6 +1,6 @@
 ---
 title: Extension hooks
-description: The ExpressionEngine extension hooks Formidable calls, with their arguments.
+description: The ExpressionEngine extension hooks Formidable calls, and what each one passes you.
 keywords:
   - formidable
   - hooks
@@ -9,14 +9,12 @@ keywords:
 
 # Extension hooks
 
-## Introduction
+You can use these hooks from your own add-on's extension. See [ExpressionEngine's extension docs](https://docs.expressionengine.com/latest/development/extensions.html).
 
-Formidable calls these ExpressionEngine extension hooks. Register for them from your own add-on's extension in the usual way. See [ExpressionEngine's extension docs](https://docs.expressionengine.com/latest/development/extensions.html).
+There are two kinds:
 
-Two kinds:
-
-- **A filter** passes you something first: answers, an email, a payload. Return it, changed or not. When more than one extension uses the same hook, read the previous one's result from `ee()->extensions->last_call`.
-- **A notification** tells you something happened. Its return value is ignored.
+- A **filter** passes you something you can change, such as the answers. You have to return it, even if you don't change it. If other extensions use the same hook, get their result from `ee()->extensions->last_call`.
+- A **notification** tells you something has happened. Its return value is ignored.
 
 ```php title="system/user/addons/my_addon/ext.my_addon.php"
 public function formidable_submission_values(array $values, $form, $editing): array
@@ -36,7 +34,7 @@ public function formidable_submission_values(array $values, $form, $editing): ar
 
 ### `formidable_submission_values`
 
-**Filter.** The answers about to be validated, by field handle, after computed fields are worked out and answers on hidden pages, sections and fields are blanked. `$editing` is the submission or draft being edited, or `null`.
+**Filter.** The answers, by field handle, before they're checked. Computed fields have already been calculated, and answers on hidden pages, sections and fields are blank. `$editing` is the submission or draft being edited, or `null`.
 
 ```php title="system/user/addons/my_addon/ext.my_addon.php"
 public function formidable_submission_values(array $values, $form, $editing): array
@@ -44,7 +42,7 @@ public function formidable_submission_values(array $values, $form, $editing): ar
 
 ### `formidable_submission_validate`
 
-**Filter.** Add your own checks. `$errors` holds the errors the fields found themselves, by field handle. Add a message under a field's handle to show it on that field, or under `form` to show it above the form. `$saving` is `true` when the visitor pressed Save and is keeping a draft.
+**Filter.** Add your own checks. `$errors` has the errors found so far, by field handle. Add a message under a field's handle, or under `form` to show it above the form. `$saving` is `true` if the visitor is saving a draft.
 
 ```php title="system/user/addons/my_addon/ext.my_addon.php"
 public function formidable_submission_validate(
@@ -64,7 +62,7 @@ public function formidable_submission_validate(
 
 ### `formidable_submission_before_save`
 
-**Filter.** The last word before anything is stored or sent. Return the answers. Set `ee()->extensions->end_script = true` to accept the submission without storing it or running its workflows. The visitor still sees the success message.
+**Filter.** The last chance to change the answers before they're saved or sent. To accept the submission without saving it or running workflows, set `ee()->extensions->end_script = true`. The visitor still sees the success message.
 
 ```php title="system/user/addons/my_addon/ext.my_addon.php"
 public function formidable_submission_before_save(
@@ -77,7 +75,7 @@ public function formidable_submission_before_save(
 
 ### `formidable_submission_complete`
 
-**Notification.** Called after a submission has passed validation and been stored (unless the form does not store submissions), and **before** workflows run. Also called when a visitor edits a submission through `submission_handle=`.
+**Notification.** A submission has been checked and saved, but its workflows haven't run yet. Also called when a visitor edits a submission with `submission_handle=`.
 
 ```php title="system/user/addons/my_addon/ext.my_addon.php"
 public function formidable_submission_complete($form, $submission, array $values): void
@@ -88,7 +86,7 @@ public function formidable_submission_complete($form, $submission, array $values
 
 ### `formidable_submission_return`
 
-**Filter.** Where the visitor is sent after a successful submission: the form's `return=`, which may be empty. Return a path or URL. It is checked the same way `return=` is, so it cannot send visitors to another site unless that host is allowed, and `SUBMISSION_HANDLE` is filled in afterwards.
+**Filter.** Where the visitor goes next. It starts as the form's `return=`, which may be blank. Return a path or URL. It can't be another site unless you've allowed that site. `SUBMISSION_HANDLE` is filled in afterwards.
 
 ```php title="system/user/addons/my_addon/ext.my_addon.php"
 public function formidable_submission_return(
@@ -100,7 +98,7 @@ public function formidable_submission_return(
 
 ### `formidable_draft_saved`
 
-**Notification.** A save-and-resume draft was saved, by the visitor's Save or automatically on Next. `$created` is `false` when an existing draft was updated.
+**Notification.** A draft was saved, by the visitor or automatically on Next. `$created` is `false` if it's an existing draft.
 
 ```php title="system/user/addons/my_addon/ext.my_addon.php"
 public function formidable_draft_saved(
@@ -114,7 +112,7 @@ public function formidable_draft_saved(
 
 ### `formidable_spam_caught`
 
-**Notification.** Called when a submission is caught by the honeypot, the JavaScript honeypot or the rate limit, after the form's spam count is increased. It is not called for failed CAPTCHAs or duplicate submissions.
+**Notification.** A honeypot or the rate limit stopped a submission. The form's spam count has already gone up. This isn't called for failed CAPTCHAs or duplicates.
 
 ```php title="system/user/addons/my_addon/ext.my_addon.php"
 public function formidable_spam_caught($form, string $caughtBy): void
@@ -123,13 +121,13 @@ public function formidable_spam_caught($form, string $caughtBy): void
 }
 ```
 
-Formidable keeps no log of caught spam and stores no IP addresses for it. This hook is how a site keeps its own record.
+Formidable doesn't keep a log of spam or save the IP addresses. Use this hook if you want your own.
 
 ## The control panel
 
 ### `formidable_submission_edited`
 
-**Notification.** A submission was saved on its control panel page, whether or not its workflows were asked to run. `$changed` says whether any answer changed. Compare `$submission->status_id` with `$previousStatusId` for a status change.
+**Notification.** Someone saved a submission in the control panel, with or without running workflows. `$changed` is whether any answer changed. To see if the status changed, compare `$submission->status_id` with `$previousStatusId`.
 
 ```php title="system/user/addons/my_addon/ext.my_addon.php"
 public function formidable_submission_edited(
@@ -142,7 +140,7 @@ public function formidable_submission_edited(
 
 ### `formidable_export_row`
 
-**Filter.** One submission's cells, by column key, before they are written to an export. Change values, not keys: the columns, and the CSV's header, are already decided. `$format` is `csv`, `json`, `xml` or `txt`.
+**Filter.** One submission's values, by column, before they're exported. You can change the values but not the columns. `$format` is `csv`, `json`, `xml` or `txt`.
 
 ```php title="system/user/addons/my_addon/ext.my_addon.php"
 public function formidable_export_row(array $cells, object $row, string $format): array
@@ -152,7 +150,7 @@ public function formidable_export_row(array $cells, object $row, string $format)
 
 ### `formidable_submission_action_run`
 
-**Filter.** What a [submission action](/docs/formidable/submissions/submission-actions) is about to change, after its own checks and before anything is written: `status_id` (0 leaves the status) and `values` (field handle => value). Return them, changed or not. Return `false` to stop the action; the person running it is told an extension stopped it.
+**Filter.** What a [submission action](/docs/formidable/submissions/submission-actions) is about to change: `status_id` (0 leaves it alone) and `values`, by field handle. Return `false` to stop the action. The person using it is told that an extension stopped it.
 
 ```php title="system/user/addons/my_addon/ext.my_addon.php"
 public function formidable_submission_action_run(
@@ -166,7 +164,7 @@ public function formidable_submission_action_run(
 
 ### `formidable_submission_action_complete`
 
-**Notification.** A submission action ran: the submission is saved and the run is in its activity. Called before the action's workflows. `$source` is `cp` (the submission's page), `bulk` (the listing) or `api`.
+**Notification.** A submission action has been used and saved. Its workflows haven't run yet. `$source` is `cp` (the submission's page), `bulk` (the list) or `api`.
 
 ```php title="system/user/addons/my_addon/ext.my_addon.php"
 public function formidable_submission_action_complete(
@@ -183,7 +181,7 @@ public function formidable_submission_action_complete(
 
 ### `formidable_workflow_should_run`
 
-**Filter.** Whether a workflow runs, after its own conditions have been checked. Return `true` or `false`.
+**Filter.** Whether a workflow should run, after its conditions have been checked. Return `true` or `false`.
 
 ```php title="system/user/addons/my_addon/ext.my_addon.php"
 public function formidable_workflow_should_run(
@@ -197,11 +195,11 @@ public function formidable_workflow_should_run(
 ): bool
 ```
 
-`$preview`, added in 1.2.0, is `true` when the workflow editor asks [Would this run?](/docs/formidable/automation/workflows#would-this-run)
+`$preview` was added in 1.2.0. It's `true` when someone is using [Would this run?](/docs/formidable/automation/workflows#would-this-run)
 
 ### `formidable_workflow_email`
 
-**Filter.** A workflow's email as composed, before it is sent: `to`, `cc` and `bcc` (lists of addresses), `subject` and `html`. Addresses that are not valid are dropped, and an email left with no `to` is skipped.
+**Filter.** An email before it's sent: `to`, `cc` and `bcc` (lists of addresses), `subject` and `html`. Invalid addresses are removed. If there's nobody left in `to`, the email isn't sent.
 
 ```php title="system/user/addons/my_addon/ext.my_addon.php"
 public function formidable_workflow_email(
@@ -219,11 +217,11 @@ public function formidable_workflow_email(
 }
 ```
 
-`$preview`, added in 1.2.0, is `true` when the workflow editor's [Preview tab](/docs/formidable/automation/workflows#previewing-an-email) or a test send composed the email. The submission may then be a stand-in with sample answers, so an extension that does more than change the email, such as logging it or calling an API, should skip that part.
+`$preview` was added in 1.2.0. It's `true` for a [preview](/docs/formidable/automation/workflows#previewing-an-email) or a test email. The submission may only have sample answers, so don't log it or send it anywhere.
 
 ### `formidable_webhook_payload`
 
-**Filter.** A webhook's body, before it is encoded and signed.
+**Filter.** The data a webhook will send, before it's encoded and signed.
 
 ```php title="system/user/addons/my_addon/ext.my_addon.php"
 public function formidable_webhook_payload(
@@ -235,11 +233,11 @@ public function formidable_webhook_payload(
 ): array
 ```
 
-`$preview`, added in 1.2.0, is `true` when the workflow editor's [Preview tab](/docs/formidable/automation/workflows#previewing-a-webhook) composed the body, and nothing is sent.
+`$preview` was added in 1.2.0. It's `true` for a [preview](/docs/formidable/automation/workflows#previewing-a-webhook), when nothing is sent.
 
 ### `formidable_connection_payload`
 
-**Filter.** What a connection workflow sends, keyed by the provider's own fields.
+**Filter.** The data a connection will send, using the service's own field names.
 
 ```php title="system/user/addons/my_addon/ext.my_addon.php"
 public function formidable_connection_payload(
@@ -251,11 +249,11 @@ public function formidable_connection_payload(
 ): array
 ```
 
-`$preview`, added in 1.2.0, is `true` when the workflow editor's [Preview tab](/docs/formidable/automation/workflows#previewing-a-connection) composed the values, and nothing is sent.
+`$preview` was added in 1.2.0. It's `true` for a [preview](/docs/formidable/automation/workflows#previewing-a-connection), when nothing is sent.
 
 ### `formidable_workflow_complete`
 
-**Notification.** A workflow ran, was skipped or failed. Called for each run, and for each attempt of a queued one. `$outcome` has `status` (`success`, `failed` or `skipped`), `message`, `duration_ms` and `sent`, which is what it sent.
+**Notification.** A workflow has run, failed or been skipped. Called for every attempt, including retries. `$outcome` has `status` (`success`, `failed` or `skipped`), `message`, `duration_ms` and `sent`.
 
 ```php title="system/user/addons/my_addon/ext.my_addon.php"
 public function formidable_workflow_complete(
@@ -271,7 +269,7 @@ public function formidable_workflow_complete(
 
 ### `formidable_form_variables`
 
-**Filter.** The variables `{exp:formidable:form}` parses its markup with. Add your own, or change Formidable's.
+**Filter.** The variables for `{exp:formidable:form}`. Change them or add your own.
 
 ```php title="system/user/addons/my_addon/ext.my_addon.php"
 public function formidable_form_variables(array $variables, $form): array
@@ -279,7 +277,7 @@ public function formidable_form_variables(array $variables, $form): array
 
 ### `formidable_form_output`
 
-**Filter.** The finished form's HTML, `<form>` tag included. Leave the hidden inputs in its meta block alone: a submission without them is refused.
+**Filter.** The form's finished HTML, including the `<form>` tag. Don't remove the hidden inputs, or the form can't be submitted.
 
 ```php title="system/user/addons/my_addon/ext.my_addon.php"
 public function formidable_form_output(string $html, $form): string
@@ -287,7 +285,7 @@ public function formidable_form_output(string $html, $form): string
 
 ### `formidable_form_schema`
 
-**Filter.** The [form as JSON](/docs/formidable/headless/form-json), for `output="json"` and the JSON API. Add to it rather than renaming keys, which scripts and API callers read.
+**Filter.** The [form's JSON](/docs/formidable/headless/form-json), from `output="json"` or the JSON API. Add keys if you like, but don't rename the existing ones.
 
 ```php title="system/user/addons/my_addon/ext.my_addon.php"
 public function formidable_form_schema(array $document, $form): array
@@ -295,7 +293,7 @@ public function formidable_form_schema(array $document, $form): array
 
 ### `formidable_api_response`
 
-**Filter.** A successful [JSON API](/docs/formidable/headless/json-api) answer's `data`, before it is sent. `$endpoint` is what was asked for, like `forms/contact/submissions`. `$caller` says who asked: an API key, the site's own page, or a member. Errors are not passed through.
+**Filter.** The `data` in a successful [JSON API](/docs/formidable/headless/json-api) response. `$endpoint` is the endpoint, such as `forms/contact/submissions`. `$caller` is who asked: an API key, the site's own page or a member. Not called for errors.
 
 ```php title="system/user/addons/my_addon/ext.my_addon.php"
 public function formidable_api_response($data, string $endpoint, $caller, array $params)
@@ -303,7 +301,7 @@ public function formidable_api_response($data, string $endpoint, $caller, array 
 
 ## Model hooks
 
-ExpressionEngine calls its own lifecycle hooks for Formidable's models, wherever they are saved or deleted: the control panel, the front end, the command line or the API. Each is named `before_` or `after_`, then the model's hook id, then `_insert`, `_update`, `_save` or `_delete`. Each is called with the model and its values.
+ExpressionEngine calls its own hooks whenever one of Formidable's models is saved or deleted. The name is `before_` or `after_`, then the hook id below, then `_insert`, `_update`, `_save` or `_delete`. You get the model and its values.
 
 | Model | Hook id | For example |
 | --- | --- | --- |
@@ -324,6 +322,6 @@ public function after_formidable_submission_delete($submission, array $values): 
 }
 ```
 
-## Hooks in this version
+## All the hooks {#hooks-in-this-version}
 
-Read from the add-on's source when these docs were built: <HookList />.
+<HookList />

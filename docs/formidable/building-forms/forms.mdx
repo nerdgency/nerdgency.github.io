@@ -1,6 +1,6 @@
 ---
 title: Forms
-description: How a form is structured into pages, sections and fields, how the builder works, and how to duplicate, close and track forms.
+description: How forms are organised, how to use the builder, and how to duplicate, open and close a form.
 keywords:
   - formidable
   - form builder
@@ -11,11 +11,9 @@ keywords:
 
 # Forms
 
-## Introduction
+Your forms are listed on **Formidable › Forms**. Choose **New** to add one.
 
-A form is a named set of fields, laid out in pages and sections, with its own settings. You'll find every form on **Formidable › Forms**, where **New** starts another.
-
-Every form has a **name**, for you, and a **handle**, for templates: `{exp:formidable:form form_handle="contact_us"}`. Pick a handle you won't want to change, because every template that shows the form uses it.
+Each form has a **name** and a **handle**. Templates use the handle, as in `{exp:formidable:form form_handle="contact_us"}`, so choose one you won't need to change.
 
 <Screenshot
   img={require('@site/static/img/screenshots/formidable/forms-listing.png')}
@@ -26,7 +24,7 @@ Every form has a **name**, for you, and a **handle**, for templates: `{exp:formi
 
 ## Pages, sections and fields
 
-A form is built from three nested pieces:
+A form is made of pages. Pages hold sections, and sections hold fields:
 
 ```text
 Form
@@ -35,21 +33,21 @@ Form
         └── Field
 ```
 
-Every form has at least one page, and every page at least one section. A form with one page shows no step navigation, just a **Submit** button.
+Every form has at least one page, and every page has at least one section. If there's only one page, visitors just see a **Submit** button.
 
-- **Pages** have a name, a description, a heading level (2 unless you change it) and their own button labels. Empty labels fall back to Next, Previous and Submit. See [Multi-page forms](./multi-page-forms.mdx).
-- **Sections** have a name, a description and a heading level (3 unless you change it). A section can also [repeat](./repeating-sections.mdx).
-- **Fields** sit on a grid inside their section, a quarter, half, three-quarters or the full width of it.
+- **Pages** have a name, a description, a heading level (2 by default) and their own button text. If you leave the button text blank, it's Next, Previous and Submit. See [Multi-page forms](./multi-page-forms.mdx).
+- **Sections** have a name, a description and a heading level (3 by default). A section can also [repeat](./repeating-sections.mdx).
+- **Fields** can take up a quarter, half, three-quarters or all of their section's width.
 
-Pages and sections can have [conditions](./conditions.md) that skip a page or hide a section based on earlier answers.
+You can use [conditions](./conditions.md) to skip a page or hide a section.
 
 :::note No button or group fields
-There's no "submit button" field and no "group" field. Every page draws its own navigation, and sections do the grouping.
+You don't add buttons as fields. Each page has its own. To group fields, use sections.
 :::
 
 ## The builder
 
-A form's edit screen shows the whole form at once: each page is a panel, each section a box inside it, and each field a tile on its section's grid.
+The builder shows the whole form. Each page is a panel, with its sections as boxes and its fields as tiles.
 
 <Screenshot
   img={require('@site/static/img/screenshots/formidable/builder.png')}
@@ -60,23 +58,23 @@ A form's edit screen shows the whole form at once: each page is a panel, each se
 
 ### Adding fields
 
-Drag a field from the **Add field** palette to where it should go, or click it to add it to the end of the section you're looking at. Each section also ends with its own **Add field** picker, which you can search from the keyboard.
+Drag a field from the **Add field** palette, or click it to add it to the end of the section you're looking at. You can also use the **Add field** button at the end of each section, which has a search box.
 
-To add a field next to another, hover any edge of the field and choose the **+** that appears. Left or top adds before it; right or bottom adds after.
+To add a field beside another one, hover over an edge of the field and choose the **+**. The left and top edges add it before, and the right and bottom edges add it after.
 
 ### Arranging fields
 
-- **Edit** a field by clicking its tile.
-- **Move** it by dragging, between sections and across pages.
-- **Resize** it by dragging its right edge.
-- **Pages and sections** move by their headers. Click a name to open its settings. A page or section can only be deleted once it's empty, and a form always keeps one of each.
-- **Hidden fields** have no place on the grid, so they're listed above the pages.
+- Click a field to edit it.
+- Drag a field to move it, including to another page.
+- Drag its right edge to resize it.
+- Drag a page or section by its header to move it. Click its name to change its settings. You can only delete a page or section when it's empty, and you can't delete the last one.
+- Hidden fields are listed above the pages.
 
-Every drag has a keyboard route too. A field's menu offers **Width**, **Move up**, **Move down** and **Move to** any section on any page, and page and section menus have their own **Move** options.
+You can do all of this from the keyboard. A field's menu has **Width**, **Move up**, **Move down** and **Move to**. Page and section menus have **Move** options too.
 
 ### Overview
 
-The **Builder | Overview** switch above the builder shows a map of the form: every page and section, its conditions written out as sentences, and lines linking each condition to the fields it reads. It's the quickest way to understand a form someone else built.
+Switch from **Builder** to **Overview** to see a map of the form. It lists every page and section, writes out the conditions in words, and draws a line from each condition to the fields it uses.
 
 <Screenshot
   img={require('@site/static/img/screenshots/formidable/builder-overview.png')}
@@ -87,42 +85,44 @@ The **Builder | Overview** switch above the builder shows a map of the form: eve
 
 ## Duplicating a form
 
-**Duplicate**, in a form's menu on **Formidable › Forms** or at the top of its builder, makes a new form from it, with its settings, pages and sections, fields, statuses, workflows and submission actions. Next to it, **Export** downloads the form as a file another site can import, and **Save as blueprint** keeps it as a starting point for new forms. See [Blueprints, export and import](./blueprints.md). Submissions, counts and the workflow log stay with the original. The copy opens in the builder.
+**Duplicate** copies a form with its settings, fields, statuses, workflows and submission actions. It's in the form's menu on **Formidable › Forms** and at the top of the builder. Submissions, counts and the workflow log aren't copied.
 
-- The copy is named "*Name* (copy)", with a handle ending in `_copy` (then `_copy_2`, and so on). Rename both before you use the copy in a template.
-- Fields keep their handles, so conditions, recipients, connection mappings and `{field:HANDLE}` in emails work unchanged. Computed fields are pointed at the copy's own fields.
+- The copy's name ends in "(copy)" and its handle ends in `_copy`, or `_copy_2` and so on. Rename both before you use it in a template.
+- Fields keep their handles, so conditions, recipients and emails still work.
 - Fields linked to the [Field Library](./fields.mdx#the-field-library) stay linked.
-- A copy of a captured form is an ordinary builder form. The template's capture tag still drives only the original.
+- If you copy a captured form, the copy is an ordinary form. The template still controls only the original.
 
-Duplicating needs the **Manage forms** permission.
+You need the **Manage forms** permission. **Export** and **Save as blueprint** are in the same place. See [Blueprints, export and import](./blueprints.md).
 
 ### Duplicating part of a form
 
-You can also copy one thing within a form:
+You can also copy one part of a form:
 
 | | Where | The copy |
 | --- | --- | --- |
-| **A field** | **Duplicate field** on its ⋯ menu in the builder | Goes right after the original, with its settings, conditions and library link. Its handle ends in `_copy`. |
-| **A workflow** | The copy button on the **Workflows** tab | Starts switched off, so nobody gets the same email twice before you've changed it. |
-| **A submission action** | The copy button on the **Actions** tab | Starts switched off. Needs **Manage submission actions**. |
+| **A field** | **Duplicate field** in its ⋯ menu in the builder | Goes after the original, with the same settings, conditions and library link. Its handle ends in `_copy`. |
+| **A workflow** | The copy button on the **Workflows** tab | Starts switched off, so nothing is sent until you're ready. |
+| **A submission action** | The copy button on the **Actions** tab | Starts switched off. You need **Manage submission actions**. |
 
-Conditions, emails and templates that name the original field still use the original.
+Conditions, emails and templates that use the original field aren't changed.
 
 ## Limits and access
 
-A form's **General** tab can open and close it automatically:
+Use a form's **General** tab to control when it's open and who can use it:
 
-| Setting | Effect |
+| Setting | What it does |
 | --- | --- |
-| **Accept submissions from** | Before this date and time, in the site's time zone, the form shows a message instead of its fields. The message can include the date with `{form_opens_at}`. |
-| **Accept submissions until** | From this date and time, in the site's time zone, the form shows its closed message instead of its fields. A closing date set before 1.2.0, which had no time, closes the form as that day starts. |
-| **Maximum submissions** | Once this many submissions are stored, the form closes. |
-| **Members only** | Only logged-in members may fill it in, and guests see a message. Follows the site setting unless the form sets its own. |
+| **Accept submissions from** | The form shows a message until this date and time. You can put the date in the message with `{form_opens_at}`. |
+| **Accept submissions until** | The form closes at this date and time. Dates set before 1.2.0 had no time, and close the form at the start of that day. |
+| **Maximum submissions** | The form closes once it has this many submissions. |
+| **Members only** | Guests see a message instead of the form. This follows the site setting unless you change it here. |
 
-Each has its own message. The form is checked again when a submission arrives, so a page cached before the form closed can't sneak one through. A page cached before the form opens keeps showing the message until the cache expires, so don't cache it past the opening time. Templates can place the message themselves with `{if form_closed}`. See [the form tag](/docs/formidable/reference/tags/form#closed-forms).
+Dates use the site's time zone. Each setting has its own message. To place it yourself in a template, use `{if form_closed}`. See [the form tag](/docs/formidable/reference/tags/form#closed-forms).
+
+Formidable checks again when a submission arrives, so nobody can submit a closed form from a cached page. If you cache the page before a form opens, visitors keep seeing the message until the cache expires. Don't cache it past the opening time.
 
 ## Statuses
 
-Every submission has a status, such as *New*, *In progress* or *Done*. Define the site's statuses on **Configuration › Statuses**, and a form's own on its **Statuses** tab, each with a name and a colour. New submissions get the default status.
+Every submission has a status, such as *New* or *Done*. Set up the site's statuses in **Configuration › Statuses**, or a form's own on its **Statuses** tab. Each has a name and a colour. New submissions get the default one.
 
-Change a submission's status from its page in the control panel, filter the listing by status, and select by status in templates with `status=` on [`{exp:formidable:submissions}`](/docs/formidable/reference/tags/submissions). A status change can also [run workflows](/docs/formidable/automation/workflows#when-a-status-changes).
+You can filter submissions by status, and use `status=` on [`{exp:formidable:submissions}`](/docs/formidable/reference/tags/submissions) in a template. Changing a status can also [run a workflow](/docs/formidable/automation/workflows#when-a-status-changes).

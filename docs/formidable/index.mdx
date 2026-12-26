@@ -1,66 +1,60 @@
 ---
 title: Introduction
 slug: /formidable
-description: Formidable is a forms add-on for ExpressionEngine. Build forms in the control panel or capture them from your own markup, then store, review and act on every submission.
+description: Formidable is a forms add-on for ExpressionEngine. Build forms in the control panel or use your own HTML, then store submissions and act on them.
 keywords:
   - formidable
   - expressionengine forms
   - expressionengine add-on
 ---
 
-# Meet Formidable
+# Formidable
 
-Formidable is a forms add-on for ExpressionEngine 7.5 and later. Build a form in the control panel, or keep the form you already wrote, and Formidable handles everything after: rendering, validation, spam protection, storage, notifications and handing submissions on to the services you use.
+Formidable is a forms add-on for ExpressionEngine 7.5 and later. It displays forms, checks what people enter, blocks spam, saves submissions, and sends them on by email or to other services.
 
-## Why Formidable?
+There are two ways to make a form:
 
-Most form tools make you choose. Either a builder owns your markup, or you own your markup and write the plumbing yourself. Formidable doesn't make you pick.
+- Build it in the control panel, then add it to a template with `{exp:formidable:form form_handle="contact"}`. You can use a theme as it is, change parts of it, or write all the HTML yourself.
+- Write the HTML first and wrap it in `{exp:formidable:capture}`. Formidable creates the form from your markup and leaves the markup alone.
 
-- **One tag, a complete form.** `{exp:formidable:form form_handle="contact"}` renders a finished, accessible form from a theme. That's the whole template.
-- **Then take over as much as you like.** Swap one class, one attribute, one field's markup, or the whole form. Every layer you don't replace keeps working.
-- **Or bring your own.** Wrap a hand-written form in `{exp:formidable:capture}` and Formidable builds the form behind it, leaving your markup exactly as you wrote it.
-- **The server is the source of truth.** Conditions, required fields, computed values and limits are decided again on submit, whatever the browser sent.
-
-## What's in the box
+## What it does {#whats-in-the-box}
 
 <Cards>
-  <CardLink to="/docs/formidable/building-forms/forms" title="A visual builder">
-    Pages, sections and a grid. Drag fields in, resize them, and read every condition as a sentence.
+  <CardLink to="/docs/formidable/building-forms/forms" title="Form builder">
+    Drag fields onto a grid and arrange them in pages and sections.
   </CardLink>
-  <CardLink to="/docs/formidable/building-forms/fieldtypes" title="Every field you need">
-    Text, dates, choices, uploads, signatures, computed values, CAPTCHA, Turnstile and hCaptcha.
+  <CardLink to="/docs/formidable/building-forms/fieldtypes" title="Fieldtypes">
+    Text, dates, choices, uploads, signatures, calculations and CAPTCHAs.
   </CardLink>
   <CardLink to="/docs/formidable/building-forms/conditions" title="Conditional logic">
-    Show, hide or require fields, skip pages and hide sections, on the page and on the server.
+    Show, hide or require fields, and skip pages, based on earlier answers.
   </CardLink>
   <CardLink to="/docs/formidable/building-forms/repeating-sections" title="Repeating sections">
-    "Add another" for dependants, employers or line items, with totals across the rows.
+    "Add another" rows for things like dependants, employers or line items.
   </CardLink>
-  <CardLink to="/docs/formidable/submissions/managing-submissions" title="Submissions you can work with">
-    Filters, saved views, statuses, encryption at rest, and exports to CSV, JSON, XML and text.
+  <CardLink to="/docs/formidable/submissions/managing-submissions" title="Submissions">
+    Filter, edit, encrypt and export what people send.
   </CardLink>
   <CardLink to="/docs/formidable/automation/workflows" title="Workflows">
-    Email, webhooks and CRM pushes, each with its own conditions, a replayable log and an optional queue.
+    Send emails, call webhooks and update your CRM.
   </CardLink>
   <CardLink to="/docs/formidable/submissions/save-and-resume" title="Save and resume">
-    Long forms can be saved part-way, finished later, and followed up with a reminder.
+    Visitors can save a long form and finish it later.
   </CardLink>
-  <CardLink to="/docs/formidable/headless/json-api" title="A JSON API">
-    Serve forms and accept submissions from any front end, with the same validation as a posted form.
+  <CardLink to="/docs/formidable/headless/json-api" title="JSON API">
+    Use your forms from a separate front end.
   </CardLink>
 </Cards>
 
 ## Where to start
 
-Formidable is available from the [ExpressionEngine add-on store](https://expressionengine.com/add-ons/formidable).
+Formidable is sold on the [ExpressionEngine add-on store](https://expressionengine.com/add-ons/formidable). If you're new to it, read these first:
 
-New to Formidable? Read these three in order. They take about fifteen minutes, and everything else will make sense afterwards.
+1. [Installation](/docs/formidable/getting-started/installation)
+2. [Your first form](/docs/formidable/getting-started/your-first-form)
+3. [How it works](/docs/formidable/getting-started/how-it-works)
 
-1. [Installation](/docs/formidable/getting-started/installation): where to get Formidable, its requirements, and the two folders to copy.
-2. [Your first form](/docs/formidable/getting-started/your-first-form): build a contact form and put it on a page.
-3. [How it works](/docs/formidable/getting-started/how-it-works): the pieces, and the path a submission takes through them.
-
-Already comfortable? Jump to the [form tag reference](/docs/formidable/reference/tags/form), or learn to [render a form your way](/docs/formidable/displaying-forms/rendering).
+If you already know your way around, go to the [form tag reference](/docs/formidable/reference/tags/form) or [rendering a form](/docs/formidable/displaying-forms/rendering).
 
 ## Requirements
 
@@ -70,6 +64,6 @@ Already comfortable? Jump to the [form tag reference](/docs/formidable/reference
 | **PHP** | 8.2 or later |
 | **Database** | Whatever your version of ExpressionEngine requires |
 
-:::note About the examples
-Template examples name the file they belong in. Where a page shows the HTML Formidable produces, it's labelled either **rendered output**, copied from a real install, or **illustrative**, written by hand to show a shape. Every tag parameter in these docs is checked against the add-on's source each time the site builds.
+:::note Examples
+Template examples show the file they belong in. HTML labelled **rendered output** was copied from a real site. HTML labelled **illustrative** was written by hand.
 :::

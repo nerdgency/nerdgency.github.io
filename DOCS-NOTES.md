@@ -5,7 +5,8 @@ Internal notes for the v1.0.0 documentation. Not published (outside `docs/` and 
 ## Structure and design (October 2026 rewrite)
 
 - **Organisation** follows Laravel's docs: `sidebars.js` lists every page by hand, in sections that run Prologue → Getting started → Building forms → Displaying forms → Submissions → Automation → Control panel → Headless → Reference → Extending. Each section is a folder under `docs/formidable/`, and the folder name is the URL segment. Add a page to `sidebars.js` or it will not appear.
-- **Pages open with `## Introduction`** after the title, then task-shaped sections. Titles are short nouns ("Validation", "Workflows").
+- **Pages open with a sentence or two** straight after the title, saying what the thing is and when to use it. There's no `## Introduction` heading on Formidable's pages. Titles are short nouns ("Validation", "Workflows").
+- **Plain language.** Short sentences, one idea each. Say what it does and how to use it. Leave out slogans, reasons for design decisions and how it works inside, unless the reader needs them to use it. Use bold for the names of buttons, tabs and settings. If you reword a heading, keep its old anchor with `{#old-anchor}`.
 - **Design**: tokens in `src/css/theme/tokens.css` (paper and ink, amber accents, Fraunces / Inter / JetBrains Mono), element styling in `base.css`, code colours in `src/theme/prism-nerdgency.js` (one dark theme for both modes). The navbar logo (`src/theme/Navbar/Logo`) and footer (`src/theme/Footer`) are ejected components. Marketing pages build from `src/components/Marketing`.
 - **Code blocks** name their file with `title=`. Tags with three or more parameters are broken one parameter per line.
 
@@ -47,7 +48,7 @@ PHP examples (custom fieldtype, custom connection, webhook receiver) were linted
 4. **Reply-to in workflow emails.** Resolved: it can include answers (`{field:email}`), like the subject, and only valid addresses are kept (`WorkflowRunner::composeEmail`).
 5. **Lang string drift:** `permissions.formidable_manage_registry_desc` says "templates"; the permission guards Themes.
 6. **The add-on's own docs have drifted** from the code. Examples: `tags/form.md` documents `js_honeypot=` (code reads `honeypot_js=`), `columns=` (code reads `template_columns=`, default 12 not 16), `{has_errors}`/`{errors}` (code: `{form_has_errors}`/`{form_errors}`), `{field_has_conditions}`, `{field_conditions}`, `{field_condition_attributes}` (code: `_show`/`_require` variants), `{form_uses_captcha}` (not published), `form:setting:submission_prefix` (code: `submission_name`). `templating-regions.md` uses `form="contact"` and "thirteen regions". `concepts.md` uses `label_attribute`. `channel-field.md` uses `columns=` and `template=`. `fieldtypes.mdx` lists the wrong encryptable fieldtypes. Run `node scripts/check-docs.mjs <path>` against that folder to find more.
-7. **Version.** Resolved: `FORMIDABLE_VERSION` is 1.2.0 (dated 23 December 2026), and `sync:source` records it.
+7. **Version.** Resolved: `FORMIDABLE_VERSION` is 1.2.0 (dated 26 December 2026), and `sync:source` records it.
 
 ## Unresolved questions
 

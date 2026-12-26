@@ -1,6 +1,6 @@
 ---
 title: Upgrade guide
-description: What happens each time Formidable updates, and what changes when you move from a pre-release build to 1.0.
+description: What happens each time Formidable updates, what to check when you move to 1.2, and what changed from the pre-release builds.
 keywords:
   - formidable
   - upgrade
@@ -11,36 +11,46 @@ keywords:
 
 ## Every update
 
-The steps themselves are short: replace two folders, then choose **Update** on the **Add-Ons** screen. See [Installation](/docs/formidable/getting-started/installation#updating). Each time the update runs, Formidable:
+Replace the two Formidable folders, then choose **Update** on the **Add-Ons** screen. See [Installation](/docs/formidable/getting-started/installation#updating). The update:
 
-- stops before anything changes if PHP is older than 8.2;
-- runs any new database migrations;
-- adds any fieldtypes and fieldtype groups the new release ships that your site doesn't have yet. Fieldtypes you already have are never changed, because they can be edited in the control panel;
-- clears each member's cached Jump Menu, so new commands appear straight away.
+- stops before changing anything if your PHP version is older than 8.2;
+- updates the database;
+- adds any new fieldtypes. The ones you already have aren't changed;
+- clears the Jump Menu cache, so new commands show up.
 
-The fieldtype step can also be run on its own, from the command line or from [Utilities](/docs/formidable/control-panel/utilities):
+You can also add new fieldtypes on their own, from the command line or [Utilities](/docs/formidable/control-panel/utilities):
 
 ```bash
 php system/ee/eecli.php formidable:sync-fieldtypes
 ```
 
+## From 1.1 to 1.2
+
+You don't need to change your templates. After updating, check these:
+
+- **Who can read encrypted answers.** Every role with **View submissions** or **Manage submissions** gets the new **View encrypted answers** permission. If a role shouldn't have it, turn it off under [Permissions](/docs/formidable/control-panel/permissions).
+- **Radio buttons and checkboxes in repeating sections.** If you write these inputs in your own template, name them with `{field_input_name}`. If a theme displays them, you don't need to do anything.
+- **Extensions that use workflow hooks.** Four hooks now also run when someone previews a workflow. If your extension does something real, such as calling another service, check the new [`$preview`](/docs/formidable/extending/hooks#formidable_workflow_email) argument first.
+
+Keep the database backup you made before updating. If you go back to 1.1, you'll have to re-enter any connection passwords saved in 1.2.
+
 ## From a pre-release build to 1.0
 
-### Reinstall, rather than update
+### Reinstall instead of updating {#reinstall-rather-than-update}
 
-Formidable's database tables were rebuilt for 1.0: each table is now created whole by a single migration. A site running a pre-release build can't update in place.
+You can't update a pre-release build to 1.0, because the database tables changed too much.
 
-1. **Export what you want to keep.** Open each form's **Submissions** and export them.
-2. **Uninstall** Formidable on the **Add-Ons** screen. This deletes every form and submission.
-3. **Replace both folders** with the 1.0 release, then **Install**.
+1. Export the submissions you want to keep from each form's **Submissions** screen.
+2. Uninstall Formidable on the **Add-Ons** screen. This deletes every form and submission.
+3. Replace both folders with the 1.0 release and choose **Install**.
 
-Once you're on 1.0, every later release updates in place as described above.
+After that, updates work as described above.
 
 ### A form field is a workflow recipient only when you allow it
 
-A workflow email's **form field** recipient used to send to whatever the field contained, which let anyone who could submit the form choose an address for your site to email. Now it sends only to:
+Workflow emails used to go to any address in the **form field** recipient, so visitors could choose who your site emailed. Now it only works with:
 
-- the addresses behind a **Recipients** option list;
+- the addresses in a **Recipients** option list;
 - members chosen from a **Members** option list;
 - a field with **Allow as Workflow Recipient** turned on.
 
@@ -48,7 +58,7 @@ See [Let visitors choose the recipient](/docs/formidable/automation/email-notifi
 
 ### Rule Method is now part of the tag
 
-The form-level **Rule Method** setting is gone. Rules set on the tag merge with the field's saved rules. Start the value with `=` to replace them instead:
+The **Rule Method** setting on forms is gone. Rules on the tag are added to the field's saved rules. To replace them, start the value with `=`:
 
 ```ee title="templates/default_site/contact.group/index.html"
 {exp:formidable:form
@@ -59,7 +69,7 @@ The form-level **Rule Method** setting is gone. Rules set on the tag merge with 
 
 ### URL tags were replaced by the JSON API
 
-The signed-URL tags `submissions_url` and `form_json_url` were removed. The [JSON API](/docs/formidable/headless/json-api) decides on each request who may read what, so there's nothing to sign into a URL. Print an API address with [`{exp:formidable:api_url}`](/docs/formidable/reference/tags/api-url):
+The `submissions_url` and `form_json_url` tags were removed. Use the [JSON API](/docs/formidable/headless/json-api) instead. You can get its address with [`{exp:formidable:api_url}`](/docs/formidable/reference/tags/api-url):
 
 ```ee title="templates/default_site/contact.group/index.html"
 {exp:formidable:api_url form_handle="contact_us" submissions="yes"}
@@ -67,4 +77,4 @@ The signed-URL tags `submissions_url` and `form_json_url` were removed. The [JSO
 
 ### Dates and times are separate fieldtypes
 
-The single **Dates & Times** fieldtype with an input-type dropdown is now a group of five fieldtypes: **Date**, **Date & Time**, **Time**, **Month** and **Week**. Each compares its own kind of value in conditions and in the submissions filter. Choose the matching fieldtype when you rebuild a form.
+The single **Dates & Times** fieldtype is now five: **Date**, **Date & Time**, **Time**, **Month** and **Week**. Choose the one you need when you rebuild a form.

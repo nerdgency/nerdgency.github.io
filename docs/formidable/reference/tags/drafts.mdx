@@ -1,7 +1,7 @@
 ---
 title: "{exp:formidable:drafts}"
 sidebar_label: "{exp:formidable:drafts}"
-description: Lists the logged-in member's unfinished save-and-resume drafts, with a link back to each, for an account page.
+description: Lists the logged-in member's unfinished drafts, with a link to each.
 formidable_tag: drafts
 keywords:
   - formidable
@@ -11,10 +11,9 @@ keywords:
 
 # `{exp:formidable:drafts}`
 
-Lists the logged-in member's unfinished [save-and-resume](/docs/formidable/submissions/save-and-resume) drafts, most recently saved first, with a link back to each. Use it on an account page: "Forms you have not finished".
+Lists the logged-in member's unfinished [drafts](/docs/formidable/submissions/save-and-resume), newest first, with a link to finish each one. Use it on an account page.
 
-It only ever lists the drafts of the member viewing the page. A guest gets `{if no_results}`. Drafts past their expiry are left out, since their links no longer open them.
-
+Guests see the `{if no_results}` content. Expired drafts aren't listed.
 
 ## Parameters
 
@@ -38,16 +37,16 @@ How many to list, at most 100.
 
 ## Variables
 
-| Variable | |
+| Variable | What it is |
 | --- | --- |
-| `{resume_url}` | The link back to the draft, on the page the form was saved from |
+| `{resume_url}` | The link to the draft |
 | `{form_name}`, `{form_handle}` | The form |
-| `{draft_name}` | The draft's name, from the form's submission name setting, with the answers saved so far |
-| `{saved_at}` | When it was last saved. Accepts `format=` |
-| `{started_at}` | When it was first saved. Accepts `format=` |
-| `{expires_at}` | When it can no longer be resumed, or `0` if drafts never expire. Accepts `format=` |
+| `{draft_name}` | The draft's name, from the form's submission name setting |
+| `{saved_at}` | When it was last saved. You can add `format=`. |
+| `{started_at}` | When it was first saved. You can add `format=`. |
+| `{expires_at}` | When it expires, or `0` if it doesn't. You can add `format=`. |
 | `{draft_page}` | The page it was saved on |
-| `{count}`, `{total_results}` | Position and total |
+| `{count}`, `{total_results}` | Its place in the list, and how many there are |
 
 ```ee title="templates/default_site/account.group/index.html"
 <h2>Forms you have not finished</h2>

@@ -1,6 +1,6 @@
 ---
 title: Getting help
-description: How to report a bug, ask for a feature or a new fieldtype, and report a security vulnerability privately.
+description: How to report a bug, ask for a feature or fieldtype, and report a security problem privately.
 keywords:
   - formidable
   - support
@@ -12,61 +12,57 @@ keywords:
 
 # Getting help
 
-Formidable's issues are tracked in public on GitHub, at [nerdgency/ee-addon-issues](https://github.com/nerdgency/ee-addon-issues), shared with Nerdgency's other add-ons and labelled `formidable`. That's the place for bug reports, feature requests and ideas for new fieldtypes. The **Support** card on Formidable's dashboard links straight to it.
+Report bugs and suggest features on [GitHub](https://github.com/nerdgency/ee-addon-issues). Nerdgency's other add-ons use the same tracker, and Formidable's issues are labelled `formidable`. The **Support** card on Formidable's dashboard links to it.
 
-Security vulnerabilities are the one exception. **Never report one in a public issue.** Email it instead (see [below](#reporting-a-security-vulnerability)).
+**Don't report security problems there.** [Email them](#reporting-a-security-vulnerability) instead.
 
 ## Before you report
 
-1. **Check [Troubleshooting](./troubleshooting.md).** Most problems are quiet rather than broken: a field that renders nothing, a script that never loads, an email that was handed to a mail server that never delivered it. Adding `debug="on"` to the tag usually says why.
-2. **Update.** Make sure you're on the latest Formidable 1.x release. The [changelog](/docs/formidable/prologue/changelog) says what's been fixed.
-3. **Search the [open and closed issues](https://github.com/nerdgency/ee-addon-issues/issues?q=is%3Aissue+label%3Aformidable).** If someone has already reported it, add a 👍 or a comment with your details rather than opening a new issue. Upvotes help decide what gets done first.
+1. Check [Troubleshooting](./troubleshooting.md). Adding `debug="on"` to the tag often shows what's wrong.
+2. Update to the latest 1.x release. The [changelog](/docs/formidable/prologue/changelog) lists what's been fixed.
+3. [Search the existing issues](https://github.com/nerdgency/ee-addon-issues/issues?q=is%3Aissue+label%3Aformidable). If yours is there, add a 👍 or a comment instead of a new issue. Votes help us decide what to do first.
 
 ## Reporting a bug
 
 [Open a bug report](https://github.com/nerdgency/ee-addon-issues/issues/new?template=formidable-bug-report.yml) and include:
 
-1. **Versions:** Formidable, ExpressionEngine and PHP. Formidable's version is at the bottom of its dashboard.
-2. **What you did,** step by step, so someone else can make it happen again.
-3. **What you expected,** and **what happened instead.**
-4. **The template tag as written,** with every parameter, if the problem is on the front end.
-5. **Anything Formidable told you:** what `debug="on"` said, any `<!-- formidable: … -->` comment in the page source, and anything from the **Developer Log** (**Tools › Logs › Developer**) or the **Workflow Log**.
-6. **Screenshots** of the control panel or the page, if it helps.
+1. Your Formidable, ExpressionEngine and PHP versions. Formidable's is at the bottom of its dashboard.
+2. The steps that cause the problem.
+3. What you expected, and what happened.
+4. The template tag with every parameter, if the problem is on your site's pages.
+5. Any messages: what `debug="on"` said, `<!-- formidable: … -->` comments in the page source, and entries in the **Developer Log** (**Tools › Logs › Developer**) or **Workflow Log**.
+6. Screenshots, if they help.
 
 :::warning Leave out anything private
-Issues are public. Don't paste submissions, visitors' answers, API keys, Connection credentials, passwords or your `config.php`. Replace them with made-up values. If the problem only happens with real data, say so in the issue and we'll arrange a private way to look at it.
+Issues are public. Don't include real submissions, API keys, passwords, connection details or your `config.php`. Use made-up values. If the problem only happens with real data, say so and we'll arrange a private way to look at it.
 :::
 
 ## Requesting a feature
 
-[Open a feature request](https://github.com/nerdgency/ee-addon-issues/issues/new?template=formidable-feature-request.yml). The most useful requests describe **the problem you're trying to solve**, not only the solution you have in mind: what the form is for, what you tried, and where Formidable got in the way. There's often more than one way to solve it, and knowing the why helps find the best one.
+[Open a feature request](https://github.com/nerdgency/ee-addon-issues/issues/new?template=formidable-feature-request.yml). Tell us what the form is for, what you tried and where you got stuck. That helps more than a suggested solution on its own.
 
 ## Requesting a fieldtype
 
-New fieldtypes are welcome as requests too. Tell us:
+Tell us:
 
-- **What a visitor sees and does:** the control, and what they pick, type or upload.
-- **What gets stored,** and how it should look in the control panel, exports, emails and the API.
-- **Any service it depends on,** such as an address lookup or a payment provider.
-- **An example** of the field on another site, if you have one.
+- what visitors would see and do;
+- what should be saved, and how it should look in the control panel, exports, emails and the API;
+- any service it needs, such as an address lookup;
+- an example on another site, if you have one.
 
-If you'd rather build it yourself, see [Custom fieldtypes](/docs/formidable/extending/custom-fieldtypes).
+You can also build your own. See [Custom fieldtypes](/docs/formidable/extending/custom-fieldtypes).
 
 ## Reporting a security vulnerability
 
-If you think you've found a security problem in Formidable, such as a way to bypass validation or spam protection, read submissions you shouldn't, run code, or reach the API without permission, **email [security@nerdgency.ca](mailto:security@nerdgency.ca)**. Don't open a public issue, post in a forum or share it anywhere else until a fix is released.
+If you find a security problem in Formidable, email [security@nerdgency.ca](mailto:security@nerdgency.ca). Please don't share it publicly until a fix is released.
 
 Include:
 
-1. **What the problem is** and what an attacker could do with it.
-2. **How to reproduce it:** the steps, the requests, and the form or settings involved.
-3. **The versions** of Formidable, ExpressionEngine and PHP you tested.
-4. **Anything you've found that limits it,** such as a setting that has to be on or a permission the attacker needs.
+1. What the problem is and what someone could do with it.
+2. The steps to reproduce it, with the form or settings involved.
+3. The Formidable, ExpressionEngine and PHP versions you tested.
+4. Anything that limits it, such as a setting that has to be on or a permission that's needed.
 
-What happens next:
+We'll confirm that we got your report and keep you updated. Once we've confirmed the problem, we'll release a fix as soon as we can and mention it in the release notes. We're happy to credit you. Tell us the name to use, or that you'd rather stay anonymous.
 
-- We'll confirm we've received your report and keep you updated while we look into it.
-- Once it's confirmed, we'll work on a fix and release it as soon as we can. The release notes will say that a security issue was fixed.
-- We're glad to credit you in the release notes. Tell us the name you'd like used, or that you'd rather stay anonymous.
-
-Please test only against your own installations, and never against a site you don't own or have permission to test.
+Only test on your own sites, or ones you have permission to test.

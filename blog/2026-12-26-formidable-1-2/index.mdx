@@ -1,0 +1,96 @@
+---
+slug: formidable-1-2
+title: "Formidable 1.2: better locks, and a few new fields"
+description: Formidable 1.2 adds sealed forms, encrypted uploads, an access log and tools for deleting old data, along with Date Range and Ranking fields, workflow previews and a report for every form.
+authors: [nerdgency]
+tags: [formidable, release]
+keywords:
+  - formidable
+  - expressionengine forms
+  - encrypted forms
+  - form security
+  - encrypted file uploads
+  - date range field
+  - ranking field
+image: /img/blog/formidable-1-2-social.png
+---
+
+![Formidable 1.2: new fields, and answers under lock and key](/img/blog/formidable-1-2-hero.png)
+
+Forms end up holding things nobody planned to keep. Dates of birth, medical notes, a scan of somebody's passport from three summers ago. It all sits on the server until someone remembers it's there.
+
+A lot of Formidable 1.2 is about that. You can lock answers up properly, see who has been reading them, and get rid of them when you no longer need them. There are two new fieldtypes as well, and you can finally see what an email will look like before it goes out.
+
+It's a free update for anyone on 1.x, and your templates don't need to change.
+
+{/* truncate */}
+
+## Answers only you can open
+
+Formidable could already encrypt an answer before saving it. That protects a stolen copy of the database, but the site still holds the key, so anyone who gets into the server can get at the answers too.
+
+**Sealed forms** fix that. You create a pair of keys in your browser. The site keeps one, which can only lock. You download the other, which is the only thing that unlocks, and the site never sees it. When you want to read a submission, you open it in the control panel, choose your key file, and the answers appear on your screen and nowhere else.
+
+There's a catch, and it's a big one: if you lose that file, the answers are gone. We can't get them back and neither can your host. Keep a copy somewhere safe, away from the site.
+
+Sealing also means the site can't use those answers, so they won't appear in emails or go to your CRM. For most forms, ordinary encryption is the better choice. For the few where it really matters, [sealed forms](/docs/formidable/submissions/sealed-forms) are there.
+
+## Files, roles and a record of who looked
+
+File fields can now encrypt what people upload. Each file is scrambled before it reaches the upload folder, so somebody who finds the address gets nothing useful. Your staff open it from the submission as they always have, and there's a command to encrypt the [files you already have](/docs/formidable/building-forms/fields#encrypted-uploads).
+
+There's a new permission called **View encrypted answers**. Take it away from a role and those people can still work through submissions, but the private parts are hidden. Everyone who can read those answers today still can after you update, so it's worth having a look at your roles.
+
+If a form has an encrypted field, Formidable also keeps an [access log](/docs/formidable/submissions/spam-and-security#the-access-log) of who opened, exported or read its submissions, and when.
+
+You used to have to decide whether to encrypt a field when you created it. Now you can turn it on whenever you like, and the answers you already have are encrypted too. You can also give Formidable its own [encryption key](/docs/formidable/submissions/spam-and-security#encryption-keys) and change it later without losing anything.
+
+And if you're not sure where your site stands, look at the health panel. It now points out things like a short encryption key, a form with no spam protection, or a field called "Passport number" that isn't encrypted.
+
+## Clearing out old data
+
+The safest answer is one you've already deleted. Set a number of days on a form, or for the whole site, and older submissions are [removed along with their files](/docs/formidable/submissions/managing-submissions#deleting-old-submissions). It's off until you turn it on, and it needs a daily cron job.
+
+If somebody writes to ask what you hold about them, you can now [look them up by email address](/docs/formidable/submissions/managing-submissions#one-persons-data), export what's there, and erase it. You see the list before anything is deleted.
+
+## New fields
+
+**Date Range** asks for a start and an end date together. You can set how early, how late, how short and how long, so nobody books a one-night stay when the minimum is two.
+
+**Ranking** lets people drag choices into order, or use buttons if they'd rather not drag. Ask for all of them or only the top three. The form's report then shows which choices did best.
+
+A few familiar fields have picked up new options:
+
+- Select, Radio Buttons and Checkboxes can offer **Other**, with a box to write in.
+- Email and Password can be **asked for twice**, to catch typos.
+- Telephone can take **international numbers**. Visitors pick a country, and the number is checked against how numbers work there.
+
+They're all on the [fieldtypes page](/docs/formidable/building-forms/fieldtypes).
+
+## See it before you send it
+
+Every workflow has a **Preview** tab. For an email, it shows who will get it, the subject, and the message as it will look, using made-up answers or a real submission. You can send a test to yourself. Webhooks and CRM connections have a preview too, so you can check exactly what will be sent without sending it.
+
+There's also a line that answers a question we've all asked at some point: [would this even run?](/docs/formidable/automation/workflows#would-this-run) It goes through the workflow's conditions and tells you which ones pass and which don't.
+
+## Smaller things worth knowing
+
+- Every form has a **Report** tab with submissions over time, by status, and how its workflows did.
+- Forms can have an **opening date**, and closing dates can have a time.
+- You can **duplicate** a single field, workflow or action.
+
+## Please update, even if you don't need any of this
+
+1.2 fixes a security problem in Name and Address fields. Text typed into one wasn't always made safe before it was shown again, for example when a form came back with an error. If you use either field on a public form, update soon.
+
+It also fixes radio buttons, checkboxes, ratings, scales and image choices inside repeating sections. Their answers weren't being saved. If you have a form like that, the missing answers can't be recovered, but new ones will be kept once you've updated.
+
+The rest is in the [changelog](/docs/formidable/prologue/changelog#120--26-december-2026).
+
+## Updating
+
+You need ExpressionEngine 7.5 or later and PHP 8.2 or later. Back up your database, replace the two Formidable folders, then choose **Update** on the **Add-Ons** screen. The [upgrade guide](/docs/formidable/prologue/upgrade-guide#from-11-to-12) covers what to check afterwards.
+
+If you don't have Formidable yet, it's $85 in the [ExpressionEngine add-on store](https://expressionengine.com/add-ons/formidable).
+
+Found a problem, or got an idea for the next one? [Tell us on GitHub](https://github.com/nerdgency/ee-addon-issues/issues).

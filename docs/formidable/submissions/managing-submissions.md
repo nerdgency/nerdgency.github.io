@@ -1,6 +1,6 @@
 ---
 title: Managing submissions
-description: Reviewing, filtering, editing and exporting submissions in the control panel, with saved views and statuses.
+description: Find, edit, export and delete submissions, see reports, and handle requests about someone's data.
 keywords:
   - formidable
   - submissions
@@ -10,18 +10,16 @@ keywords:
 
 # Managing submissions
 
-## Introduction
+To see a form's submissions, open **Submissions** from the **Forms** screen, or type **submissions…** in the Jump Menu. The [dashboard](/docs/formidable/control-panel/dashboard) shows the latest ones from every form.
 
-Every stored submission belongs to one form and has a status. The [dashboard](/docs/formidable/control-panel/dashboard) shows the latest across all your forms. For everything else, open a form's **Submissions** from the **Forms** listing, or type **submissions…** in the Jump Menu and pick the form.
+## The list {#the-listing}
 
-## The listing
+- **Filter** submissions with [conditions](/docs/formidable/building-forms/conditions#operators).
+- **Choose columns** from the submission's details and the form's fields.
+- **Save a view** to keep a filter with its columns, page size and sort order. Views are saved per form and per member. You can use one in a template with `view=` on [`{exp:formidable:submissions}`](/docs/formidable/reference/tags/submissions), which applies its filter, page size and sort order.
+- **Tick several** to delete them or run a [submission action](/docs/formidable/submissions/submission-actions#in-bulk).
 
-- **Filter** with the same condition builder used everywhere in Formidable. A field's operators match its kind of answer. See [Conditions](/docs/formidable/building-forms/conditions#operators).
-- **Choose columns**: the submission's own details (name, status, member, dates) and any of the form's fields.
-- **Save a view.** A saved view is a named filter, set of columns, page size and sort, stored for one form and one member. Switch between views from the listing. A view can also be used from a template: `view=` on [`{exp:formidable:submissions}`](/docs/formidable/reference/tags/submissions) applies its filter, page size and sort.
-- **Delete** submissions in bulk, or run one of the form's [submission actions](/docs/formidable/submissions/submission-actions#in-bulk) on them.
-
-Answers are shown the way they read, with an option's label rather than its stored value, and a file's name. Encrypted answers are not decrypted in the listing, so a glance at the list never discloses them in bulk.
+The list never shows encrypted answers.
 
 <Screenshot
   img={require('@site/static/img/screenshots/formidable/submissions-listing.png')}
@@ -32,18 +30,21 @@ Answers are shown the way they read, with an option's label rather than its stor
 
 ## One submission
 
-Opening a submission shows every answer, decrypted, and lets you change its status and edit its answers. The page has two tabs: the submission, with its details and every answer (headed by page on a multi-page form), and its workflow runs. The form's [submission actions](/docs/formidable/submissions/submission-actions) you may run appear above the details, and an **Activity** tab lists the ones that have run. Each answer is as wide as its field is in the form builder, so the page reads like the form.
+Open a submission to read its answers, edit them or change its status. The fields are laid out as they are on the form.
 
-- **Repeating sections** appear as a table of rows. Edit any row, move rows up and down, add rows and remove them, within the section's minimum and maximum. Rows keep the order the visitor gave them.
-- **File uploads** appear as cards with the file's name, type and size, and a thumbnail for images. Choose a different file from ExpressionEngine's file picker, or mark one to remove when you save.
-- **Signatures** show the signature itself, whether it was saved with the submission or as a file, with when it was signed when the field records that. You can remove a signature but not draw a new one: signing on a visitor's behalf isn't the same as fixing a typo.
-- **Names and addresses** have a box per part. Saving rebuilds the whole answer from the parts, so `{field:name:first}` and the full name always agree.
-- **Dates, times and colours** use the browser's own pickers. An answer the picker can't read, such as a date typed in another format, stays in a text box so saving never loses it.
-- **Attribution** is shown, not edited: it records where the visitor came from.
-- **Saving works out computed answers again**, so correcting a quantity corrects its total.
-- **Saving can run workflows.** A changed answer raises **Submission Updated**, and a new status raises **Submission Status Changed**. The **Run workflows** switch decides whether they run for this save. Saving without changing anything runs nothing.
+Any [submission actions](/docs/formidable/submissions/submission-actions) you can use are at the top. The **Activity** tab lists the ones that have been used.
 
-The **Workflow runs** tab shows the form's workflows, read-only, as **Simple**, **Detailed** and **Recent runs**. It opens on the runs for this submission: what each workflow did, whether it succeeded, and a link to this submission in the full log.
+- **Repeating sections** are tables. You can edit, add, remove and move rows.
+- **Files** are cards with a thumbnail for images. You can choose a different file, or mark one to be removed when you save.
+- **Signatures** can be removed but not redrawn. You'll see when it was signed, if the field records that.
+- **Names and addresses** have a box for each part.
+- **Dates, times and colours** use the browser's pickers. If the picker can't read an answer, you get a text box instead.
+- **Attribution** can't be edited.
+- **Computed fields** are recalculated when you save.
+
+Saving can run workflows. Changing an answer triggers **Submission Updated**, and changing the status triggers **Submission Status Changed**. Turn off **Run workflows** if you don't want this. If you save without changing anything, nothing runs.
+
+The **Workflow runs** tab shows what each workflow did with this submission and links to the full log.
 
 <Screenshot
   img={require('@site/static/img/screenshots/formidable/submission-rows.png')}
@@ -54,81 +55,87 @@ The **Workflow runs** tab shows the form's workflows, read-only, as **Simple**, 
 
 ## Export
 
-**Export** downloads exactly what the listing shows: every submission that matches the current filter (not just one page), with the columns of the current view. Formats:
+**Export** downloads every submission that matches the current filter, with the columns you can see.
 
-| Format | Shape |
+| Format | What you get |
 | --- | --- |
-| CSV | One row per submission, one column per chosen column. |
-| JSON | An object with `columns` (each key's label), `submissions` (one object per submission, keyed by field handle) and `count`. |
-| XML | One element per submission, one child element per column. |
-| TXT | A plain-text record per submission, with aligned labels. |
+| CSV | One row per submission. |
+| JSON | `columns` with each column's label, `submissions` with one object each, and `count`. |
+| XML | One element per submission. |
+| TXT | Plain text with labels. |
 
-A form with a [repeating section](/docs/formidable/building-forms/repeating-sections) also offers **Export as CSV, one line per row**. Each row gets its own line, with the submission's other answers repeated on every line, which is what a spreadsheet pivot wants.
+Forms with a [repeating section](/docs/formidable/building-forms/repeating-sections) also have **Export as CSV, one line per row**. The submission's other answers are repeated on each line.
 
-Exports decrypt encrypted answers, because they are a file someone with the **Manage submissions** permission deliberately asked for. Large forms export in batches, so memory use stays flat however many submissions match.
+Exports include encrypted answers if you have the **View encrypted answers** permission. Without it, those answers are hidden.
 
 ## Statuses
 
-A status has a name, a handle and a colour. Define the site's statuses on **Configuration › Statuses**, and a form's own on its **Statuses** tab. New submissions get the default status. Statuses can be reordered.
+Statuses track progress, such as "New", "In progress" and "Done". Each has a name, a handle and a colour. Set up the site's in **Configuration › Statuses**, or a form's own on its **Statuses** tab. You can reorder them.
 
-Use them to track progress ("New", "In progress", "Done") and to filter the listing. Templates can filter by status with `status="new|read"` on `{exp:formidable:submissions}`, and the JSON API accepts the same with `status=`.
+In templates, filter with `status="new|read"` on `{exp:formidable:submissions}`. The JSON API has `status=` too.
 
-## Storage choices
+## Choosing what's saved {#storage-choices}
 
-Two form settings decide what is kept:
+Two form settings control this:
 
-- **Enable storage** off means **workflows only**. Emails and connections still run, but no submission is stored.
-- **Store submission data** off keeps the submission row (its name, status, member and dates) but not the answers. Workflows still receive every answer.
+- Turn off **Enable storage** to save nothing. Emails and connections still run.
+- Turn off **Store submission data** to save the submission's name, status, member and dates without the answers. Workflows still get the answers.
 
-Fields with **Encrypt Stored Value** on (Advanced tab) are encrypted before they are written. See [Fieldtypes](/docs/formidable/building-forms/fieldtypes#which-fields-can-be-encrypted).
+To encrypt answers, turn on **Encrypt Stored Value** on a field's **Advanced** tab. See [Encryption](/docs/formidable/building-forms/fields#encryption).
 
 ## In templates and through the API
 
-- [`{exp:formidable:submissions}`](/docs/formidable/reference/tags/submissions) lists submissions in a template, or one submission by its public handle.
-- [`submission_handle=`](/docs/formidable/reference/tags/form#submission-handle) on the form tag pre-fills a form from a stored submission, so a visitor can [edit their answers](/docs/formidable/submissions/front-end-editing).
-- The [JSON API](/docs/formidable/headless/json-api) lists and reads submissions, and creates new ones.
+- [`{exp:formidable:submissions}`](/docs/formidable/reference/tags/submissions) lists submissions, or shows one by its handle.
+- [`submission_handle=`](/docs/formidable/reference/tags/form#submission-handle) on the form tag lets visitors [edit their answers](/docs/formidable/submissions/front-end-editing).
+- The [JSON API](/docs/formidable/headless/json-api) can list, read and create submissions.
 
 ## Reports
 
-A form's **Report** tab shows how it has been doing over the last 7 days, 30 days, 12 weeks or 12 months:
+A form's **Report** tab covers the last 7 days, 30 days, 12 weeks or 12 months:
 
-- **Submissions** in the period, compared with the period before, beside the all-time total, unfinished drafts and spam caught.
-- **Submissions over time**, per day, week or month in the site's time zone. Point at a bar for its number, or choose **Show as a table**.
-- **By status**: the status the period's submissions have now.
-- **Workflow runs**: how many of each workflow's runs succeeded, failed or were skipped, from the [workflow log](/docs/formidable/automation/workflow-log). The log keeps 30 days unless you change `formidable_workflow_log_days`, so longer periods may not count every run. The tab says when that's the case.
-- **Rankings:** for each [Ranking](/docs/formidable/building-forms/fieldtypes#ranking) field, every choice's average position, how often it was put first and how many people ranked it, most preferred first. Worked out from the newest 5,000 submissions in the period.
+- **Submissions** compared with the period before, along with the all-time total, unfinished drafts and spam caught.
+- **Submissions over time** by day, week or month. Point at a bar for its number, or choose **Show as a table**.
+- **By status**, using the status each submission has now.
+- **Workflow runs** that succeeded, failed or were skipped. The [workflow log](/docs/formidable/automation/workflow-log) only keeps 30 days unless you change `formidable_workflow_log_days`, so longer periods may be incomplete. The tab tells you if so.
+- **Rankings** for each [Ranking](/docs/formidable/building-forms/fieldtypes#ranking) field, with each choice's average position, how often it came first and how many people ranked it. This uses the newest 5,000 submissions.
 
-Drafts and spam aren't counted as submissions, and deleted submissions are no longer counted.
+Drafts, spam and deleted submissions aren't counted as submissions.
 
-The tab needs the **View submissions** [permission](/docs/formidable/control-panel/permissions), and the workflow figures need **View workflow log** too.
+You need the **View submissions** [permission](/docs/formidable/control-panel/permissions). The workflow figures also need **View workflow log**.
 
 ## Deleting old submissions
 
-To keep submissions only as long as you need them, set **Delete Submissions After (Days)** on a form's **General** tab, or for the whole site in **Configuration › Forms**. A form's own setting wins, `0` keeps that form's submissions forever, and by default nothing is deleted.
+Set **Delete Submissions After (Days)** on a form's **General** tab, or for the whole site in **Configuration › Forms**. The form's setting is used first, and `0` keeps that form's submissions forever. Nothing is deleted unless you set this.
 
-Submissions past that age are deleted for good, along with the files uploaded to them and their entries in the [workflow log](/docs/formidable/automation/workflow-log). Deleting is done by a command, so run it daily from cron:
+Run this command every day from cron:
 
 ```bash
 php system/ee/eecli.php formidable:submissions:prune
 ```
 
-Add `--dry-run` to see how many would go. If submissions become overdue because it isn't running, the [health checks](/docs/formidable/control-panel/configuration#health-checks) say so. Unfinished drafts have [their own expiry](/docs/formidable/submissions/save-and-resume).
+It permanently deletes older submissions with their files and [workflow log](/docs/formidable/automation/workflow-log) entries. Add `--dry-run` to see how many would be deleted.
 
-Deleting submissions lowers the form's count, so a form that closed at its submission limit can open again.
+If submissions are overdue because the command isn't running, the [health checks](/docs/formidable/control-panel/configuration#health-checks) will say so. Unfinished drafts have [their own setting](/docs/formidable/submissions/save-and-resume).
+
+Deleting submissions lowers the form's count, so a form that was full can open again.
 
 ## One person's data
 
-When someone asks what you hold about them, or asks you to delete it, use the **Privacy** commands on **Formidable › Utilities**, or the [command line](/docs/formidable/reference/command-line). Give an email address, a member ID or both. They find submissions, drafts included, that:
+If someone asks what you hold about them, or asks you to delete it, use the **Privacy** commands on **Formidable › Utilities** or the [command line](/docs/formidable/reference/command-line). Enter their email address, member ID or both. You'll get submissions and drafts that:
 
-- the member sent while signed in, including the member with that email address
-- have the address in an email field, even an encrypted one
+- they sent while logged in; or
+- have their address in an email field, including encrypted ones.
 
-1. **Find** lists them and says why each matched. Check the list: an address can be in a submission somebody else sent, such as a referral.
-2. **Export** prints them as JSON with their answers, to pass on.
-3. **Erase** lists them again. Tick **Erase them now** to delete them with their files and workflow log entries. To erase only some, give their submission numbers.
+1. **Find** lists them and explains why each one matched. Check the list, because their address might be in someone else's submission, such as a referral.
+2. **Export** gives you their answers as JSON.
+3. **Erase** lists them again. Tick **Erase them now** to delete them with their files and workflow log entries. To erase only some, enter their submission numbers.
 
-Erasing can't be undone. It doesn't reach emails already sent, other services your workflows sent answers to, your backups, or a form with no email field that was filled in by a guest. A file is left in the file manager if it wasn't uploaded with the submission, and the result says how many were.
+You can't undo this. It also doesn't cover:
 
-An address in a [sealed answer](/docs/formidable/submissions/sealed-forms) can't be found either. The commands say which forms that applies to. Open an export of those forms with your private key to search it, then erase by submission number from the submissions list.
+- emails already sent, and data sent to other services;
+- your backups;
+- submissions from guests on forms with no email field;
+- files that weren't uploaded with the submission. You'll see how many were left;
+- [sealed answers](/docs/formidable/submissions/sealed-forms). You'll see which forms have them. Open an export with your private key to search it, then erase by submission number.
 
-These commands need **Manage submissions**, **View encrypted answers** and **Run commands**.
+You need the **Manage submissions**, **View encrypted answers** and **Run commands** permissions.

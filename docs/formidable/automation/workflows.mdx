@@ -1,6 +1,6 @@
 ---
 title: Workflows
-description: What happens after a submission. Send emails, call webhooks and push to connections, each with its own conditions, and replay any run from the workflow log.
+description: Send emails, call webhooks and update other services when someone submits a form.
 keywords:
   - formidable
   - workflows
@@ -10,83 +10,90 @@ keywords:
 
 # Workflows
 
-## Introduction
-
-A **workflow** is something that happens after a submission: an email, a webhook call, or a push to a mailing list or CRM. Each form has its own workflows, on its **Workflows** tab, and each runs only when its conditions hold.
+A **workflow** does something after a form is submitted, such as sending an email, calling a webhook or adding someone to a mailing list. Each form has its own, on its **Workflows** tab.
 
 ## Creating a workflow
 
-Choose **Add Workflow** on the form's **Workflows** tab. A workflow has:
+Choose **Add Workflow** on the form's **Workflows** tab.
 
-| Setting | |
+| Setting | What it is |
 | --- | --- |
-| **Name** | For you. Shown in the log. |
-| **Enabled** | A switched-off workflow does not run. |
-| **Event** | **Submission Created**, **Submission Updated** (an edit from the control panel, or a visitor editing through `submission_handle=`), **Submission Created or Updated**, **Submission Status Changed** (see below), **Draft Saved** (a visitor saved the form to finish later) or **Draft Reminder** (a saved draft has waited the form's reminder days) or **Submission Action** (someone ran one of the form's [submission actions](/docs/formidable/submissions/submission-actions#with-workflows)). See [Save and resume](/docs/formidable/submissions/save-and-resume). |
+| **Name** | A name for you, shown in the log. |
+| **Enabled** | Whether it's switched on. |
+| **Event** | When it runs. See the table below. |
 | **Action** | **Send an email**, **Call a webhook** or **Send to a connection**. |
-| **Conditions** | Optional. The workflow runs only when they hold for the submitted answers, using the same [condition builder](/docs/formidable/building-forms/conditions) as fields. |
+| **Conditions** | Optional. It only runs if the answers meet these [conditions](/docs/formidable/building-forms/conditions). |
 
-Workflows receive every answer, including real file ids for uploads, even when the form does not store submissions or their data. A form with storage turned off is a **workflows only** form.
+| Event | When it runs |
+| --- | --- |
+| **Submission Created** | Someone submits the form. |
+| **Submission Updated** | Someone edits a submission in the control panel, or a visitor edits their own. |
+| **Submission Created or Updated** | Either of those. |
+| **Submission Status Changed** | A submission's status changes. |
+| **Submission Action** | Someone uses a [submission action](/docs/formidable/submissions/submission-actions#with-workflows). |
+| **Draft Saved** | A visitor [saves the form](/docs/formidable/submissions/save-and-resume) to finish later. |
+| **Draft Reminder** | A saved draft hasn't been finished after the number of days you set. |
+
+Workflows get every answer, even if the form doesn't store submissions.
 
 ## When a status changes
 
-**Submission Status Changed** runs when someone moves a submission to another status on its control panel page, or a [submission action](/docs/formidable/submissions/submission-actions) moves it. Use it to tell the person who submitted that their application was approved, or to push an accepted lead to a CRM.
+**Submission Status Changed** runs when someone changes a submission's status, or when a [submission action](/docs/formidable/submissions/submission-actions) does. You could use it to tell an applicant they've been approved.
 
-Pick which move with conditions: **Status** is the status it has now, and **Previous status** is the one it had. "Status is Approved" runs on any move to Approved; add "Previous status is Pending" to run only from Pending.
+Use conditions to choose which change. **Status** is the new one and **Previous status** is the old one. "Status is Approved" runs for any change to Approved. Add "Previous status is Pending" to run only when it was Pending before.
 
-The same save also runs **Submission Updated** workflows, first. **Submission Created or Updated** workflows run once for that save, not twice. The **Run workflows** switch on the submission's page silences both.
+Saving the change also runs **Submission Updated** workflows, first. **Submission Created or Updated** workflows run once. To stop all of them, turn off **Run workflows** on the submission's page.
 
 ## Send an email
 
-| Setting | |
+| Setting | What it is |
 | --- | --- |
-| **Recipients** | Any number of rows, each delivered as **To**, **Cc** or **Bcc**: a typed address, a member, every member of a role, or a **form field**. |
-| **From name**, **From email**, **Reply-to**, **Subject** | A blank From uses the site's webmaster name and address, and a blank Subject uses the form's name. The subject, the From name and Reply-to can include answers with `{field:HANDLE}`, so replying to a notification can go straight to the person who submitted: set Reply-to to `{field:email}`. Only valid addresses are kept (up to five), and Reply-to is left off when none is. The From email is always a fixed address, because mail sent "from" a visitor's address is usually rejected as spoofed. |
-| **Message** | One of the [email theme's](/docs/formidable/displaying-forms/themes#email-themes) messages, such as **Submission**, which lists every answer, or text written on the workflow. |
-| **Use the email layout** | Wrap the message in the email theme's `_layout`. |
-| **Attach uploaded files** | Attach the files uploaded with the submission. |
-| **Attachments** | Files from ExpressionEngine's file manager to attach to every email this workflow sends, such as a brochure. |
+| **Recipients** | Who gets it, as **To**, **Cc** or **Bcc**. Each can be an address, a member, everyone in a role, or a **form field**. |
+| **From name**, **From email** | Leave these blank to use the site's webmaster name and address. The name can include answers. The address can't, because emails that claim to come from a visitor are usually rejected. |
+| **Reply-to** | Where replies go. Use `{field:email}` to reply to the visitor. You can have up to five addresses. Invalid ones are left out. |
+| **Subject** | Can include answers, such as `{field:HANDLE}`. If it's blank, the form's name is used. |
+| **Message** | A message from the [email theme](/docs/formidable/displaying-forms/themes#email-themes), such as **Submission**, or your own text. |
+| **Use the email layout** | Puts the message inside the email theme's `_layout`. |
+| **Attach uploaded files** | Attaches the files from the submission. |
+| **Attachments** | Attaches files from the file manager, such as a brochure, to every email. |
 
-A **form field** recipient only sends to an address the field can safely resolve to. Otherwise anyone who submits the form could make your site email any address. The field must be one of:
+A **form field** recipient has to be one of these, so visitors can't make your site email anyone they like:
 
-- an option field whose choices come from **Recipients**, where each choice has addresses that never reach the page;
-- an option field whose choices are **Members**;
-- a field with **Allow as Workflow Recipient** turned on, such as a "send me a copy" email field. Turn that on only where you mean it.
+- a choice field that uses **Recipients**;
+- a choice field that uses **Members**;
+- a field with **Allow as Workflow Recipient** turned on.
 
-See [Email notifications](/docs/formidable/automation/email-notifications) for a worked example.
+See [Email notifications](/docs/formidable/automation/email-notifications) for an example.
 
 ### Previewing an email
 
-The **Preview** tab shows the email as it would be sent with the settings as they are now, saved or not: who receives it and why, the subject, any attachments, the message in its email theme at **Desktop** or **Phone** width, and the **Plain text** version. It updates by itself when you change a setting. Choose **Refresh** after changing something outside the workflow, such as the email theme's templates.
+The **Preview** tab shows who will get the email and why, the subject, attachments, and the message at **Desktop** or **Phone** width or as **Plain text**. It uses your current settings, even if you haven't saved them, and updates as you change them. If you change something outside the workflow, such as an email template, choose **Refresh**.
 
-Under **Answers**, choose what fills the message:
+Under **Answers**, choose **Sample answers** or a recent submission. To use a submission, you need the **View submissions** [permission](/docs/formidable/control-panel/permissions).
 
-- **Sample answers**, made up to suit the form's fields.
-- **The latest submission**, or another recent one. This needs the **View submissions** [permission](/docs/formidable/control-panel/permissions).
+You'll see a warning if:
 
-Warnings point out what's easy to miss before an email goes out:
+- nobody would get the email;
+- there's no subject;
+- a variable isn't filled in, because it's misspelled or its field has been renamed or deleted;
+- a link or image doesn't have a full address, so it won't work in an email;
+- it includes encrypted answers, which would be sent unprotected.
 
-- nobody would receive it;
-- it has no subject of its own, so the form's name is used;
-- a variable isn't filled in, because it's misspelled or its field was renamed or deleted;
-- a link or image has a relative address, which won't work in an inbox;
-- the message includes answers from encrypted fields, which leave the site in plain text.
-
-**Send a test to** your address sends the previewed email to you, marked `[Test]`, through the site's real mail settings. The workflow's own recipients don't receive it, and it isn't recorded in the workflow log. You can send five tests a minute.
+**Send a test to** your address sends you the email, marked `[Test]`. The real recipients don't get it, and it isn't added to the workflow log. You can send five a minute.
 
 ## Call a webhook
 
-Posts the submission as JSON to a URL.
+Sends the submission to a URL as JSON.
 
-| Setting | |
+| Setting | What it is |
 | --- | --- |
-| **URL** | Where to post. |
-| **Secret** | Optional. When set, each request carries an `X-Formidable-Signature` header: the HMAC-SHA256 of the request body, keyed with the secret. |
-| **What to send** | Any of: the form (id, handle, name), the submission (id, status, member id, date), the answers, and the member who submitted. The event name is always sent. |
-| **Member details** | Which member fields to include, when the member is sent: username, screen name, email address, primary role, join date, and custom member fields. |
-| **Leave out of the answers** | Answers not to send, such as anything sensitive the receiving service does not need. |
+| **URL** | Where to send it. |
+| **Secret** | Optional. Adds an `X-Formidable-Signature` header so the receiver can check that the request came from you. |
+| **What to send** | The form (id, handle, name), the submission (id, status, member id, date), the answers, and the member. The event name is always sent. |
+| **Member details** | Which member details to include, such as username, email address or custom member fields. |
+| **Leave out of the answers** | Answers you don't want to send. |
 
-To check a signature, compute the HMAC of the raw request body with your secret and compare it with the header in constant time:
+The signature is an HMAC-SHA256 of the request body, made with your secret. To check it:
 
 ```php title="webhook-receiver.php"
 <?php
@@ -105,47 +112,47 @@ $payload = json_decode($body, true);
 
 ### Previewing a webhook
 
-The **Preview** tab shows where the webhook posts, whether it's signed, and the exact JSON it would send with the settings as they are now, saved or not. Nothing is posted. Choose the answers as for [an email](#previewing-an-email). Sample answers have no member, so any member details shown are your own.
+The **Preview** tab shows the URL, whether the request is signed, and the exact JSON. Nothing is sent. Choose the answers in the same way as for [an email](#previewing-an-email). Sample answers have no member, so your own details are shown.
 
-Warnings point out a missing URL, one that isn't `http://` or `https://`, one that sends the submission unencrypted, and answers from encrypted fields.
+You'll see a warning if the URL is missing, doesn't start with `http://` or `https://`, or isn't secure, or if you're sending encrypted answers.
 
 ## Send to a connection
 
-Pushes the submission to a third-party service through a saved [connection](/docs/formidable/automation/connections): a mailing list or a CRM.
+Sends the submission to a mailing list or CRM, using a saved [connection](/docs/formidable/automation/connections).
 
-| Setting | |
+| Setting | What it is |
 | --- | --- |
 | **Connection** | Which saved connection to use. |
-| **Target** | The list, audience or object at the provider, where the provider needs one. |
-| **Mapping** | Which form field fills which of the provider's fields. |
+| **Target** | The list, audience or object to add to, if the service needs one. |
+| **Mapping** | Which form field fills in which of the service's fields. |
 
-Map form fields to `email`, `name`, `first_name`, `last_name`, `phone` and `company`, and each provider translates them into its own field names, so one mapping works with any provider. Any other key is sent as that provider's own custom field, named exactly as the provider knows it.
+You can use `email`, `name`, `first_name`, `last_name`, `phone` and `company` with any service. Formidable translates them to the service's own names. For a custom field, use the service's name for it.
 
 ### Previewing a connection
 
-The **Preview** tab shows which service the workflow sends to, into what, and each value it would send, with the field it comes from. Nothing is sent, and the service isn't contacted. Each service then uses its own names for the common keys, such as `FNAME` for `first_name` in Mailchimp. After a real run, the [workflow log](/docs/formidable/automation/workflow-log) shows the exact request.
+The **Preview** tab shows the service, the target and each value, with the field it comes from. Nothing is sent. The service may use different names, such as `FNAME` for `first_name` in Mailchimp. The [workflow log](/docs/formidable/automation/workflow-log) shows the exact request after a real run.
 
-Warnings point out a connection that's missing or switched off, nothing mapped, a mapped field that's no longer on the form, no valid email address for a service that needs one, and answers from encrypted fields.
+You'll see a warning if the connection is missing or switched off, nothing is mapped, a mapped field is no longer on the form, a needed email address is missing, or you're sending encrypted answers.
 
 ## Would this run?
 
-At the top of every workflow's **Preview** tab, **Would this run?** checks its conditions against the sample answers or the submission you choose. It lists each condition, whether it's met, and the answer it was asked about, so you can see which one stops a workflow.
+This is at the top of the **Preview** tab. It checks the workflow's conditions against the sample answers or a submission, and shows which ones are met.
 
-- A submission is checked as it is now. If it has changed since the event, the answer can differ from what happened then.
-- A condition on the previous status or the submission action uses a made-up one, because only the event itself has it. The tab says when that's the case.
-- A workflow that's switched off is still checked, with a reminder that it's off.
+- It uses the submission as it is now, which may have changed since it was sent.
+- Conditions on the previous status or a submission action use a made-up value. You'll see a note when that happens.
+- It still checks a workflow that's switched off, and reminds you that it's off.
 
-For what happened on a real event, see the [workflow log](/docs/formidable/automation/workflow-log).
+To see what really happened, use the [workflow log](/docs/formidable/automation/workflow-log).
 
 ## Reading the results
 
-Every run is recorded, with what it sent and what came back. A form's **Workflows** tab switches between three views:
+A form's **Workflows** tab has three views:
 
-- **Simple**: a table of the form's workflows, each with when it runs, what it does and to whom, whether it has conditions, how its last run went, and whether it's on. Click a name to edit it.
-- **Detailed**: each workflow written out in words, conditions and all.
-- **Recent runs**: the latest runs, filterable by result, with a link to the full log. The tab shows a red dot when a workflow's most recent run failed.
+- **Simple** is a table showing when each workflow runs, what it does, how the last run went and whether it's on. Click a name to edit it.
+- **Detailed** describes each workflow in words.
+- **Recent runs** lists the latest runs, with a link to the full log. The tab has a red dot if any workflow's last run failed.
 
-To run workflows in the background with retries, add a queue. Both are covered in [The workflow log and queue](/docs/formidable/automation/workflow-log).
+To run workflows in the background and retry ones that fail, see [the workflow log and queue](/docs/formidable/automation/workflow-log).
 
 <Screenshot
   img={require('@site/static/img/screenshots/formidable/workflows.png')}
@@ -156,4 +163,8 @@ To run workflows in the background with retries, add a queue. Both are covered i
 
 ## For developers
 
-Formidable calls hooks at each step: [`formidable_workflow_should_run`](/docs/formidable/extending/hooks#formidable_workflow_should_run) to veto a workflow, [`formidable_workflow_email`](/docs/formidable/extending/hooks#formidable_workflow_email), [`formidable_webhook_payload`](/docs/formidable/extending/hooks#formidable_webhook_payload) and [`formidable_connection_payload`](/docs/formidable/extending/hooks#formidable_connection_payload) to change what's sent, and [`formidable_workflow_complete`](/docs/formidable/extending/hooks#formidable_workflow_complete) after each run.
+These [hooks](/docs/formidable/extending/hooks) let you change how workflows run:
+
+- [`formidable_workflow_should_run`](/docs/formidable/extending/hooks#formidable_workflow_should_run) can stop a workflow.
+- [`formidable_workflow_email`](/docs/formidable/extending/hooks#formidable_workflow_email), [`formidable_webhook_payload`](/docs/formidable/extending/hooks#formidable_webhook_payload) and [`formidable_connection_payload`](/docs/formidable/extending/hooks#formidable_connection_payload) can change what's sent.
+- [`formidable_workflow_complete`](/docs/formidable/extending/hooks#formidable_workflow_complete) runs afterwards.

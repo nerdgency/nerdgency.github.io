@@ -1,6 +1,6 @@
 ---
 title: Rendering forms
-description: Go from the one-line form tag to your own markup one layer at a time, keeping everything Formidable does for you at each step.
+description: Use a form as the theme draws it, change parts of it, or write all the HTML yourself.
 keywords:
   - formidable
   - form tag
@@ -10,13 +10,11 @@ keywords:
 
 # Rendering forms
 
-## Introduction
-
-The form tag is built so you can take over one layer at a time. Each step below keeps everything from the step before that you did not replace. The examples render the same *Contact Us* form on a real install, and the output beside each template is what came back.
+You can let the theme draw the whole form, or write as much of the HTML as you want. The steps below go from the least work to the most. Each example uses the same *Contact Us* form.
 
 ## 1. One tag, no markup
 
-With no markup between the tags, the form renders from its [theme](/docs/formidable/displaying-forms/themes): the `<form>` element, the hidden meta block, the success and error notices, the pages, sections and fields, and each page's buttons.
+With nothing inside the tag, the [theme](/docs/formidable/displaying-forms/themes) draws the whole form, including its messages, pages and buttons.
 
 <CapturedExample
   name="minimal"
@@ -28,13 +26,13 @@ With no markup between the tags, the form renders from its [theme](/docs/formida
   ]}
 />
 
-Use this when the theme's markup suits you. You can still change classes and attributes from the control panel or the tag. See [Regions and attributes](/docs/formidable/displaying-forms/regions-and-attributes).
+You can still change classes and attributes from the control panel or the tag. See [Regions and attributes](/docs/formidable/displaying-forms/regions-and-attributes).
 
 ## 2. Your own `<form>`, the theme's fields
 
-Write the `<form>` element yourself and Formidable stops writing its own. It notices the literal `<form` in your template. Keep `{form_attributes}` on it: it carries the action URL, the method, and `enctype="multipart/form-data"` when the form has a file field. Without that, uploads are silently dropped.
+Write the `<form>` element yourself and Formidable won't add one. Put `{form_attributes}` on it. This adds the action URL, the method, and `enctype="multipart/form-data"` if the form has a File field. Without that, uploads are lost with no error.
 
-`{form_meta}` places the hidden inputs. If you forget it, Formidable adds them straight after your opening `<form>` tag. Inside `{fields}`, `{field_template}` renders each field from the theme.
+`{form_meta}` adds the hidden inputs. If you leave it out, Formidable puts them after your opening `<form>` tag. Inside `{fields}`, `{field_template}` draws each field from the theme.
 
 <CapturedExample
   name="fields-loop"
@@ -45,11 +43,11 @@ Write the `<form>` element yourself and Formidable stops writing its own. It not
   ]}
 />
 
-The form's other fields render the same way. A plain `{fields}` loop has no pages, so your own `<button type="submit">` ends the form. On a multi-page form, use [`{form_layout}`](/docs/formidable/reference/tags/form#pages-and-sections-in-your-own-markup) to keep the page navigation.
+A `{fields}` loop has no pages, so add your own submit button. For a multi-page form, use [`{form_layout}`](/docs/formidable/reference/tags/form#pages-and-sections-in-your-own-markup) to keep the page buttons.
 
 ## 3. Write your own field markup
 
-Inside `{fields}`, every field's parts are available: `{field_name}`, `{field_handle}`, `{field_instructions}`, `{field_attributes}` for the input, `{field_has_error}` and `{field_error}`. `only=` limits the loop to the fields you name.
+Inside `{fields}` you can use `{field_name}`, `{field_handle}`, `{field_instructions}`, `{field_attributes}`, `{field_has_error}` and `{field_error}`. `only=` limits the loop to the fields you name.
 
 <CapturedExample
   name="custom-markup"
@@ -58,12 +56,10 @@ Inside `{fields}`, every field's parts are available: `{field_name}`, `{field_ha
   end="</form>"
 />
 
-Two things are still Formidable's:
+- `{field_attributes}` adds the input's `id`, `name`, `type`, `value`, `required`, accessibility attributes and any you've saved.
+- If the field has instructions, the input's `aria-describedby` points to them. Give your instructions the id `{field_handle}-instructions`, as shown above.
 
-- **`{field_attributes}`** carries the input's `id`, `name`, `type`, `value` (repopulated after a failed submission), `required`, any saved attributes, and the accessibility attributes.
-- **`aria-describedby`.** Because the field has instructions, the input points at `first_name-instructions`. When you print the instructions yourself, give that element the id `{field_handle}-instructions`, as above, so the reference resolves.
-
-For fields with choices, loop over `{field_options}`:
+For fields with choices, loop through `{field_options}`:
 
 ```ee title="templates/default_site/contact.group/index.html"
 {if field_group == "options"}
@@ -79,7 +75,7 @@ For fields with choices, loop over `{field_options}`:
 
 ## 4. Place individual fields by hand
 
-Every field is also available outside the loop, by its handle. This suits a design where fields sit in very different places. Exclude them from the loop so they do not render twice:
+You can also put a field anywhere by using its handle. Leave it out of the loop with `exclude=` so it doesn't appear twice:
 
 ```ee title="templates/default_site/contact.group/index.html"
 {exp:formidable:form form_handle="contact_us" exclude="email_address"}
@@ -96,11 +92,11 @@ Every field is also available outside the loop, by its handle. This suits a desi
 {/exp:formidable:form}
 ```
 
-See [Named fields](/docs/formidable/reference/tags/form#named-fields) for every `{field:HANDLE:…}` variable.
+See [Named fields](/docs/formidable/reference/tags/form#named-fields) for all the `{field:HANDLE:…}` variables.
 
 ## 5. Show errors and success
 
-After a failed submission the form renders again with errors. Every field is repopulated with what was typed. After a successful one, a form that returns to its own page shows a success notice once.
+If a submission has errors, the form comes back with them and the visitor's answers filled in. After a successful one, a form that returns to its own page shows a success message once.
 
 ```ee title="templates/default_site/contact.group/index.html"
 {exp:formidable:form form_handle="contact_us"}
@@ -114,13 +110,13 @@ After a failed submission the form renders again with errors. Every field is rep
 {/exp:formidable:form}
 ```
 
-`{form_error_summary}` and `{form_success_notice}` render nothing when there is nothing to say. To write them yourself, use `{if form_has_errors}` with the `{form_errors}` loop, and `{if form_success}` with `{form_success_message}`. The [form tag reference](/docs/formidable/reference/tags/form#errors) has both in full.
+`{form_error_summary}` and `{form_success_notice}` are blank when there's nothing to show. To write your own, use `{if form_has_errors}` with the `{form_errors}` loop, and `{if form_success}` with `{form_success_message}`. See the [form tag reference](/docs/formidable/reference/tags/form#errors).
 
-## Which layer to choose
+## Which one to use {#which-layer-to-choose}
 
 | You want | Use |
 | --- | --- |
-| The theme's markup, perhaps with different classes | Step 1, with classes set in the control panel or [region parameters](/docs/formidable/displaying-forms/regions-and-attributes#from-a-template-tag-parameters) |
-| Your own page structure around the theme's fields | Step 2 |
-| Complete control of every element | Step 3 or 4 |
-| The same markup for every form on the site | A [copied theme](/docs/formidable/displaying-forms/themes#changing-a-theme-copy-it-into-a-template-group) rather than per-template markup |
+| The theme's HTML, perhaps with different classes | Step 1. Set classes in the control panel or [on the tag](/docs/formidable/displaying-forms/regions-and-attributes#from-a-template-tag-parameters). |
+| Your own layout around the theme's fields | Step 2 |
+| Control of every element | Step 3 or 4 |
+| The same HTML for every form on the site | A [copied theme](/docs/formidable/displaying-forms/themes#changing-a-theme-copy-it-into-a-template-group) |

@@ -1,7 +1,7 @@
 ---
 title: Fieldtypes
 toc_max_heading_level: 2
-description: Every kind of field a Formidable form can have, what each stores, and the settings particular to each.
+description: Every fieldtype you can use in a form, and its settings.
 keywords:
   - formidable
   - fieldtypes
@@ -12,176 +12,171 @@ keywords:
 
 # Fieldtypes
 
-## Introduction
-
-A fieldtype is the kind of field: a text box, a dropdown, a file upload, a signature pad. It decides what the field looks like, which settings it offers, and what happens to the answer.
-
-Formidable ships <FieldtypeCount /> fieldtypes in four groups. They live in the Registry (**Registry › Fieldtypes**), so your site can rename them, change their defaults or add more. Pick one to read about it:
+Formidable has <FieldtypeCount /> fieldtypes in four groups. You can rename them, change their defaults or add more under **Registry › Fieldtypes**. Choose one to read about it:
 
 <FieldtypeDirectory />
 
-:::note Fieldtypes from other add-ons
-These are the fields inside a form. Formidable also adds one ExpressionEngine **channel** fieldtype, [Formidable Form](/docs/formidable/displaying-forms/forms-in-entries), which puts a whole form on an entry. Developers can register their own fieldtypes too. See [Custom fieldtypes](/docs/formidable/extending/custom-fieldtypes).
+:::note Channel fieldtype
+To add a whole form to an entry, use the [Formidable Form](/docs/formidable/displaying-forms/forms-in-entries) channel field. Developers can also add [custom fieldtypes](/docs/formidable/extending/custom-fieldtypes).
 :::
 
 ## Inputs
 
-One native control, one answer.
-
 ### Text {#text}
 
-A single line of text. Set a **Maximum Length** to add both `maxlength` on the input and a matching `maxLength` rule.
+One line of text. **Maximum Length** sets the most characters allowed.
 
 ### Textarea {#textarea}
 
-Several lines of text, for messages and comments.
+Several lines of text.
 
 ### Email {#email}
 
-An email address. New Email fields arrive with the `email` rule, which is what rejects an invalid address on the server; the input's `type="email"` is only a hint to the browser. Turn on **Allow as Workflow Recipient** to let a workflow email the address, for a "send me a copy" box.
+An email address. New Email fields come with the `email` rule, which checks the address on the server. Turn on **Allow as Workflow Recipient** if a workflow should email this address.
 
-To catch typing mistakes, turn on **Ask for It Twice** on the **Confirmation** tab. Visitors type it again in a second box, and the form is refused if the two differ. Only the first is stored.
+To catch typing mistakes, turn on **Ask for It Twice** on the **Confirmation** tab. The form isn't accepted if the two addresses differ. Only the first is saved.
 
 ### Telephone {#tel}
 
-A phone number, with `type="tel"` so phones show their number pad. Formats vary too much around the world for Formidable to impose one; add a `startsWith` or pattern rule if yours needs it.
+A phone number. Phones show their number pad for it. Any format is accepted unless you add a rule, such as `startsWith`.
 
-Turn on **International Numbers** on the **Phone Number** tab to add a list of countries beside it:
+Turn on **International Numbers** on the **Phone Number** tab to add a list of countries:
 
-- Visitors pick a country and type the number as they would at home, or type it in full with a `+`.
-- The number is checked against that country's numbering rules. That shows it could exist, not that somebody has it.
-- It's stored in full, such as `+14165550123`, which is what text message and CRM services expect.
+- Visitors pick a country and type the number as they would at home, or type the full number starting with `+`.
+- The number is checked against that country's rules. This can't tell you whether anyone actually has the number.
+- It's saved in full, such as `+14165550123`, which is what text message and CRM services need.
 
-**Starting Country** is the one chosen until the visitor picks another. Numbers stored before you turned it on don't change.
+**Starting Country** is the one selected at first. Numbers you already have don't change.
 
 ### URL {#url}
 
-A web address. Pair it with the `url` rule to require a valid one.
+A web address. Add the `url` rule to check it.
 
 ### Password {#password}
 
-Masks what's typed, but only on screen. Turn on **Encrypt Stored Value** (Advanced tab, when creating the field) when the answer is sensitive.
-
-It can be asked for twice, like Email.
+Hides what's typed on screen. Turn on **Encrypt Stored Value** on the **Advanced** tab to protect the saved answer too. It can be asked for twice, like Email.
 
 ### Number {#number}
 
-A number, stored as a decimal so it sorts and compares as one. Set `min`, `max` and `step` on the field's input attributes.
+A number, saved as a decimal. Set `min`, `max` and `step` in the field's input attributes.
 
 ### Range {#range}
 
-A slider, stored as a number. A browser's range runs from 0 to 100 unless you set `min`, `max` and `step`.
+A slider, saved as a number. It goes from 0 to 100 unless you set `min`, `max` and `step`.
 
 ### Color {#color}
 
-A colour picker, stored as a hex value. The `hexColor` rule checks it.
+A colour picker, saved as a hex value. Add the `hexColor` rule to check it.
 
 ### Checkbox {#checkbox}
 
-A single tick box, such as "I agree to the terms". Its label follows the box.
+One tick box, such as "I agree to the terms". The **Checkbox** tab sets what's saved when it's ticked and when it isn't.
 
 ### Toggle {#toggle}
 
-A single yes/no answer drawn as a switch. It works exactly like a [Checkbox](#checkbox): the same **Checkbox** tab sets what is stored when it's on and when it's off, and leaving it off stores the "off" value. Screen readers announce it as a switch. Bootstrap draws it with its own `form-switch`; Default and Tailwind draw their own.
+A [Checkbox](#checkbox) that looks like a switch. It has the same settings.
 
 ### Consent {#consent}
 
-A tick box beside a statement, such as "I agree to the [privacy policy](https://example.com/privacy)", that keeps a record of the consent, not just a tick.
+A tick box beside a statement, such as "I agree to the [privacy policy](https://example.com/privacy)". It keeps a record of what the visitor agreed to.
 
 | Setting (**Consent** tab) | What it does |
 | --- | --- |
-| **Statement** | What the visitor agrees to, shown as the box's label. HTML is allowed, so it can link to your policy. Blank uses the field's name. |
-| **Agreed value**, **Not agreed value** | What's stored when it's ticked and when it isn't: `Agreed` and `Not agreed` unless you change them. |
-| **Record IP address** | Also keep the visitor's IP address with the record. Off by default, because an IP address is personal data. |
+| **Statement** | What the visitor agrees to. You can use HTML, such as a link to your policy. If it's blank, the field's name is used. |
+| **Agreed value**, **Not agreed value** | What's saved when it's ticked or not. The defaults are `Agreed` and `Not agreed`. |
+| **Record IP address** | Also saves the visitor's IP address. This is off by default, because an IP address is personal data. |
 
-When the box is ticked, Formidable keeps the statement as it read at that moment, with a fingerprint of it and the time. Changing the wording later never changes what earlier visitors agreed to. The submission's page in the control panel shows the record under the answer.
+When someone ticks the box, Formidable saves the statement as it was worded then, a fingerprint of it, and the time. If you reword it later, earlier records don't change. You can see the record on the submission's page.
 
-A consent field is never pre-ticked, because a box someone else ticked isn't consent. Mark it **Required** to insist on it, or leave it optional for something like a newsletter opt-in. Conditions, filters and exports read its answer like any checkbox's.
+A Consent field is never ticked in advance. Turn on **Required** if visitors have to agree.
 
 ### Name {#name}
 
-First and last name, each in its own box, labelled and filled in by the browser's autocomplete. A field's **Name** tab can also show **Title**, **Middle name** and **Suffix**, relabel any part, and choose its **Required parts**: which boxes must be filled in when the field is **Required**. First and last name unless you change it.
+Boxes for first and last name. On the **Name** tab you can add **Title**, **Middle name** and **Suffix**, change the labels, and choose the **Required parts**. When the field is required, that's first and last name unless you change it.
 
-The answer is the name as it reads, such as `Ada Lovelace`, so listings, exports and conditions treat it like any text. Each part is also kept:
+The answer is saved as one name, such as `Ada Lovelace`. The parts are saved too:
 
-- In an email, `{field:HANDLE:first}`, `{field:HANDLE:last}` and so on.
-- In a connection's mapping, each part is a choice of its own, so first name can go to `FNAME` and last name to `LNAME`.
-- On the submission's page in the control panel, under the answer.
-- Reopening a draft or a submission fills each box again.
+- In an email, use `{field:HANDLE:first}`, `{field:HANDLE:last}` and so on.
+- In a connection, you can map each part separately.
+- In the control panel, they're shown under the answer.
 
 ### Address {#address}
 
-A postal address in parts: **Street address**, **Address line 2**, **City**, **State / Province**, **Postal code** and **Country**, each autocompleted by the browser. The **Address** tab chooses which to show, relabels them, and sets **Required parts**: street, city and postal code unless you change it, so a second address line can stay optional.
+Boxes for **Street address**, **Address line 2**, **City**, **State / Province**, **Postal code** and **Country**. On the **Address** tab you can choose which to show, change the labels, and choose the **Required parts**. When the field is required, that's street, city and postal code unless you change it.
 
-The answer is the address on one line, such as `1 Main St, Springfield, IL 62701, United States`. Its parts are kept as a Name's are: `{field:HANDLE:city}` in an email, a mapping choice each, and shown in the control panel.
+The answer is saved on one line, such as `1 Main St, Springfield, IL 62701, United States`. The parts work the same way as a Name's, such as `{field:HANDLE:city}` in an email.
 
-Neither can go in a repeating section. Each theme draws the boxes its own way, so they match the rest of the form, and classes you give the field's label and input reach every part. A required part's label is marked as a required field's is. In your own theme, the `control-name` and `control-address` parts loop over `{field_parts}`, with `{part_label}`, `{part_id}`, `{part_name}`, `{part_value}`, `{part_autocomplete}`, `{if part_required}` and the part's width as `{part_span}` (quarters of the row) or `{part_columns}` (twelfths).
+Name and Address can't go in a repeating section.
+
+If you make your own theme, the `control-name` and `control-address` parts loop through `{field_parts}`. Inside the loop you have `{part_label}`, `{part_id}`, `{part_name}`, `{part_value}`, `{part_autocomplete}` and `{if part_required}`. The width is `{part_span}` in quarters or `{part_columns}` in twelfths.
 
 ### Datalist {#datalist}
 
-A text box with suggestions. The suggestions come from an option list, but the visitor can type anything, and what they type is stored.
+A text box with suggestions. Visitors can pick one or type something else.
 
 ### Hidden {#hidden}
 
-A value the visitor doesn't see, such as a campaign code or a value from the URL (`{segment_3}` as its [default](/docs/formidable/building-forms/fields#default-values)). It renders no label or instructions.
+A value the visitor doesn't see, such as a campaign code or part of the URL (`{segment_3}` as its [default](/docs/formidable/building-forms/fields#default-values)).
 
-:::caution A hidden field is not a trusted field
-It's an ordinary input in the page, and anyone can change it before submitting. Never use one for anything a visitor mustn't be able to alter.
+:::caution Visitors can change hidden fields
+The value is in the page's HTML, and anyone can edit it before submitting. Don't rely on it for anything important.
 :::
 
 ### File {#file}
 
-An upload. Its **File** tab chooses the ExpressionEngine **upload destination**, an optional subfolder, and whether several files are allowed. Any upload destination works, including destinations on cloud storage through an ExpressionEngine file adapter.
+A file upload. On the **File** tab, choose the ExpressionEngine **upload destination**, a subfolder if you want one, and whether to allow several files. Cloud storage works too, through an ExpressionEngine file adapter.
 
-- **Allowed types and sizes** come from the upload destination (**Files › Upload Directories**), so they're set once, where ExpressionEngine already enforces them.
-- **Uploads become ordinary files** in ExpressionEngine's file manager, and the submission stores a reference to them.
-- **A failed submission keeps its uploads** for up to 15 minutes, so the visitor doesn't have to choose them again.
-- **Editing a submission** on the front end lists the files it holds, each with a box to keep it. See [Front-end editing](/docs/formidable/submissions/front-end-editing).
-- **Workflows can attach them** to the emails they send.
+- The upload destination decides which file types and sizes are allowed. Change them in **Files › Upload Directories**.
+- Uploads appear in ExpressionEngine's file manager like any other file.
+- If the form comes back with an error, uploads are kept for 15 minutes so the visitor doesn't have to choose them again.
+- When someone edits a submission on your site, they see its files and can untick any they want to remove. See [Front-end editing](/docs/formidable/submissions/front-end-editing).
+- Workflows can attach uploads to emails.
+
+You can also [encrypt uploads](/docs/formidable/building-forms/fields#encrypted-uploads).
 
 ## Dates and times
 
-One fieldtype per kind of value, each using the matching native input, and each comparing its own kind of value in [conditions](/docs/formidable/building-forms/conditions) and the submissions filter. Date operators work by the day, so "on or after the 3rd" includes 3 pm on the 3rd. Default any of them to now with `{current_time}`.
+These use the browser's own date and time pickers. [Conditions](/docs/formidable/building-forms/conditions) and filters compare dates by day, so "on or after the 3rd" includes 3 pm on the 3rd. To start with the current date or time, use `{current_time}` as the default, with the [format for that field](/docs/formidable/building-forms/fields#default-values).
 
 ### Date {#date}
 
-A calendar date: `2026-10-12`.
+A date, saved as `2026-10-12`.
 
 ### Date & Time {#datetime}
 
-A date and a time together: `2026-10-12T14:30`.
+A date and time, saved as `2026-10-12T14:30`.
 
 ### Date Range {#date_range}
 
-A start and an end date, for a booking, a leave request or an event. Visitors get two date boxes, and the end can't be before the start.
+A start and an end date, such as for a booking or a leave request.
 
 | Setting (**Date Range** tab) | What it does |
 | --- | --- |
-| **Earliest Date**, **Latest Date** | The first day it can start and the last day it can end. A date such as `2026-07-01`, `today`, or so long from today: `+2 weeks`, `-3 days`. Today is the site's. |
-| **Shortest**, **Longest** | How many days, counting both the first and the last. One night away is 2 days. |
-| **Start date Label**, **End date Label** | Other words for the boxes, such as *Arrive* and *Leave*. |
+| **Earliest Date**, **Latest Date** | The first and last days allowed. Use a date such as `2026-07-01`, `today`, or a time from today such as `+2 weeks` or `-3 days`. |
+| **Shortest**, **Longest** | How many days, counting the first and last. One night away is 2 days. |
+| **Start date Label**, **End date Label** | Labels for the two boxes, such as *Arrive* and *Leave*. |
 
-The browser offers only dates that fit, and the server checks all of it again. Someone who fills in one date is asked for the other, whether or not the field is required.
+If someone fills in only one of the dates, they're asked for the other.
 
-The answer is stored as `2026-07-01 to 2026-07-05`. In an email, `{field:HANDLE:start}` and `{field:HANDLE:end}` are the dates and `{field:HANDLE:days}` is how many days there are.
+The answer is saved as `2026-07-01 to 2026-07-05`. In an email, use `{field:HANDLE:start}` and `{field:HANDLE:end}` for the dates, and `{field:HANDLE:days}` for the number of days.
 
-A Date Range can't go in a repeating section, and a [Computed](#computed) field can't use its dates.
+A Date Range can't go in a repeating section, and [Computed](#computed) fields can't use its dates.
 
 ### Time {#time}
 
-A time of day: `14:30`.
+A time, saved as `14:30`.
 
 ### Month {#month}
 
-A month of a year: `2026-10`.
+A month and year, saved as `2026-10`.
 
 ### Week {#week}
 
-A week of a year, numbered as ISO 8601 numbers them: `2026-W42`.
+A week of the year in ISO 8601 format, saved as `2026-W42`.
 
 ## Options
 
-**Select**, **Multi-select**, **Checkboxes**, **Radio Buttons**, **Rating**, **Scale**, **Image Choice** and **Image Choices** share one **Options** tab, so moving a question from a dropdown to radio buttons keeps its choices.
+Select, Multi-select, Checkboxes, Radio Buttons, Rating, Scale, Image Choice and Image Choices all have an **Options** tab where you set their choices.
 
 ### Select {#select}
 
@@ -189,47 +184,57 @@ One choice from a dropdown.
 
 ### Multi-select {#multiselect}
 
-Several choices from a list. Always stores a list, even when only one was chosen.
+Several choices from a list.
 
 ### Checkboxes {#checkboxes}
 
-A tick box per choice; visitors tick as many as apply. Stores a list.
+A tick box for each choice. Visitors can tick more than one.
 
 ### Radio Buttons {#radio}
 
-Every choice visible, exactly one chosen.
+A list where visitors pick one choice.
 
 ### Rating {#rating}
 
-Stars to click, such as "How was your stay?". It's one choice from a **Number Range**, 1 to 5 unless you change it on the **Options** tab. Each star keeps its number for screen readers. The answer is filtered as a number, so a condition or a filter can ask for *4 or more*. Restyle the stars with the `--formidable-rating-on` and `--formidable-rating-off` CSS properties. A chosen star is filled and an unchosen one an outline, so the difference isn't colour alone; keep your colours at 3:1 against the background.
+Stars, from 1 to 5 unless you change the range on the **Options** tab. Conditions and filters treat the answer as a number, so you can look for *4 or more*.
+
+Change the colours with the `--formidable-rating-on` and `--formidable-rating-off` CSS properties. Keep a contrast of at least 3:1 against the background.
 
 ### Scale {#scale}
 
-A row of numbered buttons, starting at 0 to 10: a Net Promoter Score ("How likely are you to recommend us?"), or any agree-disagree scale. Like Rating, it's one choice from a number range, filtered as a number. Say what the ends mean in the field's instructions. `--formidable-scale-accent` sets the colour of the chosen button.
+A row of numbered buttons, from 0 to 10 unless you change it. Use it for questions like "How likely are you to recommend us?" Explain what each end means in the field's instructions. The answer is treated as a number, like a Rating.
+
+`--formidable-scale-accent` sets the colour of the chosen button.
 
 ### Image Choice {#image_choice}
 
-One choice from picture cards: a room, a product, a style. A new Image Choice field opens its **Options** tab on **Manual** choices. Type each choice's value and label, then use **Choose image** in its **Image** column to pick the picture from the file manager, or upload one there. The thumbnail appears straight away, and the builder shows the cards. Pictures come only with Manual choices. A choice without a picture shows its label alone. `--formidable-image-choice-accent` colours the chosen card, `--formidable-control-line` an unchosen card's edge, and `--formidable-image-choice-size` sets the cards' width. In your own markup, each option's `{image}` is its picture's address. On a submission's page in the control panel, the answer is the same cards, with a **No answer** card to clear it.
+One choice from a set of picture cards. On the **Options** tab, type each choice's value and label, then use **Choose image** to pick or upload a picture. Pictures only work with **Manual** choices. A choice without a picture shows its label.
+
+You can style the cards with these CSS properties: `--formidable-image-choice-accent` for the chosen card, `--formidable-control-line` for the edge of the others, and `--formidable-image-choice-size` for the width. In your own markup, `{image}` is the picture's address.
 
 ### Image Choices {#image_choices}
 
-Image Choice with as many picks as apply, like Checkboxes. It stores a list.
+An Image Choice where visitors can pick more than one.
 
 ### Matrix {#matrix}
 
-Several statements answered on the same scale, a Likert grid: "The staff were friendly", "The room was clean", each from *Strongly disagree* to *Strongly agree*. Its **Matrix** tab takes the **Statements** and the **Choices**, one per line. The choices start as that five-point scale.
+Several statements answered on the same scale, such as "The staff were friendly" from *Strongly disagree* to *Strongly agree*. On the **Matrix** tab, type the **Statements** and **Choices**, one per line.
 
-Each answer is stored as `Statement: Choice`, so the field's answer is a list such as `Staff: Agree; Room: Neutral`. Exports, conditions and filters read it like a Checkboxes answer, and a condition can ask for *Matrix is any of "Room: Strongly disagree"*. **Required** means every statement has to be answered. Turn on **Offer "no answer"** to add a last column, set apart from the scale, for a statement the visitor would rather not rate. Its label is yours to change (*No answer* unless you do). It's stored like any choice, such as `Staff: No answer`, and it counts as answered when the field is required. On a phone, each statement stacks with its choices under it. On a submission's page in the control panel, the answer is the same table, with an **Unanswered** column to clear a statement. A matrix can't go in a repeating section.
+Each answer is saved as `Statement: Choice`, such as `Staff: Agree; Room: Neutral`. A condition can look for *Matrix is any of "Room: Strongly disagree"*.
+
+If the field is **Required**, every statement needs an answer. Turn on **Offer "no answer"** to add a column for people who'd rather not say. You can change its label. It counts as an answer when the field is required.
+
+On a phone, the choices are stacked under each statement. A Matrix can't go in a repeating section.
 
 ### Ranking {#ranking}
 
-Choices to put in order of preference. Visitors drag them, or move them with the buttons beside each one, which also work from a keyboard. Without JavaScript there's a dropdown for each position.
+Choices that visitors put in order. They can drag them or use the buttons beside each one. Without JavaScript, they get a dropdown for each position.
 
-The **Options** tab has the choices, from [any source](#where-choices-come-from), and **How Many to Rank**: leave it blank to rank them all, or enter `3` to ask for a top three.
+On the **Options** tab, add choices from [any source](#where-choices-come-from). Set **How Many to Rank** to ask for only the top few, or leave it blank to rank them all.
 
-Nothing counts as ranked until the visitor moves a choice or selects **Keep this order**, so skipping the question doesn't look like an answer. **Required** means every position has to be filled.
+Nothing is ranked until the visitor moves a choice or selects **Keep this order**. If the field is **Required**, they have to fill every position.
 
-The answer is a list, best first, such as `Beans, Apples, Carrots`. A form's [Report tab](/docs/formidable/submissions/managing-submissions#reports) shows each choice's average position, how often it was put first and how many people ranked it. Conditions and filters can ask whether a choice was ranked, but not where.
+The answer is a list with the favourite first, such as `Beans, Apples, Carrots`. The form's [Report tab](/docs/formidable/submissions/managing-submissions#reports) shows how each choice did. Conditions and filters can check whether a choice was ranked, but not its position.
 
 A Ranking can't go in a repeating section.
 
@@ -238,74 +243,70 @@ A Ranking can't go in a repeating section.
 | Source | Choices are |
 | --- | --- |
 | **Manual** | Typed on the field, each with a value and a label. |
-| **Number Range** | A run of numbers. |
-| **Built-in list** | Countries, languages, U.S. states, Canadian provinces and territories, states and provinces of the U.S., Canada and Australia together, days of the week, weeks of the year or months, shipped with Formidable. Choose what's stored and what visitors see: a country's ISO code or its name, a state's two-letter abbreviation or its name, a month's number or name. |
-| **Your lists** | A list you made under **Registry › Lists**, shared between forms. |
-| **Entries**, **Categories**, **Members**, **Roles** | Built from content already on your site, so they stay current. |
-| **Recipients** | Labels the visitor picks from, each with email addresses that stay on the server. See [Let visitors choose the recipient](/docs/formidable/automation/email-notifications#let-visitors-choose-the-recipient). |
+| **Number Range** | A range of numbers. |
+| **Built-in list** | Countries, languages, U.S. states, Canadian provinces and territories, states and provinces of the U.S., Canada and Australia together, days of the week, weeks of the year, or months. You choose what's saved and what's shown, such as a country's code or its name. |
+| **Your lists** | A list from **Registry › Lists**, which several forms can share. |
+| **Entries**, **Categories**, **Members**, **Roles** | Content from your site. The choices update when it does. |
+| **Recipients** | Names for the visitor to choose from, each with email addresses they can't see. See [Let visitors choose the recipient](/docs/formidable/automation/email-notifications#let-visitors-choose-the-recipient). |
 
-To preselect choices, tick them in the **Default** column of the Options tab. Choice fields have no separate default value box.
+To select a choice in advance, tick it in the **Default** column.
 
-Manual, Recipients, built-in and number-range choices are checked on submit: a value that isn't one of them, or one you excluded, fails validation, so a tampered form can't send an answer you never offered.
+You can leave out choices you don't want. Manual, Recipients, built-in and number-range choices are checked when the form is submitted, so visitors can't send anything else.
 
 ### Choices that depend on another field
 
-Two separate fields can work as a pair: pick a country, and a second dropdown offers only that country's states. Set **Depends On** on the second field's Options tab to the first field. Then:
+One field's choices can depend on another field's answer, such as showing only the chosen country's states. Set **Depends On** on the second field's **Options** tab. Then:
 
-- With **Manual** choices, fill in each choice's **Parent** column with the value of the other field it belongs to. Separate several with commas. A choice with no parent is always offered.
-- With the **States & Provinces** built-in list, nothing to fill in: each state already knows its country, by ISO code (`CA`) and by name (`Canada`), so the country field can store either.
+- For **Manual** choices, use the **Parent** column to say which answer each choice belongs to. Separate several with commas. A choice with no parent always shows.
+- The **States & Provinces** built-in list already knows each state's country, by code (`CA`) and by name (`Canada`).
 
-While the visitor fills in the form, the choices that don't fit are hidden, and a choice that stops fitting is cleared. Until the first field is answered, only the choices with no parent are offered. On submit, a value that doesn't belong to the other field's answer fails validation.
+Choices that don't fit are hidden, and cleared if they were already selected. This is checked again when the form is submitted.
 
-The two fields stay ordinary fields: each has its own label, required setting, conditions and column in exports. A field can depend on one that itself depends on a third, such as region → country → state.
+You can chain fields, such as region, then country, then state.
 
 ### Offering "Other" {#offering-other}
 
-Select, Checkboxes and Radio Buttons can end with an **Other** choice that asks the visitor to write their answer in. Turn on **Offer "Other"** on the **Options** tab, and change what it's called if you like.
+Select, Checkboxes and Radio Buttons can have an **Other** choice with a box to write in. Turn on **Offer "Other"** on the **Options** tab. You can change what it's called.
 
-What they write is stored as the answer, so it reads the same in listings, exports, emails and connections. Because of that, a condition can't ask whether Other was chosen, only what was written.
+What the visitor writes is saved as their answer. Conditions can check what was written, but not whether Other was chosen.
 
 ## Special
 
 ### HTML {#html}
 
-A block of content in the middle of the form: a heading, a paragraph, a link to your privacy policy. Nothing is collected. The content is output exactly as written, scripts included, so give this field only to people you'd trust to edit a template.
+A heading, paragraph or other content between fields. It's shown exactly as written, including scripts, so only let people you trust edit it.
 
 ### Captcha {#captcha}
 
-ExpressionEngine's own CAPTCHA, following **Settings › CAPTCHA**, including its option to exempt logged-in members. Nothing is stored.
+ExpressionEngine's own CAPTCHA. It follows **Settings › CAPTCHA**, including whether logged-in members see it.
 
 ### Turnstile {#turnstile}
 
-Cloudflare Turnstile, using the site and secret keys saved as a [connection](/docs/formidable/automation/connections). Create the connection first: the builder offers Turnstile only once an enabled Turnstile connection exists, and a field with no connection selected rejects every submission. Different forms can use different connections, such as separate staging and production keys. Nothing is stored.
+Cloudflare Turnstile. First, save your site and secret keys as a [connection](/docs/formidable/automation/connections). Turnstile then appears in the builder. Choose the connection in the field's settings. Without one, the form rejects every submission.
 
 ### hCaptcha {#hcaptcha}
 
-hCaptcha, set up the same way as Turnstile, with its keys saved as a connection. The builder offers it once an enabled hCaptcha connection exists. Nothing is stored.
+hCaptcha is set up the same way as Turnstile, with its own connection.
 
 ### Attribution {#attribution}
 
-Records where the visitor came from, without asking them: the page they landed on, the site that sent them, and the link's UTM tags (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term` and `utm_content`). Add it once to a form. Visitors never see it.
+Records how the visitor found your site: the page they landed on, the site that sent them, and the link's UTM tags (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term` and `utm_content`). Visitors don't see it. Add it once to a form.
 
-- **The answer** is a short line you can filter, export and use in conditions: `google / cpc / spring_sale` from the UTM tags, otherwise the site that sent them, such as `news.ycombinator.com`, otherwise `(direct)`. It's blank if JavaScript didn't run.
-- **The full record** is kept beside the answer and shown on the submission's page in the control panel.
-- **It's the first page of the visit.** Formidable's script remembers the first page it sees in the visitor's session, in the browser's session storage rather than a cookie, and only for that visit. Load the script on every page of your site and that's the true landing page. Otherwise it's the first page with a form. A referrer from your own site is just a click between pages, so it's ignored.
+The answer is a short line, such as `google / cpc / spring_sale` from the UTM tags. If there aren't any, it's the site that sent them, such as `news.ycombinator.com`, or `(direct)`. It's blank if JavaScript didn't run. The full details are on the submission's page.
 
-To load the script on every page, add it to your site's main layout:
+Formidable remembers the first page it sees in the visitor's session. It uses the browser's session storage, not a cookie. To record the page they really landed on, load the script on every page by adding it to your site's main layout:
 
 ```html title="templates/default_site/_layouts.group/main.html"
 <script src="{theme_folder_url}user/formidable/js/formidable.js" defer></script>
 ```
 
-On those pages, add `include_js="no"` to the form tag so Formidable doesn't add the script again. If it's added twice anyway, the second copy does nothing. The record comes from the visitor's browser, so Formidable keeps only those keys, as short plain text, and only `http` and `https` addresses.
+Then add `include_js="no"` to your form tags, so the script isn't added twice. If you skip this, it only sees pages with a form on them.
 
 ### Signature {#signature}
 
-A pad signed with a mouse, trackpad or finger, for consent forms, waivers and sign-offs.
+A box to sign with a mouse, trackpad or finger. You can set its size, pen width and colours, and whether signatures are saved in the submission or as files in an upload destination.
 
-- **The pad**: its size, pen width and colours.
-- **Where it goes**: stored inside the submission as an image, or written to an upload destination as a file.
-- **Without JavaScript**, visitors see a short message instead of the pad, because signing needs a script.
+Signing needs JavaScript. Without it, visitors see a short message instead.
 
 <Screenshot
   img={require('@site/static/img/screenshots/formidable/front-signature.png')}
@@ -316,14 +317,14 @@ A pad signed with a mouse, trackpad or finger, for consent forms, waivers and si
 
 ### Computed {#computed}
 
-A value worked out from other fields and never typed: a full name, a total, an age. It updates as the visitor types, and the server works it out again on submit, whatever the browser sent. See [Computed fields](/docs/formidable/building-forms/computed-fields).
+A value calculated from other fields, such as a total or an age. See [Computed fields](/docs/formidable/building-forms/computed-fields).
 
 ## At a glance
 
-How each fieldtype stores its answer, as the installer creates it. "Rules added to new fields" are pre-filled on a new field's **Validation** tab and can be removed.
+This table shows how each fieldtype saves its answer. "Rules added to new fields" are on a new field's **Validation** tab, and you can remove them.
 
 <FieldtypeTable storage />
 
 ### Which fields can be encrypted
 
-The **Can be encrypted** column above lists them. Encryption is chosen when a field is **created** and can't be turned on later: existing answers would already be stored in the clear, and switching it on afterwards would suggest otherwise.
+See the **Can be encrypted** column above. You can turn encryption on when you create a field or later. See [Encryption](/docs/formidable/building-forms/fields#encryption).

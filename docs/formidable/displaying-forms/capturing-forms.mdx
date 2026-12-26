@@ -1,6 +1,6 @@
 ---
 title: Capturing existing forms
-description: Keep a hand-written HTML form exactly as it is, and let Formidable build the form behind it so it stores submissions, validates and runs workflows.
+description: Use Formidable with a form you've already written in HTML, without changing its markup.
 keywords:
   - formidable
   - capture
@@ -9,14 +9,12 @@ keywords:
 
 # Capturing existing forms
 
-## Introduction
-
-If a site already has hand-written forms, you do not have to rebuild them in the control panel. Wrap each one in `{exp:formidable:capture}`. Formidable reads the markup, creates a form with matching fields, and outputs your markup unchanged. From then on the form submits through Formidable: it is validated, stored, listed in the control panel, and can run workflows.
+If your site already has forms written in HTML, you don't need to rebuild them. Wrap each one in `{exp:formidable:capture}`. Formidable reads the HTML and creates a form with matching fields. Submissions are then checked, saved and sent on like any other form's, and your HTML stays the same.
 
 <Steps>
   <Step title="Wrap the form">
 
-Wrap your existing markup in the tag, point the form's `action` at `{captured_action_url}`, and add `{captured_meta}` inside it:
+Wrap your form in the tag, set its `action` to `{captured_action_url}`, and add `{captured_meta}` inside it:
 
 ```ee title="templates/default_site/contact.group/index.html"
 {exp:formidable:capture form_handle="contact" sync="update"}
@@ -43,29 +41,29 @@ Wrap your existing markup in the tag, point the form's `action` at `{captured_ac
   </Step>
   <Step title="Visit the page as a Super Admin">
 
-Capture only reads markup and writes to the database for a signed-in **Super Admin**, so ordinary visitors can never create or change forms. Load the page while signed in. Formidable creates the `contact` form with a Text, an Email and a Select field, and maps `required` onto the fields' rules.
+Formidable only reads the form when a signed-in **Super Admin** loads the page. In this example, it creates a form called `contact` with a Text, an Email and a Select field. Inputs with `required` become required fields.
 
   </Step>
-  <Step title="Check the report">
+  <Step title="Check for missed fields">
 
-Look for fields Formidable could not match to a fieldtype:
+Some inputs may not match a fieldtype. To list them, run:
 
 ```bash
 php system/ee/eecli.php formidable:capture-status --form=contact
 ```
 
-Or show the lists on the page while you work:
+Or show them on the page while you work:
 
 ```ee title="templates/default_site/contact.group/index.html"
 {if captured_skipped}<!-- Not captured: {captured_skipped} -->{/if}
 ```
 
-Force a fieldtype for any skipped field with `field:HANDLE:fieldtype="tel"`, and leave out inputs that are not part of the form with `ignore="newsletter|hp_check"`.
+To choose the fieldtype yourself, add `field:HANDLE:fieldtype="tel"`. To leave out inputs that aren't part of the form, use `ignore="newsletter|hp_check"`.
 
   </Step>
-  <Step title="Switch parsing off for production">
+  <Step title="Turn off reading when you're done">
 
-Once the form is captured, set `sync="off"`. The markup still renders and submits, without being parsed on every page view.
+Set `sync="off"` once the form is set up. It still works, but Formidable no longer reads the HTML on each page view.
 
 ```ee title="templates/default_site/contact.group/index.html"
 {exp:formidable:capture form_handle="contact" sync="off"}
@@ -76,18 +74,18 @@ Once the form is captured, set `sync="off"`. The markup still renders and submit
 
 ## Showing errors in your markup
 
-A failed submission comes back to the page with the same error variables the form tag has. Place them beside your inputs, and repopulate the inputs with `{value:HANDLE}`:
+After a failed submission, use these variables to show the error and put the visitor's answer back:
 
 ```ee title="templates/default_site/contact.group/index.html"
 <input type="email" name="email" id="email" value="{value:email}" required>
 {if "{error:email}" != ""}<p class="field-error">{error:email}</p>{/if}
 ```
 
-Both variables are empty until a submission fails, so the input is blank on a first visit. In a conditional, keep the quotes: `{if error:email}` on its own is always false, because ExpressionEngine reads the part after the colon as a modifier.
+Both are blank until something goes wrong. Keep the quotes in the conditional. `{if error:email}` without them is always false in ExpressionEngine.
 
 ## Saying thank you
 
-After a successful submission, the next page with this form's capture tag gets `{form_success}` and `{form_success_message}`, as the form tag does. Show the message in place of the form:
+After a successful submission, `{form_success}` and `{form_success_message}` are available:
 
 ```ee title="templates/default_site/contact.group/index.html"
 {exp:formidable:capture form_handle="contact" sync="off" return="{page_url}#contact"}
@@ -102,12 +100,12 @@ After a successful submission, the next page with this form's capture tag gets `
 {/exp:formidable:capture}
 ```
 
-The message comes from `success_message=`, then the form's and the site's settings. It shows once, so reloading the page shows the form again, and nobody can trigger it by editing the URL.
+The message comes from `success_message=`, then the form's settings, then the site's. It shows once, so reloading the page brings the form back.
 
 ## Captured forms in the control panel
 
-A captured form's **fields cannot be edited in the control panel**, because the markup is their source, and an edit would be overwritten by the next capture. Statuses, settings, submissions and workflows all work as usual.
+You can't edit a captured form's **fields** in the control panel, because they come from your HTML. You can still manage its statuses, settings, submissions and workflows.
 
-To manage the fields in the control panel from now on, **convert** the form. The builder then unlocks. There is no way back, so switch the template to `sync="off"`, or replace it with `{exp:formidable:form}`, at the same time.
+To edit the fields in the control panel, **convert** the form. You can't undo this. At the same time, set `sync="off"` in the template or replace the tag with `{exp:formidable:form}`.
 
-Every parameter and variable is in the [capture tag reference](/docs/formidable/reference/tags/capture).
+See the [capture tag reference](/docs/formidable/reference/tags/capture) for every parameter and variable.

@@ -1,6 +1,6 @@
 ---
 title: Save and resume
-description: Add a Save and continue later button to long forms, so visitors can come back to their answers from a link or, as members, from any device.
+description: Let visitors save a long form and finish it later.
 keywords:
   - formidable
   - save and resume
@@ -10,67 +10,65 @@ keywords:
 
 # Save and resume
 
-## Introduction
+With **save and resume**, each page of a form has a **Save and continue later** button. The visitor gets a link back to their answers. Logged-in members can also open the form again on any device.
 
-Long forms lose people: job applications, grant forms, intake questionnaires. With **save and resume** on, every page gets a **Save and continue later** button. The visitor's answers are kept as a **draft**, and they are given a link back to it. A logged-in member can also pick it up again just by opening the form, on any device.
-
-A draft is not a submission until it is sent. It is not listed, counted against the form's limit or exported, and no **Submission Created** workflow runs for it.
+Saved answers are called a **draft**. Drafts aren't listed or exported with submissions, don't count toward the form's limit, and don't run **Submission Created** workflows.
 
 <Steps>
-  <Step title="Switch it on">
+  <Step title="Turn it on">
 
-Save and resume is **off by default**. Turn it on for every form in **Configuration › Forms**, or for one form on its **General** tab under **Save and resume**. A template can decide for one render:
+It's off by default. Turn it on for every form in **Configuration › Forms**, or for one form under **Save and resume** on its **General** tab. You can also set it on the tag:
 
 ```ee title="templates/default_site/apply.group/index.html"
 {exp:formidable:form form_handle="application" drafts="yes"}
 ```
 
-The form must store its submissions and their data, since a draft is its answers. On a form that stores nothing, there is no Save button.
+The form has to store submissions and their answers. If it doesn't, the button won't appear.
 
   </Step>
   <Step title="What visitors see">
 
-Each page gets the button, between Next and Submit in the shipped themes. Saving skips the "required" checks, so a visitor can stop anywhere. An answer that is filled in is still checked: an email address that is not one is refused in a draft too.
+Visitors can save without filling in required fields. Anything they have filled in is still checked, so an invalid email address has to be fixed first.
 
-The visitor comes back to the form with a notice and the link to return to it:
+They come back to the form and see a notice with their link:
 
 > Your answers are saved. To come back to them, use this link: https://example.com/apply?formidable_resume=4f9c…
 
-Opening that link fills the form with their answers, on the page they saved on. Submitting it sends it as a normal submission. Files they uploaded are kept, so they do not have to choose them again.
+The link opens the form on the page they left, with their answers and files still there.
 
   </Step>
   <Step title="Email them the link">
 
-Add a workflow with the event **Draft Saved** and the action **Send an email**, to a recipient field such as the visitor's email address with **Allow as Workflow Recipient** turned on. The shipped **draft** message says the answers are saved and links back. In your own message, `{resume_url}` is the link.
+Add a workflow with the **Draft Saved** event that emails the visitor. The address needs to come from a field with **Allow as Workflow Recipient** turned on. The **draft** message includes the link. In your own message, use `{resume_url}`.
 
   </Step>
   <Step title="Save on every page (optional)">
 
-Turn on **Save on each page** next to the save-and-resume setting, or add `draft_autosave="yes"` to the tag. The draft is then also saved quietly each time the visitor presses **Next**, so leaving part-way loses nothing even if they never press Save. Files are kept only when they press Save or send the form.
+Turn on **Save on each page**, or add `draft_autosave="yes"` to the tag. The draft is then also saved each time the visitor presses **Next**. Files are only kept when they press Save or submit the form.
 
-A member finds an autosaved draft by opening the form again. A guest needs the link, so pair this with a **Draft Saved** email: it runs when the first autosave makes the draft, not on every page.
+Guests need the link to find their draft, so also set up a **Draft Saved** email. It's sent the first time the draft is saved, not on every page.
 
   </Step>
   <Step title="Remind people who did not finish (optional)">
 
-Set **Reminder after (days)** on the form, or for every form in Configuration. A draft that has not been saved again for that many days runs the **Draft Reminder** workflows, once. Add a workflow with that event and the shipped **draft-reminder** message, which includes `{resume_url}`. Saving the draft again starts the count again.
+Set **Reminder after (days)** on the form or in Configuration. Then add a workflow with the **Draft Reminder** event, using the **draft-reminder** message. It runs once, when a draft hasn't been saved for that many days. Saving it again restarts the count.
 
-Reminders are sent from cron:
+Send reminders from cron:
 
 ```bash title="crontab"
 0 * * * * cd /path/to/site && php system/ee/eecli.php formidable:drafts:remind
 ```
 
   </Step>
-  <Step title="Clear out drafts nobody came back to">
+  <Step title="Delete old drafts">
 
-Drafts are kept for 30 days after they were last saved, then they can no longer be resumed. Change that in `config.php`:
+Drafts are kept for 30 days after they were last saved. You can change this in `config.php`:
 
 ```php title="system/user/config/config.php"
 $config['formidable_draft_days'] = 14; // 0 keeps drafts forever
 ```
 
-Expired drafts, and the files uploaded to them, are deleted a few at a time whenever someone saves a draft. On a busy site, also run the prune command from cron once a day:
+Each time someone saves a draft, a few expired ones are deleted with their files. On a busy site, also run this once a day:
 
 ```bash title="crontab"
 0 3 * * * cd /path/to/site && php system/ee/eecli.php formidable:drafts:prune
@@ -81,9 +79,10 @@ Expired drafts, and the files uploaded to them, are deleted a few at a time when
 
 ## Who can open a draft
 
-- **A guest's draft:** anyone with its link. The link is a long random token, but treat it like a password, and say so in your email. The shipped message does.
-- **A member's draft:** only that member, logged in. Their link handed to someone else opens nothing.
-- **A member opening the form** without a link gets their most recently saved draft of that form.
+- **Guests:** anyone with the link. Tell people to treat it like a password. The included message does.
+- **Members:** only that member, while logged in. The link doesn't work for anyone else.
+
+If a member opens the form without a link, they get their most recent draft.
 
 ## A member's drafts on an account page
 
@@ -91,17 +90,17 @@ Expired drafts, and the files uploaded to them, are deleted a few at a time when
 
 ## In the control panel
 
-A form's **Submissions** screen says how many unfinished drafts are waiting, with a link to **View drafts**. Exports from that view export the drafts.
+A form's **Submissions** screen shows how many unfinished drafts there are. Choose **View drafts** to see or export them.
 
 ## Templates
 
-| Variable | |
+| Variable | What it is |
 | --- | --- |
-| `{page_has_save}` | Whether the page renders the Save button |
-| `{page_save_label}` | Its text: **Save button label** in the settings, then "Save and continue later" |
-| `{page_save_attributes}` | Its region attributes. Keep them: they include `name`, `value` and `formnovalidate`, which make it save rather than send. |
-| `{form_draft_saved}` | Whether the previous request saved a draft. `{form_success}` stays false, because nothing was sent. |
-| `{form_resume_url}` | The link back to that draft |
+| `{page_has_save}` | Whether the page has a Save button |
+| `{page_save_label}` | The button's text, from **Save button label** or "Save and continue later" |
+| `{page_save_attributes}` | The button's attributes. It won't save without them. |
+| `{form_draft_saved}` | Whether a draft was just saved. `{form_success}` is false in this case. |
+| `{form_resume_url}` | The link to the draft |
 
 ```ee title="A page's buttons, written by hand"
 <div {page_nav_attributes}>
@@ -112,8 +111,6 @@ A form's **Submissions** screen says how many unfinished drafts are waiting, wit
 </div>
 ```
 
-:::caution Do not cache a resumable form
-
-With drafts on, what the form shows depends on the link and on who is logged in. Do not cache the form tag, or the page, with ExpressionEngine's tag or template caching, or with a static page cache.
-
+:::caution Don't cache these forms
+What the form shows depends on the link and on who's logged in. Don't cache the tag, the template or the whole page.
 :::

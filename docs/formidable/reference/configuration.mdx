@@ -1,6 +1,6 @@
 ---
 title: Configuration
-description: Every config.php key Formidable reads, with its default.
+description: Every Formidable setting you can use in config.php, with its default.
 keywords:
   - formidable
   - config.php
@@ -9,9 +9,7 @@ keywords:
 
 # Configuration
 
-## Introduction
-
-Most settings live on **Formidable › Configuration** and on each form. See [Settings and inheritance](/docs/formidable/building-forms/settings). A few behaviours are set in the site's `system/user/config/config.php` instead, with keys prefixed `formidable_`. They survive add-on updates. Do not edit the add-on's own `config/config.php`, which is replaced by every update.
+Most settings are on **Formidable › Configuration** and on each form. See [Settings](/docs/formidable/building-forms/settings). The ones below go in `system/user/config/config.php`. Don't edit the add-on's own `config/config.php`, because updates replace it.
 
 ```php title="system/user/config/config.php"
 $config['formidable_rate_limit'] = 20;
@@ -19,29 +17,29 @@ $config['formidable_return_hosts'] = ['checkout.example.com'];
 ```
 
 <ConfigTable descriptions={{
-  formidable_api: "'n' switches the JSON API off. Every request then answers 404 api_disabled.",
-  formidable_captcha_word_ttl: 'Seconds a Captcha word stays answerable.',
-  formidable_capture_public: 'Allow {exp:formidable:capture} to create and change forms without a Super Admin session. Staging only.',
-  formidable_connection_providers: 'Extra connection provider classes. See Custom connections.',
-  formidable_draft_days: 'Save and resume: days an unfinished draft is kept after it was last saved. 0 keeps drafts forever.',
-  formidable_duplicate_window: 'Seconds within which identical answers from one IP count as a double submission and are accepted once. 0 turns it off.',
-  formidable_fieldtypes: 'Extra fieldtype classes. See Custom fieldtypes.',
-  formidable_meta_ttl: 'Seconds a rendered form’s signed meta stays valid. Long on purpose: forms sit in open tabs and cached pages.',
-  formidable_rate_limit: 'Submissions allowed per IP within the window. 0 turns the limit off.',
-  formidable_rate_window: 'The rate limit’s window, in seconds.',
-  formidable_return_hosts: 'Extra hosts return= may redirect to, as an array or a comma- or pipe-separated string. The site’s own host is always allowed.',
-  formidable_signing_key: 'The key that signs form meta. Falls back to ExpressionEngine’s encryption_key.',
-  formidable_upload_quarantine_ttl: 'Seconds a failed submission’s uploads are held for the resubmit.',
-  formidable_access_log: "'n' records nothing about who opens or exports encrypted answers.",
-  formidable_access_log_days: 'Days to keep the access log. 0 keeps it all.',
-  formidable_encryption_key: "Formidable's own encryption key. Unset, it uses ExpressionEngine's encryption_key. Set it to key form data separately or to rotate on your own schedule.",
-  formidable_encryption_keys: 'Retired encryption keys kept only so stored data still reads while formidable:rotate-key re-encrypts it. An array or a comma/pipe-separated string.',
-  formidable_workflow_log: "'n' records no workflow runs.",
-  formidable_workflow_log_days: 'Days to keep workflow runs. 0 keeps them all.',
-  formidable_workflow_queue: "'y' runs workflows in the background through formidable:workflows:work instead of in the visitor's request, and retries failures. Not needed when BoldMinded's Queue add-on is installed, which is used instead.",
-  formidable_workflow_queue_attempts: 'Tries in all for a workflow on Formidable\'s own queue that fails, from 1 to 10. On the Queue add-on, its max_tries applies instead.',
-  formidable_workflow_queue_boldminded: "'n' stops workflows going to BoldMinded's Queue add-on when it is installed.",
-  formidable_workflow_queue_name: 'The Queue add-on queue workflows go to. Blank uses Queue\'s default; a named queue needs its own worker.',
+  formidable_api: "'n' turns off the JSON API. Requests then get a 404 with the code api_disabled.",
+  formidable_captcha_word_ttl: 'How long a Captcha word can be answered, in seconds.',
+  formidable_capture_public: 'Lets {exp:formidable:capture} create and change forms without a Super Admin logged in. Only for staging sites.',
+  formidable_connection_providers: 'Your own connection classes. See Custom connections.',
+  formidable_draft_days: 'How many days to keep a draft after it was last saved. 0 keeps drafts forever.',
+  formidable_duplicate_window: 'If the same answers are sent again from the same IP address within this many seconds, they are only saved once. 0 turns this off.',
+  formidable_fieldtypes: 'Your own fieldtype classes. See Custom fieldtypes.',
+  formidable_meta_ttl: 'How long a form can be submitted after the page loads, in seconds.',
+  formidable_rate_limit: 'How many submissions one IP address can send within the rate window. 0 turns this off.',
+  formidable_rate_window: 'The rate window, in seconds.',
+  formidable_return_hosts: 'Other sites that return= can send visitors to. Use an array, or separate them with commas or |. Your own site is always allowed.',
+  formidable_signing_key: 'The key that signs form meta. If you don’t set it, ExpressionEngine’s encryption_key is used.',
+  formidable_upload_quarantine_ttl: 'How long to keep uploaded files when a submission has errors, in seconds.',
+  formidable_access_log: "'n' turns off the access log for encrypted answers.",
+  formidable_access_log_days: 'How many days to keep the access log. 0 keeps it forever.',
+  formidable_encryption_key: "Formidable's own encryption key. If you don't set it, ExpressionEngine's encryption_key is used.",
+  formidable_encryption_keys: 'Old encryption keys, so existing answers can still be read until you run formidable:rotate-key. Use an array, or separate them with commas or |.',
+  formidable_workflow_log: "'n' turns off the workflow log.",
+  formidable_workflow_log_days: 'How many days to keep workflow runs. 0 keeps them forever.',
+  formidable_workflow_queue: "'y' runs workflows in the background with formidable:workflows:work, and retries ones that fail. You don't need this if BoldMinded's Queue add-on is installed.",
+  formidable_workflow_queue_attempts: 'How many times Formidable\'s queue tries a workflow, from 1 to 10. The Queue add-on uses its own max_tries instead.',
+  formidable_workflow_queue_boldminded: "'n' stops Formidable using BoldMinded's Queue add-on when it's installed.",
+  formidable_workflow_queue_name: 'Which queue to use in the Queue add-on. Leave it blank for the default. A named queue needs its own worker.',
 }} />
 
-The spam settings `formidable_rate_limit`, `formidable_rate_window` and `formidable_duplicate_window` can also be set on **Configuration › Spam**. When both are set, `config.php` wins.
+You can also set `formidable_rate_limit`, `formidable_rate_window` and `formidable_duplicate_window` in **Configuration › Spam**. If you set them in both places, `config.php` is used.
