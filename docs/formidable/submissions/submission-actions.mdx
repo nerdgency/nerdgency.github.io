@@ -1,6 +1,6 @@
 ---
 title: Submission actions
-description: Add your own buttons to a form's submissions, such as Approve, Reject or Mark as paid, that change the status, set answers and run workflows, for the people and submissions you choose.
+description: Add buttons to submissions, such as Approve or Reject, that change the status, set answers and run workflows.
 keywords:
   - formidable
   - submission actions
@@ -11,94 +11,88 @@ keywords:
 
 # Submission actions
 
-## Introduction
+Submission actions are buttons on a submission's page, such as **Approve**, **Reject** or **Mark as paid**. An action can:
 
-[Workflows](/docs/formidable/automation/workflows) run by themselves when something happens. **Submission actions** are what someone does to a submission: buttons such as **Approve**, **Reject**, **Mark as paid** or **Escalate** on the submission's page. Each action can:
+- change the submission's status;
+- fill in answers, such as who approved it and when;
+- ask for a note, such as the reason for a rejection;
+- run workflows, such as an email to the applicant.
 
-- move the submission to a status;
-- set answers, such as who approved it and when;
-- ask for a note first, such as the reason for a rejection;
-- run the form's workflows, so approving can email the applicant.
-
-You decide who may press each button and on which submissions it appears. Every press is recorded on the submission's **Activity** tab.
+You choose who can use each action and on which submissions. Every use is recorded on the submission's **Activity** tab.
 
 ## Creating an action
 
 <Steps>
   <Step title="Open the form's Actions tab">
 
-Edit the form and open **Actions**, then choose **New action**. The action opens in a window over the form, and the list updates when you save it. Defining actions needs the **Manage submission actions** permission; without it the tab isn't shown.
+Edit the form, open **Actions** and choose **New action**. You need the **Manage submission actions** permission to see this tab.
 
   </Step>
   <Step title="Name it">
 
 | Setting | What it does |
 | --- | --- |
-| **Name** | The button's text, such as *Approve*. |
-| **Handle** | How templates, the API and workflow conditions refer to it, such as `approve`. Unique within the form. |
+| **Name** | The text on the button. |
+| **Handle** | What templates, the API and conditions call it, such as `approve`. |
 | **Button style** | **Plain**, **Prominent** or **Warning**. |
 | **Icon** | Optional. A Font Awesome icon name without `fa-`, such as `circle-check`. |
 
   </Step>
-  <Step title="Say what it does">
+  <Step title="Choose what it does">
 
 | Setting | What it does |
 | --- | --- |
-| **Move to status** | The status the submission moves to, or leave it. |
-| **Set answers** | Answers to fill in. Pick a field and type its value. A value can use `{now}`, `{today}`, `{member_id}`, `{member_name}`, `{member_email}` and `{note}`. A field that holds a list, like checkboxes, takes a comma-separated list. |
-| **Run workflows** | Run the form's **Submission Action** workflows afterwards. On by default. |
+| **Move to status** | The new status, if any. |
+| **Set answers** | Pick a field and type its value. You can use `{now}`, `{today}`, `{member_id}`, `{member_name}`, `{member_email}` and `{note}`. For fields with several answers, separate them with commas. |
+| **Run workflows** | Runs the form's **Submission Action** workflows. On by default. |
 
   </Step>
-  <Step title="Say what it asks">
+  <Step title="Choose what it asks">
 
 | Setting | What it does |
 | --- | --- |
-| **Ask first** | Ask "Are you sure?" before it runs. **Question** changes the wording. |
-| **Note** | **Don't ask**, **Ask, optional** or **Ask, required**. **Note label** names the box, such as *Reason for rejection*. |
+| **Ask first** | Asks "Are you sure?" You can change this in **Question**. |
+| **Note** | **Don't ask**, **Ask, optional** or **Ask, required**. **Note label** is the box's name, such as *Reason for rejection*. |
 
   </Step>
-  <Step title="Say who, and when">
+  <Step title="Choose who can use it, and when">
 
 | Setting | What it does |
 | --- | --- |
-| **Offered when** | Conditions on the submission, such as *Status is Pending*, built with the same [condition builder](/docs/formidable/building-forms/conditions) as everywhere else. The button only appears while they hold, and they're checked again when it runs. |
-| **Roles** | Who may run it, among those with **Manage submissions**. Tick none to allow all of them. Super Admins always may. |
-| **Offer in bulk** | Offer it in the Submissions listing's **With selected** menu. On by default. |
-| **Allow through the API** | Let an API key run it. Off by default. See [Through the API](#through-the-api). |
+| **Offered when** | [Conditions](/docs/formidable/building-forms/conditions) for showing the button, such as *Status is Pending*. |
+| **Roles** | Who can use it. They also need **Manage submissions**. If you don't tick any, everyone with that permission can. Super Admins always can. |
+| **Offer in bulk** | Adds it to the **With selected** menu in the list of submissions. On by default. |
+| **Allow through the API** | Lets an API key use it. Off by default. See [Through the API](#through-the-api). |
 
   </Step>
 </Steps>
 
 The **Actions** tab lists each action as its button will look, with a summary of what it does.
 
-## Running an action
+Your actions appear above the submission's details. If an action has a question or a note, a small panel opens first. The change is saved straight away, so you don't need to press **Save**.
 
-Open a submission. The actions you may run on it appear above its details. An action that asks nothing runs as soon as you press it. One that asks first opens a small panel with its question and note box.
+When you use an action, Formidable:
 
-Running an action needs **Manage submissions**, plus one of the action's roles if it has any. It saves straight away: you don't need to press the page's **Save**. A banner says it's done, or why it couldn't run.
-
-When an action runs, Formidable:
-
-1. checks again that you may run it, that it still applies to the submission, and that a required note was given;
-2. moves the status and sets the answers, working out computed answers again;
-3. records it on the submission's **Activity** tab;
-4. runs the form's **Submission Action** workflows if **Run workflows** is on. A status it moved also runs the **Submission Status Changed** workflows, as saving the page would.
+1. checks that you're allowed to, that its conditions are still met, and that a required note was given;
+2. changes the status and answers, and recalculates Computed fields;
+3. records it on the **Activity** tab;
+4. runs the form's **Submission Action** workflows. If the status changed, **Submission Status Changed** workflows run too.
 
 ### In bulk
 
-On a form's **Submissions** listing, tick submissions and choose an action from **With selected**. Formidable asks the action's question and note once, then runs it on each submission on its own. A submission it doesn't apply to, for example one already approved, is skipped. The banner counts what was done and what was skipped, and why.
+Tick submissions in the list and choose an action from **With selected**. You're asked for a note once, and the action runs on each submission. Any it doesn't apply to are skipped. You'll see how many were changed or skipped, and why.
 
 ## Activity
 
-A submission's **Activity** tab appears once an action has run on it. Newest first, it shows each action with who ran it, when, and whether from the submission's page, in bulk or through the API. It also shows the status it moved between, the note, and each answer it changed, before and after.
+The **Activity** tab appears once an action has been used. It shows who used it, when and where, the status change, the note, and each answer before and after.
 
-Activity is kept for as long as the submission is. It isn't pruned like the [workflow log](/docs/formidable/automation/workflow-log), because it's the record of decisions made about the submission. Notes and changed answers are encrypted in the database.
+Activity is kept as long as the submission is. Notes and changed answers are encrypted.
 
 ## With workflows
 
-Choose the **Submission Action** event for a workflow that should run when an action does. Add the **Submission action** condition to run it only for some actions, such as *Submission action is Reject*.
+To run a workflow after an action, choose the **Submission Action** event. Add the **Submission action** condition to limit it to certain actions, such as *Submission action is Reject*.
 
-In the email, `{action_name}` is the action's name, `{action_by}` is who ran it and `{action_note}` is their note:
+In the email you can use `{action_name}`, `{action_by}` and `{action_note}`:
 
 ```text title="Email body"
 Your application has been {status}.
@@ -108,7 +102,7 @@ Your application has been {status}.
 
 ## Through the API
 
-An action with **Allow through the API** on can be run by an API key that's allowed to **Run submission actions** (`submissions:act`):
+Turn on **Allow through the API** for the action. The API key needs **Run submission actions** (`submissions:act`):
 
 ```js title="hiring-system.js"
 const response = await fetch(apiUrl + `&endpoint=forms/job_application/submissions/${handle}/actions/approve`, {
@@ -118,13 +112,13 @@ const response = await fetch(apiUrl + `&endpoint=forms/job_application/submissio
 });
 ```
 
-`handle` is the submission's public handle. The response is the submission as it is afterwards. An action that isn't allowed through the API answers 404. One whose checks fail, such as conditions that no longer hold or a missing required note, answers 422 `not_run` with the reason. The activity records the key's name. See the [JSON API](/docs/formidable/headless/json-api).
+`handle` is the submission's handle. The response is the updated submission. If the action isn't allowed through the API, you get a 404. If its conditions aren't met or a required note is missing, you get a 422 `not_run` with the reason. The Activity tab shows the key's name. See the [JSON API](/docs/formidable/headless/json-api).
 
 ## For developers
 
-Two [extension hooks](/docs/formidable/extending/hooks#submission-actions) run with every action:
+Two [hooks](/docs/formidable/extending/hooks#submission-actions) run with every action:
 
-- `formidable_submission_action_run` can change what it's about to do, or stop it;
+- `formidable_submission_action_run` can change or stop it.
 - `formidable_submission_action_complete` runs after it's saved.
 
-The model's own hooks, such as `after_formidable_submission_action_save`, cover the actions themselves.
+There are also the model's own hooks, such as `after_formidable_submission_action_save`.

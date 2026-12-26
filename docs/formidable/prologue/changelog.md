@@ -16,84 +16,152 @@ Every release and every change a site might notice, newest first. Formidable fol
 - **Minor releases** (1.x.0) add things without breaking anything.
 - **Nothing breaking** ships before 2.0.0, so any 1.x update is a matter of copying the files and running ExpressionEngine's update. See the [upgrade guide](./upgrade-guide.md).
 
-## 1.1.0 — 18 October 2026
+## 1.2.0 — 26 December 2026
 
-Adds capture-tag success messages and forms kept in code, and fixes the command line on ExpressionEngine 7.5. Copy the new files over the old ones and run ExpressionEngine's update. Nothing in your templates needs to change.
+This release is mostly about looking after the answers people send you. It also adds two fieldtypes, previews for workflows and a report for every form.
 
-### Added
+To update, replace the two Formidable folders and choose **Update** on the **Add-Ons** screen. You don't need to change your templates. The [upgrade guide](./upgrade-guide.md#from-11-to-12) lists what to check afterwards.
 
-- **Capture tag:** the same success variables as the form tag, `{form_success}`, `{form_success_message}` and the rest, so a hand-written form can show its thank-you message. See [Saying thank you](/docs/formidable/displaying-forms/capturing-forms#saying-thank-you).
-- **Keeping forms in code:** `formidable:form:import --update` updates an existing form from its document instead of making a new one, keeping its submissions. Removed fields are kept unless you ask, a field with answers is never removed, a changed fieldtype is refused, and anything changed in the control panel since the last update is refused rather than silently replaced. See [Keeping forms in code](/docs/formidable/building-forms/blueprints#keeping-forms-in-code).
-- **Blueprints:** a connection workflow (Mailchimp, HubSpot and the rest) now travels with its connection, list and field mapping, and arrives switched on when the site has a connection of that name.
+**Please update soon if you use Name or Address fields on a public form.** See the first item under [Fixed](#fixed).
+
+### Security and privacy
+
+- **Sealed forms.** Lock a form's encrypted answers with a key only you hold. The site can save them but can't read them. If you lose the key, the answers can't be recovered. See [Sealed forms](/docs/formidable/submissions/sealed-forms).
+- **Encrypted uploads.** A File field can encrypt each file before it's saved. See [Encrypted uploads](/docs/formidable/building-forms/fields#encrypted-uploads).
+- **Choose who can read encrypted answers.** The new **View encrypted answers** permission covers the control panel, exports and the API. People without it can still open submissions, but those answers are hidden. When you update, every role that can already view or manage submissions gets it. See [Permissions](/docs/formidable/control-panel/permissions).
+- **Access log.** See who opened, exported or read the submissions of any form with an encrypted field. Only Super Admins can see the log until you give a role **View access log**. See [The access log](/docs/formidable/submissions/spam-and-security#the-access-log).
+- **Encrypt a field at any time.** You can turn on **Encrypt Stored Value** after a field is created, and the answers you already have are encrypted too. You can't turn it off again. See [Encryption](/docs/formidable/building-forms/fields#encryption).
+- **Use your own encryption key, and change it when you need to.** Formidable can have a key separate from ExpressionEngine's. A new command moves your data from an old key to a new one. See [Encryption keys](/docs/formidable/submissions/spam-and-security#encryption-keys).
+- **Delete old submissions automatically.** Set a number of days for a form or the whole site. This is off by default and needs a daily cron job. See [Deleting old submissions](/docs/formidable/submissions/managing-submissions#deleting-old-submissions).
+- **Find, export or erase one person's data**, by email address or member. See [One person's data](/docs/formidable/submissions/managing-submissions#one-persons-data).
+- **More health checks.** Formidable now warns you about weak encryption keys, forms without spam protection, sensitive fields that aren't encrypted, and similar problems. See [Health checks](/docs/formidable/control-panel/configuration#health-checks).
+- **Tampering is noticed.** Connection passwords, the workflow log and submission activity were already encrypted. Now, if one has been altered, Formidable refuses it. To upgrade what's already stored, run **Upgrade encrypted answers** on [Utilities](/docs/formidable/control-panel/utilities).
+
+### New fields and field options
+
+- **Date Range:** a start and an end date in one field, with limits on how early, late, short or long. See [Date Range](/docs/formidable/building-forms/fieldtypes#date_range).
+- **Ranking:** people put choices in order by dragging or with buttons. See [Ranking](/docs/formidable/building-forms/fieldtypes#ranking).
+- **"Other" with a box to write in**, on Select, Radio Buttons and Checkboxes. See [Offering "Other"](/docs/formidable/building-forms/fieldtypes#offering-other).
+- **Ask for an email or password twice**, and refuse the form if they don't match. See [Email](/docs/formidable/building-forms/fieldtypes#email).
+- **International phone numbers:** visitors pick a country, and the number is checked and saved in full. See [Telephone](/docs/formidable/building-forms/fieldtypes#tel).
+
+### Workflows
+
+- **Preview an email before it goes out.** See who gets it, the subject and the message, using sample answers or a real submission. You can send a test to yourself. See [Previewing an email](/docs/formidable/automation/workflows#previewing-an-email).
+- **Preview webhooks and connections.** See what would be sent without sending it. See [webhooks](/docs/formidable/automation/workflows#previewing-a-webhook) and [connections](/docs/formidable/automation/workflows#previewing-a-connection).
+- **Would this run?** Check a workflow's conditions against a submission and see which ones pass. See [Would this run?](/docs/formidable/automation/workflows#would-this-run)
+- **Preview your email themes** on the Themes screen. See [Email themes](/docs/formidable/displaying-forms/themes#previewing-an-email-theme).
+
+### Forms
+
+- **Reports.** Each form has a **Report** tab with its submissions over time, by status, and how its workflows did. See [Reports](/docs/formidable/submissions/managing-submissions#reports).
+- **Opening dates.** A form can open at a set date and time, with a message until then. See [Limits and access](/docs/formidable/building-forms/forms#limits-and-access).
+- **Closing times.** Closing dates can now have a time. Dates you've already set still close the form at the start of that day.
+- **Copy one field, workflow or action.** Copied workflows and actions start switched off. See [Duplicating part of a form](/docs/formidable/building-forms/forms#duplicating-part-of-a-form).
 
 ### Fixed
 
-- **Condition builder:** in a condition on a field with several options (checkboxes or a multi-select), the options list had no space between each checkbox and its label. The same list in the Submissions columns picker is fixed too.
-- **Command line:** every `formidable:*` command, and `php eecli.php list` itself, stopped with a fatal error on ExpressionEngine 7.5.
-- **Hand-written markup:** `{value:HANDLE}` and `{error:HANDLE}` printed as literal text until a submission failed. They're now empty on a first visit, in the [capture tag](/docs/formidable/reference/tags/capture) and the [form tag](/docs/formidable/reference/tags/form).
-- **Capture tag:** markup with ExpressionEngine conditionals inside an input's tag (`required{if "{error:name}" != ""} aria-invalid="true"{/if}`) was misread, so the field lost "required" and the form was reported as changed on every visit. A Turnstile or hCaptcha field is no longer reported as removed from the markup, a form already captured is read again after updating, and a form rendered with `sync="off"` is no longer shown as changed from an old capture.
-- **Control panel:** conditions saved from a field, workflow or action editor were stored as text instead of the list the builder stores. Both still work; new saves store the list.
-- **`return=`:** a full URL such as `{page_url}` was doubled into `https://host/https://host/…`, and hosts listed in `formidable_return_hosts` could never be reached. A full URL on the site or an allowed host is now used as written.
-- **Capture tag:** with the form's JavaScript honeypot on, every submission was counted as spam and nothing was stored or sent, while the visitor still saw the success page. The tag now loads `formidable.js`. `include_js="no"` leaves it out, as on the form tag.
+- **Security: Name and Address fields.** What someone typed wasn't always made safe before it was shown again, such as when a form came back with an error or a submission was edited on a page. It is now.
+- **Lost answers in repeating sections.** Radio Buttons, Checkboxes, Rating, Scale and Image Choice weren't saved inside a repeating section. New answers are kept. Answers already lost can't be recovered.
+- Editing a submission could clear an answer in a repeating section if that choice had since been removed from the field.
+- Sending several workflow emails at once could attach the first email's files to the next one.
+- A visitor could be thanked for an image that ExpressionEngine then refused to save. They're now told there's a problem with the file.
+- Closing dates used each member's own time zone, so a form could close at different times for different people. They now use the site's.
+- A calculation with a mistake in it couldn't be saved, with no explanation. You now see what's wrong.
+- Conditions that depended on a Name or Address field didn't work until the form was sent.
+- Editing a form with a saved upload showed `{field_files}` on the page.
+
+### For developers and theme authors
+
+- New form tag variables for opening dates: `{form_not_yet_open}`, `{form_opens_at}` and `{form_opens_in}`. [Form JSON](/docs/formidable/headless/form-json) has `opens_at`.
+- If you write your own radio buttons or checkboxes in a repeating section, name them with the new `{field_input_name}`. Copied theme parts are fixed for you.
+- Themes have three new parts, `extra-other`, `extra-confirm` and `extra-country`, for the new field options. Themes with their own controls get them automatically.
+- Four hooks have a new last argument, `$preview`, which is true for a preview or a test send: [`formidable_workflow_email`](/docs/formidable/extending/hooks#formidable_workflow_email), [`formidable_workflow_should_run`](/docs/formidable/extending/hooks#formidable_workflow_should_run), [`formidable_webhook_payload`](/docs/formidable/extending/hooks#formidable_webhook_payload) and [`formidable_connection_payload`](/docs/formidable/extending/hooks#formidable_connection_payload). Existing extensions keep working, but these hooks now also run for previews.
+
+## 1.1.0 — 18 October 2026
+
+To update, copy the new files over the old ones and run ExpressionEngine's update. You don't need to change your templates.
+
+### Added
+
+- **Thank-you messages for captured forms.** The capture tag now has the form tag's success variables, such as `{form_success}` and `{form_success_message}`. See [Saying thank you](/docs/formidable/displaying-forms/capturing-forms#saying-thank-you).
+- **Keep forms in code.** `formidable:form:import --update` updates an existing form from a file and keeps its submissions. Fields missing from the file are kept unless you ask to remove them, and a field with answers is never removed. It won't change a field's type or replace changes made in the control panel unless you tell it to. See [Keeping forms in code](/docs/formidable/building-forms/blueprints#keeping-forms-in-code).
+- **Connections in blueprints.** Workflows that use a connection, such as Mailchimp or HubSpot, now keep their connection, list and field mapping when you move a form. They start switched on if the new site has a connection with the same name.
+
+### Fixed
+
+- Every `formidable:*` command, and `php eecli.php list`, stopped with an error on ExpressionEngine 7.5.
+- If a captured form's JavaScript honeypot was on, every submission was treated as spam, but the visitor still saw the success page. The capture tag now loads `formidable.js`. To leave it out, use `include_js="no"`.
+- `{value:HANDLE}` and `{error:HANDLE}` showed as text until a submission failed. They're now blank, in the [capture tag](/docs/formidable/reference/tags/capture) and the [form tag](/docs/formidable/reference/tags/form).
+- The capture tag misread inputs with an ExpressionEngine conditional inside them, such as `required{if "{error:name}" != ""} aria-invalid="true"{/if}`. The field was no longer required, and the form was reported as changed on every visit. Forms you've already captured are read again after you update.
+- The capture tag reported Turnstile and hCaptcha fields as removed, and forms with `sync="off"` as changed.
+- A full URL in `return=`, such as `{page_url}`, was doubled into `https://host/https://host/…`. Sites listed in `formidable_return_hosts` didn't work either.
+- Conditions saved from a field, workflow or action were stored in a different format from the builder's. Both formats work.
+- Lists of options in the condition builder and the Submissions column picker had no space between each checkbox and its label.
 
 ### Documentation
 
-- `{if error:email}` never matches, because ExpressionEngine reads the part after the colon as a modifier. The examples now use the quoted form, `{if "{error:email}" != ""}`, which works.
+- `{if error:email}` is always false in ExpressionEngine. The examples now use `{if "{error:email}" != ""}`, which works.
 
 ## 1.0.0 — 14 October 2026
 
-The first public release. Needs **ExpressionEngine 7.5** or later and **PHP 8.2** or later; the installer refuses anything older. If you ran a pre-release build, read the [upgrade guide](./upgrade-guide.md). See [Installation](/docs/formidable/getting-started/installation).
+The first public release. You need **ExpressionEngine 7.5** and **PHP 8.2**, or later. See [Installation](/docs/formidable/getting-started/installation). If you used a version from before the release, read the [upgrade guide](./upgrade-guide.md).
 
 ### Building forms
 
-- **A visual builder** with pages, sections and a twelve-column grid, keyboard equivalents for every drag, and an **Overview** that reads the form's conditions as sentences. See [Forms](/docs/formidable/building-forms/forms).
-- **38 fieldtypes**, among them names and addresses in parts, consent, ratings, scales, image choices, a Likert matrix, file uploads, signatures, computed values, CAPTCHA, Turnstile and hCaptcha. See [Fieldtypes](/docs/formidable/building-forms/fieldtypes).
-- **Conditions** that show, hide or require fields, skip pages and hide sections, in the browser and on the server. See [Conditions](/docs/formidable/building-forms/conditions).
-- **Repeating sections** with conditions inside and across rows, and `sum()`, `count()` and `average()`. See [Repeating sections](/docs/formidable/building-forms/repeating-sections).
-- **Computed fields**, worked out as the visitor types and again on the server. See [Computed fields](/docs/formidable/building-forms/computed-fields).
-- **Default values with variables** (the member, the page, today, your Template Variables), **built-in option lists**, a **Field Library**, **Duplicate**, and **limits** (a closing date, a maximum number of submissions, members only). See [Fields](/docs/formidable/building-forms/fields#default-values).
-- **The Formidable Form channel field**, including inside Grid, Fluid, Bloqs and Pro Variables.
+- **A form builder** with pages, sections and a twelve-column grid. You can do everything with the keyboard, and **Overview** describes the form's conditions in sentences. See [Forms](/docs/formidable/building-forms/forms).
+- **38 fieldtypes**, including names, addresses, consent, ratings, scales, image choices, a matrix, file uploads, signatures, calculations, CAPTCHA, Turnstile and hCaptcha. See [Fieldtypes](/docs/formidable/building-forms/fieldtypes).
+- **Conditions** to show, hide or require fields, skip pages and hide sections. See [Conditions](/docs/formidable/building-forms/conditions).
+- **Repeating sections**, with conditions, `sum()`, `count()` and `average()`. See [Repeating sections](/docs/formidable/building-forms/repeating-sections).
+- **Computed fields** that calculate a value from other answers. See [Computed fields](/docs/formidable/building-forms/computed-fields).
+- **Default values** from the member, the page, today's date or your Template Variables. See [Fields](/docs/formidable/building-forms/fields#default-values).
+- **Built-in option lists**, a **Field Library** and a **Duplicate** option.
+- **Limits:** a closing date, a maximum number of submissions, and members only.
+- **A Formidable Form channel field**, which also works in Grid, Fluid, Bloqs and Pro Variables.
 
 ### Displaying forms
 
-- **One tag**, `{exp:formidable:form}`, with every layer replaceable by your own markup. See [Rendering a form](/docs/formidable/displaying-forms/rendering).
-- **Default, Tailwind and Bootstrap 5 themes**, plus an Email theme, each copyable and changeable part by part. See [Themes](/docs/formidable/displaying-forms/themes).
-- **Regions**: classes and attributes for every part of a form. See [Regions and attributes](/docs/formidable/displaying-forms/regions-and-attributes).
-- **Capture** a form from hand-written markup with `{exp:formidable:capture}`. See [Capturing forms](/docs/formidable/displaying-forms/capturing-forms).
-- **Accessible by default**: instructions and errors linked with `aria-describedby`, and `aria-invalid` on fields with errors.
+- **One tag**, `{exp:formidable:form}`. You can replace any part of its HTML. See [Rendering a form](/docs/formidable/displaying-forms/rendering).
+- **Default, Tailwind and Bootstrap 5 themes**, and an Email theme. You can copy and change them. See [Themes](/docs/formidable/displaying-forms/themes).
+- **Classes and attributes** for every part of a form. See [Regions and attributes](/docs/formidable/displaying-forms/regions-and-attributes).
+- **Capturing** a form you've already written in HTML, with `{exp:formidable:capture}`. See [Capturing forms](/docs/formidable/displaying-forms/capturing-forms).
+- **Accessibility:** instructions and errors are linked to their fields with `aria-describedby`, and fields with errors have `aria-invalid`.
 
 ### Submissions
 
-- **A submissions listing** with filters, columns, saved views, statuses, editing and bulk deletion. See [Managing submissions](/docs/formidable/submissions/managing-submissions).
-- **Exports** to CSV, JSON, XML and plain text, and **encryption at rest** per field.
-- **Save and resume**, with autosave, resume links and reminders. See [Save and resume](/docs/formidable/submissions/save-and-resume).
-- **Front-end editing** with `submission_handle=`. See [Front-end editing](/docs/formidable/submissions/front-end-editing).
+- **A list of submissions** with filters, columns, saved views and statuses. You can edit submissions, and delete several at once. See [Managing submissions](/docs/formidable/submissions/managing-submissions).
+- **Exports** to CSV, JSON, XML and plain text.
+- **Encryption** for the fields you choose.
+- **Save and resume**, with links, reminders and automatic saving. See [Save and resume](/docs/formidable/submissions/save-and-resume).
+- **Editing on your site** with `submission_handle=`. See [Front-end editing](/docs/formidable/submissions/front-end-editing).
 
 ### Automation
 
-- **Workflows** that email, call a signed webhook or push to a connection, each with its own conditions, on create, update, status change and drafts. See [Workflows](/docs/formidable/automation/workflows).
+- **Workflows** that send an email, call a webhook or use a connection when a submission or draft is created or updated, or its status changes. See [Workflows](/docs/formidable/automation/workflows).
 - **Connections** for Mailchimp, Campaign Monitor, Constant Contact, Dotdigital, HubSpot, Salesforce and Mailjet. See [Connections](/docs/formidable/automation/connections).
-- **A queue** with retries (using BoldMinded's Queue when installed), and **a workflow log**, encrypted at rest, with **Run again**. See [The workflow log and queue](/docs/formidable/automation/workflow-log).
-- **Dynamic recipients** whose addresses never reach the page.
+- **A queue** that retries failed workflows. It uses BoldMinded's Queue if that's installed.
+- **An encrypted workflow log**, with **Run again**. See [The workflow log and queue](/docs/formidable/automation/workflow-log).
+- **Recipients chosen by the visitor**, without showing any email addresses.
 
 ### The control panel
 
-- **A dashboard** with forms, recent submissions, a fourteen-day chart and what needs attention. See [Dashboard](/docs/formidable/control-panel/dashboard).
-- **Health checks**, each with its fix, on Configuration and the dashboard. See [Configuration](/docs/formidable/control-panel/configuration#health-checks).
-- **Utilities** for API keys and running commands, **eight permissions**, and **Jump Menu** commands. See [Utilities](/docs/formidable/control-panel/utilities) and [Permissions](/docs/formidable/control-panel/permissions).
+- **A dashboard** with your forms, recent submissions, a 14-day chart and anything that needs attention. See [Dashboard](/docs/formidable/control-panel/dashboard).
+- **Health checks** that explain how to fix each problem. See [Configuration](/docs/formidable/control-panel/configuration#health-checks).
+- **Utilities** for API keys and commands. See [Utilities](/docs/formidable/control-panel/utilities).
+- **Eight permissions**, and **Jump Menu** commands. See [Permissions](/docs/formidable/control-panel/permissions).
 
 ### For developers
 
-- **A JSON API** with keyless access from your own pages and scoped, hashed keys. See [JSON API](/docs/formidable/headless/json-api).
+- **A JSON API.** Your own pages don't need a key, and you choose what each key can do. See [JSON API](/docs/formidable/headless/json-api).
 - **Forms as JSON** with `output="json"`. See [Form JSON](/docs/formidable/headless/form-json).
-- **20 extension hooks**, plus your own **fieldtypes** and **connection providers**. See [Extension hooks](/docs/formidable/extending/hooks).
-- **Fifteen commands**, also runnable from Utilities. See [Command line](/docs/formidable/reference/command-line).
+- **20 extension hooks**, and support for your own **fieldtypes** and **connections**. See [Extension hooks](/docs/formidable/extending/hooks).
+- **Fifteen commands**, which you can also run from Utilities. See [Command line](/docs/formidable/reference/command-line).
 
 ### Security
 
-Signed and encrypted form meta, CSRF protection (AJAX included), two honeypots, a per-IP rate limit, duplicate detection, a return-URL allow list, and escaped output throughout. See [Spam and security](/docs/formidable/submissions/spam-and-security).
+Signed and encrypted form details, CSRF protection, two honeypots, a limit per IP address, duplicate detection, a list of allowed return sites, and escaped output. See [Spam protection and security](/docs/formidable/submissions/spam-and-security).
 
 ### Known limitations
 
-- **Multi-page forms submit once.** Pages step in the browser and the whole form is submitted at the end. With `page=`, each page renders in its own request as its own submission.
-- **One level of repeating.** A repeating section can't contain another, and can't span pages.
+- **Multi-page forms are submitted once, at the end.** With `page=`, each page is its own submission.
+- **A repeating section can't contain another one**, or continue onto another page.

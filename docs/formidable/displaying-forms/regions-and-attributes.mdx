@@ -1,6 +1,6 @@
 ---
 title: Regions and attributes
-description: How classes and attributes reach each part of a rendered form, from the control panel and from tag parameters, and the order they merge in.
+description: Add classes and attributes to any part of a form, from the control panel or the tag.
 keywords:
   - formidable
   - attributes
@@ -11,13 +11,11 @@ keywords:
 
 # Regions and attributes
 
-## Introduction
-
-[Themes](/docs/formidable/displaying-forms/themes) decide the markup. **Regions** decide the attributes on it: classes, `data-` attributes, ARIA, placeholders. Changing a class should not mean rewriting a theme, and rewriting a theme should not mean setting every class again.
+You can add classes and other attributes to any part of a form without editing its theme. Each part is called a **region**.
 
 ## Regions
 
-A region is a named part of the rendered form. Each one has an attribute variable for templates, such as `{label_attributes}` for the `label` region.
+Each region has a variable for templates. For example, `{label_attributes}` is for the `label` region.
 
 | Level | Regions |
 | --- | --- |
@@ -26,22 +24,22 @@ A region is a named part of the rendered form. Each one has an attribute variabl
 | Once per field | `field_wrapper`, `field`, `label`, `instructions`, `error`, `options_wrapper` |
 | Once per choice | `option`, `option_label` |
 
-The complete list, read from the add-on's source: <RegionList />.
+The full list is <RegionList />.
 
 ## Where attributes come from
 
-Several layers can set attributes on a region. They apply in this order, and **later wins**:
+You can set attributes in several places. They're applied in this order, and **later ones win**:
 
-1. **Computed.** What Formidable needs: a field's `id`, `name`, `type` and `value`, a label's `for`, the `data-formidable-*` hooks the script uses, and the form's `action`, `method` and `enctype`.
-2. **Fieldtype group**, then **fieldtype**, set under **Registry**. These reach every field of that kind.
-3. **The site**, on **Configuration › Templating**: the house style.
+1. **Formidable itself:** what a form needs to work, such as a field's `id` and `name` and the form's `action`.
+2. **Fieldtype group**, then **fieldtype**, under **Registry**.
+3. **The site**, on **Configuration › Templating**.
 4. **The form**, on its **Templating** tab.
 5. **The field**, on its **Templating** tab.
-6. **Tag parameters**, for one render: first `REGION:attribute:NAME=` for every instance, then `field:HANDLE:REGION:attribute:NAME=` for one field.
+6. **The tag**, first with `REGION:attribute:NAME=` for every one, then `field:HANDLE:REGION:attribute:NAME=` for one field.
 
-The closer a setting is to the one thing it affects, the later it applies. A class set on a fieldtype reaches every field of that type. The same attribute set on one field beats it for that field alone.
+### Classes are added together {#class-appends-everything-else-replaces}
 
-### `class` appends. Everything else replaces.
+Classes from each place are added to the ones before. Every other attribute is replaced.
 
 ```text
 Site:   class="field"
@@ -49,31 +47,31 @@ Form:   class="mb-4"
 Result: class="field mb-4"
 ```
 
-Formidable puts classes on things too, such as a grid span on a wrapper or the selected state on an option, so adding `mb-4` should not silently drop them. To replace instead, start the value with `=`:
+To replace the classes instead, start with `=`:
 
 ```text
 Form:   class="=mb-4"
 Result: class="mb-4"
 ```
 
-In the control panel, this is the **Replace the classes from above** checkbox. Every other attribute is simply replaced by a later layer.
+In the control panel, tick **Replace the classes from above**.
 
 ### Leaving a layer empty inherits
 
-A layer that sets nothing for a region contributes nothing, and the layers above show through. There is no separate "inherit" switch. The control panel's editor always shows what is inherited from above, with its source.
+If you don't set anything for a region, it keeps what was set before. The editor shows where each inherited value comes from.
 
 ## In the control panel: Templating
 
-Every level (Registry fieldtypes, Configuration, a form, a field) edits its regions on its **Templating** tab:
+The **Templating** tab is in the same form everywhere: on fieldtypes, Configuration, forms and fields.
 
-- **A map of the form** on the left: form, error summary, success notice, pages, sections, a field and its parts, and the buttons, nested as they render. Click the part to style.
-- **Classes** as chips, with the inherited ones shown first and muted.
-- **Other attributes**, one row each. **Add attribute** suggests attributes that make sense for that element, such as `placeholder` and `pattern` for an input or `novalidate` for the form, and accepts any other valid name, such as `data-*` or `hx-post`.
-- **Result**: the opening tag the part will render with, so a change can be seen as you make it.
+- On the left is a map of the form. Click the part you want to change.
+- **Classes** lists them, with inherited ones first.
+- **Other attributes** has one per row. **Add attribute** suggests some, such as `placeholder`, but you can type any valid name, such as `data-*` or `hx-post`.
+- **Result** shows the opening tag as it will appear.
 
 ## From a template: tag parameters
 
-The same layers, for one render. One grammar works everywhere:
+You can set the same things on the tag:
 
 ```text
 REGION:attribute:NAME="value"                  every instance of the region
@@ -88,27 +86,27 @@ field:HANDLE:attribute:NAME="value"            one field's input (short for fiel
   end='placeholder="you@example.com" class="block w-full rounded-md border border-gray-300 px-4 py-2 shadow-sm">'
 />
 
-Reading the output:
+In this example:
 
-- `label:attribute:class="form-label"` was **appended** to every label, after the label's own `formidable-field-label` class.
-- `field:email_address:attribute:placeholder=` reached only the email input.
-- `field:first_name:field_wrapper:attribute:class="=name-row"` replaced the classes the layers had set for that wrapper. The Tailwind classes after it (`col-span-1 flex …`) are still there, because the Tailwind theme writes them in its own markup, with `{field_wrapper_attributes:bag class="…"}`. A theme's own markup is applied last. To remove those classes, copy the theme's `_field` part and change it.
+- `label:attribute:class="form-label"` was added after the label's own `formidable-field-label` class.
+- `field:email_address:attribute:placeholder=` only changed the email input.
+- `field:first_name:field_wrapper:attribute:class="=name-row"` replaced the wrapper's classes. The Tailwind classes after it are still there because the theme adds them itself. To remove those, copy the theme's `_field` part and edit it.
 
-Template **variables** use underscores (`{label_attributes}`) rather than colons, because `:` is EE's modifier separator. Tag **parameters** use colons throughout.
+Parameters use colons. Variables use underscores, such as `{label_attributes}`.
 
 ## Values can use field variables
 
-An attribute value on a field-level region may use that field's variables, from the control panel or from a tag:
+For regions that belong to a field, the value can include that field's variables:
 
 ```text
 field_wrapper:attribute:class="col-span-{field_columns} field--{field_handle}"
 ```
 
-Each field substitutes its own values. An unknown variable is left as written, so a typo is visible instead of silently producing an empty class. Substituted values are escaped for use in an attribute.
+Unknown variables are left as they are, so you can spot a typo.
 
-## Narrowing in the template: the `:bag` modifier
+## Changing attributes in a template: the `:bag` modifier {#narrowing-in-the-template-the-bag-modifier}
 
-Any attribute variable can be narrowed or added to where it is used. `only=` and `except=` take pipe-separated attribute names. Any other parameter is layered on as an attribute, with `class` appending as usual.
+Add `:bag` to an attribute variable to change what it outputs. `only=` and `except=` take attribute names separated by `|`. Anything else is added as an attribute.
 
 <CapturedExample
   name="bag-modifier"
@@ -119,20 +117,22 @@ Any attribute variable can be narrowed or added to where it is used. `only=` and
   ]}
 />
 
-`except="data-formidable-disable-submit"` dropped that attribute from the form. `class="form-label"` was appended to the label's own class. `only=` kept just the input attributes that were named.
+Here, `except="data-formidable-disable-submit"` left that attribute off the form, `class="form-label"` was added to the label's class, and `only=` kept just the attributes it names.
 
-## Accessibility, computed for you
+## Accessibility {#accessibility-computed-for-you}
 
-Each field's instructions and error message get ids derived from the input's id (`email_address-instructions`, `email_address-error`). The input points at them with `aria-describedby`, so a screen reader reads them when the input is focused, and it carries `aria-invalid="true"` while it has an error.
+Formidable adds these for you:
 
-- No instructions means no instructions id. The error id appears only while there is an error and the theme renders the error with `{error_attributes}`.
-- An `aria-describedby` you set on the field is kept, and the computed ids are added after it. An `id` you set on the instructions or error region replaces the computed one, and the input follows it.
-- **A group of inputs is named by its label.** Radio buttons, checkboxes, image choices, ratings, scales, a matrix, and a name's or address's parts have no single input for `<label for>` to point at. So the field's label gets an id (`size-label`) and no `for`. The options wrapper gets `role="radiogroup"` (radios) or `role="group"`, `aria-labelledby` that id, the descriptions and invalid state, and the field's id, so a link to `#size` lands on the group. A required radio group also gets `aria-required="true"`. Formidable recognises a group by your markup: a part that uses `{options_wrapper_attributes}` and never writes `{field_attributes}` on an element.
-- **Required fields are marked.** `{field_label}` ends with `<span class="formidable-required-mark" aria-hidden="true">*</span>` when the field is required, and `{field_required_mark}` prints the same mark wherever you write your own label. Screen readers hear "required" from the input itself. A "require if" rule adds and removes the mark as the visitor types.
-- **The error summary** is `role="alert"`, focusable (`tabindex="-1"`) and focused when the page comes back with errors, and each error in the shipped themes links to its field. Success messages are `role="status"`, and the page progress list is named "Form progress".
+- Instructions and errors get ids based on the input's, such as `email_address-instructions` and `email_address-error`. The input points to them with `aria-describedby`, and has `aria-invalid="true"` while there's an error. The error's id only appears if the theme uses `{error_attributes}`.
+- If you set your own `aria-describedby`, Formidable's ids are added after it. If you set your own `id` on the instructions or error, that's used instead.
+- For groups of inputs, such as radio buttons, checkboxes, ratings and addresses, the label gets an id (`size-label`) and no `for`. The group gets `role="radiogroup"` or `role="group"`, `aria-labelledby`, the descriptions, and the field's id. A required radio group also gets `aria-required="true"`. This happens for any part that uses `{options_wrapper_attributes}` without `{field_attributes}`.
+- Required fields get `<span class="formidable-required-mark" aria-hidden="true">*</span>` at the end of `{field_label}`. Use `{field_required_mark}` if you write your own label. The mark comes and goes with a "require if" condition.
+- The error summary has `role="alert"` and gets the focus when a form comes back with errors. In the included themes, each error links to its field. Success messages have `role="status"`, and the step indicator is named "Form progress".
 
-Every checkbox and radio in the shipped themes sits inside its `<label>`, so the whole label is the click target, and the shipped stylesheets' colours for stars, scale buttons, image cards and switches are at least 3:1 against white. Signatures are drawn with a pointer, so a form that must be completed by keyboard alone should offer another way to sign.
+In the included themes, checkboxes and radio buttons sit inside their labels, so the whole label can be clicked. The colours for stars, scale buttons, image cards and switches have a contrast of at least 3:1 on white.
+
+Signatures need a mouse, trackpad or finger. If people have to be able to complete your form by keyboard, offer another way to sign.
 
 :::caution Writing your own field markup
-`{field_attributes}` always includes `aria-describedby` for a field that has instructions. If your template prints the instructions itself, give that element the matching id, `{field_handle}-instructions`, as in [Write your own field markup](/docs/formidable/displaying-forms/rendering#3-write-your-own-field-markup). Otherwise the reference points at nothing.
+If a field has instructions and you display them yourself, give that element the id `{field_handle}-instructions`. The input's `aria-describedby` points to it. See [Write your own field markup](/docs/formidable/displaying-forms/rendering#3-write-your-own-field-markup).
 :::

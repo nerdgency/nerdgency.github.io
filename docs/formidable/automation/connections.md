@@ -1,6 +1,6 @@
 ---
 title: Connections
-description: Saved credentials for third-party services, used by workflows to push submissions to mailing lists and CRMs, and by the Turnstile and hCaptcha fieldtypes.
+description: Save the login details for other services, such as mailing lists, CRMs and CAPTCHAs.
 keywords:
   - formidable
   - connections
@@ -11,13 +11,11 @@ keywords:
 
 # Connections
 
-## Introduction
+A **connection** holds the login details for another service. Set it up once on **Formidable › Connections**, then use it on any form. You need the **Manage connections** permission.
 
-A **connection** is a saved set of credentials for a third-party service, set up once on **Formidable › Connections** and then chosen wherever it is needed. Connections need the **Manage connections** permission, because they hold credentials.
+## Services {#providers}
 
-## Providers
-
-| Provider | Used by | Asks for |
+| Service | Used by | What you need |
 | --- | --- | --- |
 | Mailchimp | Workflows | API key; optional double opt-in |
 | Campaign Monitor | Workflows | API key; consent to track |
@@ -29,17 +27,17 @@ A **connection** is a saved set of credentials for a third-party service, set up
 | Turnstile | The Turnstile fieldtype | Site key and secret key |
 | hCaptcha | The hCaptcha fieldtype | Site key and secret key |
 
-The shipped providers, as listed in the add-on's configuration: <ProviderList />.
+These come with Formidable: <ProviderList />.
 
-Every shipped provider can **test** its saved credentials from the connections screen, before any form depends on them.
+You can **test** a connection from the Connections screen before you use it.
 
 ## Using a connection
 
-- **In a workflow:** choose **Send to a connection**, pick the connection, the target (a list or audience, where the provider has one), and map form fields to the provider's fields. See [Workflows](/docs/formidable/automation/workflows#send-to-a-connection).
-- **In a CAPTCHA field:** on a Turnstile or hCaptcha field's settings, choose the connection. Different forms can use different keys, such as separate staging and production widgets.
+- **In a workflow:** choose **Send to a connection**, then pick the connection, the list or audience, and which form fields to send. See [Workflows](/docs/formidable/automation/workflows#send-to-a-connection).
+- **In a CAPTCHA field:** choose the connection in the Turnstile or hCaptcha field's settings. Different forms can use different ones.
 
-## When a provider fails
+## When a service fails {#when-a-provider-fails}
 
-Connections run during the visitor's submission, so each request has a tight time limit: 8 seconds in total, 4 seconds to connect. A provider having a bad day becomes a logged failure within seconds, rather than a visitor waiting on a spinning button. The failure is recorded in the [workflow log](/docs/formidable/automation/workflow-log), with what was sent and what the provider answered, and the submission itself is unaffected. Fix the cause, then use **Run again**.
+Formidable waits up to 8 seconds for a service to reply, so visitors aren't left waiting. If it fails, the submission is still saved. The [workflow log](/docs/formidable/automation/workflow-log) shows what was sent and what the service said. Once you've fixed the problem, choose **Run again**.
 
-Developers can add providers. See [Custom connections](/docs/formidable/extending/custom-connections).
+Developers can add other services. See [Custom connections](/docs/formidable/extending/custom-connections).

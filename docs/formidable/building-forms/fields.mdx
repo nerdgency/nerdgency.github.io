@@ -1,6 +1,6 @@
 ---
 title: Fields
-description: What a field can be set to do, from its handle and default value to encryption and storage, and how the Field Library shares fields between forms.
+description: Field settings, including handles, default values, encryption and the Field Library.
 keywords:
   - formidable
   - fields
@@ -10,17 +10,15 @@ keywords:
 
 # Fields
 
-## Introduction
-
-A field is one question on a form. Click a field's tile in the builder to open its editor. The editor has five tabs, and some settings appear only for the fieldtypes they apply to.
+Click a field in the builder to edit it. Its settings are on these tabs, along with others that only some fieldtypes have.
 
 | Tab | Settings |
 | --- | --- |
-| **General** | Label, handle, instructions, default value, and for some fieldtypes the input type. |
-| **Validation** | **Required**, and the rules checked when the form is submitted. See [Validation](./validation.mdx). |
-| **Conditions** | Show or hide the field, or make it required, based on other answers. See [Conditions](./conditions.md). |
+| **General** | Label, handle, instructions and default value. |
+| **Validation** | Whether it's required, and the rules its answer must follow. See [Validation](./validation.mdx). |
+| **Conditions** | When to show, hide or require it. See [Conditions](./conditions.md). |
 | **Advanced** | **Allow as Workflow Recipient**, **Encrypt Stored Value**, **Cast Storage To**, and the Field Library link. |
-| **Templating** | Classes and attributes for the field's parts: its wrapper, label, input, instructions, error and options. See [Regions and attributes](/docs/formidable/displaying-forms/regions-and-attributes). |
+| **Templating** | Classes and attributes for its label, input and other parts. See [Regions and attributes](/docs/formidable/displaying-forms/regions-and-attributes). |
 
 <Screenshot
   img={require('@site/static/img/screenshots/formidable/field-editor.png')}
@@ -31,7 +29,7 @@ A field is one question on a form. Click a field's tile in the builder to open i
 
 ## Handles
 
-A field's **handle** is how everything else refers to it. Its answer is posted under that name, and templates use it everywhere:
+Templates use a field's **handle** to refer to it:
 
 ```ee
 {field:email_address:label}
@@ -39,50 +37,61 @@ field:email_address:rules="required|email"
 {email_address}
 ```
 
-Formidable suggests a handle from the label. Stored answers are keyed by the field's id, not its handle, so renaming a handle never orphans old answers. Templates that used the old handle need updating, though.
+Formidable suggests a handle from the label. You can change it later without losing any answers, but you'll need to update templates that use the old one.
 
 ## Default values
 
-A field's **default value** is what it holds when the form first appears. Choice fields (Select, Multi-select, Checkboxes and Radio Buttons) have no default value box: tick the preselected choices on their **Options** tab instead.
+The **default value** is what the field holds when the form opens. For Select, Multi-select, Checkboxes and Radio Buttons, tick the default choices on the **Options** tab instead.
 
-A default can use variables, filled in for whoever is viewing the form. **Insert variable** beside the box lists them:
+You can use variables in a default value. **Insert variable** lists them:
 
-| Variables | |
+| Variables | What you get |
 | --- | --- |
-| `{logged_in_member_id}` `{logged_in_username}` `{logged_in_screen_name}` `{logged_in_email}` `{logged_in_primary_role_id}` `{logged_in_primary_role_name}` | The member viewing the form. Empty for a guest. |
+| `{logged_in_member_id}` `{logged_in_username}` `{logged_in_screen_name}` `{logged_in_email}` `{logged_in_primary_role_id}` `{logged_in_primary_role_name}` | The member looking at the form. Blank for guests. |
 | `{current_url}` `{current_path}` `{current_query_string}` `{segment_1}` … `{segment_9}` `{last_segment}` | The page the form is on. |
-| `{current_time format="%Y-%m-%d"}` | Today, for a Date field. `%H:%i` suits a Time field, and `%Y-%m-%dT%H:%i` a Date & Time field. `{current_time}` alone is a Unix timestamp. |
-| `{site_name}` `{site_url}` `{webmaster_email}` | The site. |
+| `{current_time format="%Y-%m-%d"}` | Today, for a Date field. Use `%H:%i` for a Time field and `%Y-%m-%dT%H:%i` for Date & Time. Without a format you get a Unix timestamp. |
+| `{site_name}` `{site_url}` `{webmaster_email}` | Your site's details. |
 
-Values are escaped as they're filled in, so a quote or a tag in a member's name can't break the form.
+You can also use your own **Template Variables** (Developer › Templates › Template Variables). Snippets and embed variables don't work.
 
-Your own **Template Variables** (Developer › Templates › Template Variables) work too, because ExpressionEngine fills them in after the form renders. Snippets and embed variables don't: ExpressionEngine replaces those before any tag runs.
-
-The same variables are filled in for the form's JSON (`output="json"`) and the [JSON API](/docs/formidable/headless/json-api), for whoever makes the request.
+The variables work in the form's JSON (`output="json"`) and the [JSON API](/docs/formidable/headless/json-api) too, using the details of whoever makes the request.
 
 ## Encryption
 
-Turn on **Encrypt Stored Value** on the **Advanced** tab to encrypt a field's answer before it's stored. It's decrypted only where it's displayed: the submission's page, exports, workflows and the `{exp:formidable:submissions}` tag. The submissions listing never decrypts answers, so a glance at the list can't disclose them in bulk.
+Turn on **Encrypt Stored Value** on the **Advanced** tab to encrypt a field's answers in the database. They're readable on a submission's page, in exports, in workflows and through `{exp:formidable:submissions}`. The list of submissions never shows them.
 
-Encryption is chosen when the field is **created** and can't be changed afterwards. Answers stored before the switch would still be in the clear, and turning it on later would suggest otherwise. [Fieldtypes](./fieldtypes.mdx#which-fields-can-be-encrypted) lists the fieldtypes that can be encrypted.
+You can turn this on at any time. The answers you already have are encrypted too. You can't turn it off again. See [which fieldtypes can be encrypted](./fieldtypes.mdx#which-fields-can-be-encrypted).
+
+### Encrypted uploads
+
+For files, turn on **Encrypt Uploaded Files** on a File field's **File** tab. Files are encrypted before they reach the upload directory, so a copy of the folder or a link to the file is useless on its own.
+
+- **Control panel:** open files from the submission's page. You need **View encrypted answers**, and each view goes in the [access log](/docs/formidable/submissions/spam-and-security#the-access-log).
+- **Templates:** a file's `{url}` works for an hour, for anyone who has it. Don't cache pages that show one. You can't resize encrypted images with `:resize`.
+- **Email:** attachments arrive as normal files.
+- **File manager:** files are listed by name, but you can't preview or edit them there.
+
+To encrypt files you already have, run **Utilities › Encrypt existing files**. Old links to those files will stop working.
+
+You can turn this off later. Files that are already encrypted stay encrypted and still open. File names aren't encrypted, and neither are files your staff add with the file picker.
 
 ## Storage casting
 
-**Cast Storage To** stores an answer as a whole number, a decimal or true/false. It also decides how [conditions](./conditions.md) and the submissions filter compare the field. It's offered only where the stored shape can change, so not for File, Signature, Multi-select or Checkboxes.
+**Cast Storage To** saves an answer as a whole number, a decimal or true/false. This also changes how [conditions](./conditions.md) and filters compare it. It isn't available for File, Signature, Multi-select or Checkboxes.
 
 ## Workflow recipients
 
-**Allow as Workflow Recipient** lets a workflow email the address a visitor typed into this field, for a "send me a copy" box, say. It's off by default, because otherwise anyone who submits the form could make your site email any address. See [Email notifications](/docs/formidable/automation/email-notifications#let-visitors-choose-the-recipient).
+**Allow as Workflow Recipient** lets a workflow send email to the address typed in this field, such as for a "send me a copy" option. Only turn it on where you need it, because it lets visitors choose who your site emails. See [Email notifications](/docs/formidable/automation/email-notifications#let-visitors-choose-the-recipient).
 
 ## The Field Library
 
-The Field Library holds reusable fields. Build "Phone" once, with its instructions, pattern and placeholder, or "Province" with its choices, then add it to any form.
+The Field Library holds fields you use on several forms, such as a phone number or a list of provinces.
 
-- **Formidable › Field Library** lists library fields and how many form fields link to each. On a multi-site install, a library field can be **Available To** this site only, or every site.
-- In the builder, the palette's **Library** tab lists library fields. Adding one opens the field editor already filled in.
-- **A linked field stores only what differs.** Change a setting on the form and it overrides the library for that form. Leave it alone and it follows the library. The editor lists the overrides, and you can drop any of them to follow the library again.
-- An override replaces a whole setting. Change one choice in a list, and the form owns the whole list.
-- The handle, layout and conditions always belong to the form. The fieldtype always comes from the library field.
-- **Save to Library** copies an ordinary field into the library and links it. **Unlink from Library** keeps every setting as it reads now and stops following.
+- **Formidable › Field Library** lists them and shows how many forms use each. If you run several sites, a field can be **Available To** one site or all of them.
+- To use one, choose it from the **Library** tab in the builder's palette.
+- A linked field follows the library. If you change a setting on the form, that setting stops following it. The editor lists your changes, and you can undo any of them.
+- A change replaces the whole setting. If you edit one choice in a list, the form keeps its own copy of the whole list.
+- The handle, layout and conditions always belong to the form. The fieldtype always comes from the library.
+- **Save to Library** adds an ordinary field to the library and links it. **Unlink from Library** keeps the current settings and stops following.
 
-A library field that form fields still link to can't be deleted. Submissions are never affected, because answers belong to the form's own field.
+You can't delete a library field while a form still uses it. Changing the library never affects submissions.

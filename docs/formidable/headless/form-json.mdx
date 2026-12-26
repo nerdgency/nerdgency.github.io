@@ -1,6 +1,6 @@
 ---
 title: Form JSON
-description: The document a form becomes as data (fields, choices, rules, conditions, templating and how to submit), for headless and JavaScript front ends.
+description: What's in a form's JSON, and how to get it and submit it.
 keywords:
   - formidable
   - form json
@@ -11,14 +11,12 @@ keywords:
 # Form JSON
 
 ## Introduction
-
-A form as data instead of markup: its pages and fields, their choices, the rules the server will apply, the conditions, how the form is meant to look, and what a script needs to submit it.
+A form's JSON describes its pages, fields, choices, rules and conditions, how it should look, and how to submit it. Use it to display a form with JavaScript or in another system.
 
 ## Two ways to get it
 
-**From a template**, with `output="json"`. Put it in a template whose type is **JSON** and you have an endpoint with ExpressionEngine's own routing and caching. Field defaults can use EE variables here, because the output is parsed after the tag runs.
-
-**From the [JSON API](/docs/formidable/headless/json-api)**: `GET forms/{form}`. It is the same document, wrapped in `{"data": …}`. Defaults that use EE variables are left out there, because nothing parses them.
+- **From a template:** add `output="json"` to the form tag, in a template whose type is **JSON**. Default values can use ExpressionEngine variables.
+- **From the [JSON API](/docs/formidable/headless/json-api):** use `GET forms/{form}`. You get the same JSON inside `{"data": …}`. Default values can use [Formidable's variables](/docs/formidable/building-forms/fields#default-values), but not your own Template Variables.
 
 <CapturedExample
   name="form-json"
@@ -32,34 +30,39 @@ A form as data instead of markup: its pages and fields, their choices, the rules
 
 ## What is in it
 
-| Key | |
+| Key | What it is |
 | --- | --- |
-| `schema` | The document version. It changes only when a published key changes meaning or is removed. New keys may appear at any time. |
-| `form` | Id, handle, name, `open`, `closed_message`, `members_only`, `success_message`, `templating`, and `pages` with their sections, navigation labels and conditions. |
-| `fields` | One entry per field in builder order: handle, label, fieldtype, whether it stores a value or several, hidden, required, instructions, default, page, section, width, `templating`, `attributes`, `options`, `rules` and `conditions`. |
-| `submit` | Where and how to submit: the API's submissions URL, the submit action URL, the signed `meta`, the session's `csrf_token`, the honeypot input names, and whether the form needs `multipart/form-data`. |
+| `schema` | The version of the format. It only changes if an existing key is removed or means something different. New keys can be added at any time. |
+| `form` | The form's id, handle and name, `open`, `closed_message`, `opens_at` (or null), `members_only`, `success_message`, `templating`, and `pages` with their sections, button text and conditions. |
+| `fields` | Each field in order, with its handle, label, fieldtype, instructions, default, page, section, width, `templating`, `attributes`, `options`, `rules` and `conditions`. It also says whether the field is hidden or required, and whether it saves one value, several or none. |
+| `submit` | The URLs to submit to, the signed `meta`, the `csrf_token`, the honeypot names, and whether the form needs `multipart/form-data`. |
 
-- **`options`** are resolved to `{value, label}` pairs, whatever their source, and are `null` for a field without choices. A **Recipients** field publishes its values and labels only, never its addresses.
-- **`rules`** are the rules the server will apply, as `{name, value}` pairs.
-- **`attributes`** are the field's authored attributes, without `id`, `name` and `value`, which the client decides.
-- **`templating`**, on the form and on each field, is how the form is meant to look, resolved exactly as the form tag resolves it: theme, grid width, instruction position, and the attributes for each part. A field's `templating.columns` is its width in the template's grid, with `{field_columns}` already substituted.
-- A field whose choices **depend on another field** carries `depends_on`, the other field's handle, and each of its options a `parent` list of that field's values it belongs to. Offer only the options whose `parent` includes the other field's answer, plus those without `parent`. The server refuses any other pairing.
-- A **Computed** field carries `computed`, its definition with fields named by handle, so a client can show the result as the visitor types. Whatever is posted for it is ignored: the server works it out again.
-- For a guest on a members-only form, `open` is false and `closed_message` is filled in.
+- `options` is a list of `{value, label}` pairs, or `null` if the field has no choices. Email addresses in a **Recipients** field are never included.
+- `rules` is a list of `{name, value}` pairs.
+- `attributes` has the attributes you've added, without `id`, `name` and `value`.
+- `templating` has the theme, grid width, where instructions go, and the attributes for each part. `templating.columns` is a field's width on the grid.
+- `depends_on` is there if a field's choices depend on another field. Each option then has a `parent` list. Only offer options whose `parent` includes the other field's answer, and those with no `parent`.
+- `computed` has a Computed field's formula, so you can show the result. Any value you send is ignored.
+- `extra` is there if the field has a second input, such as "Other", a confirmation or a phone number's country. It has the input's `name`, `label` and any `options`. For "Other", `choice` is the value that means Other was chosen.
+
+If a guest gets a members-only form, `open` is false and `closed_message` is filled in.
 
 ## Submitting it
 
-Post to `submit.url` as described in [JSON API › Submitting](/docs/formidable/headless/json-api#submitting). Or post to `submit.action_url`, the same action a rendered form posts to, with an `X-Requested-With: XMLHttpRequest` header so the answer comes back as JSON rather than a redirect:
+You can send it to `submit.url`, as described in [JSON API](/docs/formidable/headless/json-api#submitting). Or send it to `submit.action_url` with an `X-Requested-With: XMLHttpRequest` header, and include:
 
-- every field under its handle;
-- `_formidable_meta` set to `submit.meta`, and `csrf_token` set to `submit.csrf_token`;
-- `submit.honeypot.name` present and **empty**. When `submit.honeypot.js_name` is not empty, send that input **non-empty**;
-- `multipart/form-data` when `submit.multipart` is true.
+- each answer under its field's handle;
+- `_formidable_meta`, set to `submit.meta`;
+- `csrf_token`, set to `submit.csrf_token`;
+- `submit.honeypot.name`, left **empty**;
+- `submit.honeypot.js_name`, if it isn't empty, with **any value**.
 
-The answer is `{"success": true, "submission_id": …}` or `{"success": false, "errors": {"handle": "message", …}}`.
+Use `multipart/form-data` if `submit.multipart` is true.
 
-The CSRF token belongs to the browser session that fetched the document, so the submission has to come from the same session, in practice the same site. A front end on another domain can read the document, but should submit through the JSON API with a key.
+You'll get `{"success": true, "submission_id": …}` or `{"success": false, "errors": {"handle": "message", …}}`.
 
-## Never published
+The CSRF token only works in the browser session that got the JSON. A site on another domain should submit through the JSON API with a key.
 
-Workflows, recipients and their addresses, connections and their credentials, email templates, encryption settings, and anything from the Registry beyond a fieldtype's handle.
+## What's left out {#never-published}
+
+The JSON never includes workflows, recipients' addresses, connections, email templates or encryption settings.

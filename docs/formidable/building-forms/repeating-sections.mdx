@@ -1,6 +1,6 @@
 ---
 title: Repeating sections
-description: Let visitors add as many rows as they need to a section -- dependants, previous employers, line items -- with "Add another".
+description: Let visitors add as many rows as they need, such as dependants, employers or line items.
 keywords:
   - formidable
   - repeating sections
@@ -10,38 +10,34 @@ keywords:
 
 # Repeating sections
 
-## Introduction
-
-Some questions are asked once per thing: each dependant's name and date of birth, each previous employer, each item ordered. Instead of adding *Employer 1*, *Employer 2* and *Employer 3* as separate fields, make the section **repeat**. Visitors answer its fields once per row, and add rows with **Add another**.
+Make a section repeat when you need the same questions answered several times, such as the name and date of birth of each dependant. Visitors fill in one row at a time and choose **Add another** for more.
 
 ## Setting one up
 
 <Steps>
   <Step title="Make the section repeat">
 
-Open the section's settings (click its name in the builder) and, on **Repeating**, turn on **Repeats**. The builder marks the section **Repeats**.
+Click the section's name in the builder and turn on **Repeats** under **Repeating**.
 
-| Setting | |
+| Setting | What it does |
 | --- | --- |
-| **Minimum rows** | Rows shown to start with, and the fewest that can be sent. `0` lets the section be left out altogether. |
-| **Maximum rows** | The most rows a visitor can add. `0` allows up to 50. |
-| **"Add another" label**, **"Remove" label** | The buttons' text. Blank uses "Add another" and "Remove". |
+| **Minimum rows** | How many rows to start with, and the fewest allowed. Use `0` to make the section optional. |
+| **Maximum rows** | The most rows allowed. `0` allows up to 50. |
+| **"Add another" label**, **"Remove" label** | The text on the buttons. |
 
   </Step>
   <Step title="Put the fields in it">
 
-Add fields to the section as usual. Each field is answered once per row, and is required, validated and shown or hidden per row.
+Add fields as usual. Each one is checked, and shown or hidden, separately for each row.
 
-A repeating section can hold text and number inputs, dates and times, choices (Select, Multi-select, Checkboxes, Radio Buttons, Datalist, Checkbox) and HTML. It cannot hold **File**, **Signature**, **CAPTCHA**, **Hidden** or **Computed** fields. The builder refuses to add one, and refuses to make a section repeat while one is in it.
+You can use text and number fields, dates and times, HTML, and choices (Select, Multi-select, Checkboxes, Radio Buttons, Datalist and Checkbox). You can't use **File**, **Signature**, **CAPTCHA**, **Hidden**, **Computed**, **Name**, **Address**, **Date Range**, **Matrix** or **Ranking** fields.
 
   </Step>
-  <Step title="What visitors see">
+  <Step title="Try it">
 
-The section shows its minimum number of rows, each with its fields, **↑** and **↓** buttons to move it up or down, and a **Remove** button, followed by **Add another**. Remove is hidden while the section is at its minimum, and Add another once it reaches its maximum. A row added and left completely blank is ignored when the form is sent.
+Each row has **↑**, **↓** and **Remove** buttons, with **Add another** below the last row. **Remove** is hidden when the section is at its minimum, and **Add another** is hidden at its maximum. Rows left completely blank aren't saved.
 
-Rows are saved in the order the visitor leaves them, and the submission's page in the control panel shows them in that same order.
-
-Without JavaScript, the minimum number of rows still shows and sends. Only adding, removing and moving rows needs the script.
+Rows are saved in the order the visitor puts them. Without JavaScript, visitors only get the minimum number of rows.
 
   </Step>
 </Steps>
@@ -55,36 +51,38 @@ Without JavaScript, the minimum number of rows still shows and sends. Only addin
 
 ## Conditions
 
-Conditions inside a row read that row's answers, and conditions from outside the section ask about any row. See [Conditions in repeating sections](/docs/formidable/building-forms/conditions#repeating-sections).
+Inside a row, conditions use that row's answers. From outside the section, they look at all the rows. See [Conditions in repeating sections](/docs/formidable/building-forms/conditions#repeating-sections).
 
 ## Totals
 
-A computed field outside the section can total one of its fields with `sum()`, `count()` and `average()`:
+A Computed field outside the section can add up its rows with `sum()`, `count()` and `average()`:
 
 ```text
 sum({price}) * 1.2
 ```
 
-`count({price})` counts the rows with a price. See [Computed fields](/docs/formidable/building-forms/computed-fields#numbers).
+`count({price})` is the number of rows with a price. See [Computed fields](/docs/formidable/building-forms/computed-fields#numbers).
 
 ## The answers
 
-A repeated field's answer is a list, one entry per row:
+Each field's answer is a list with one entry per row:
 
 | Where | Shown as |
 | --- | --- |
 | **Submissions** listing and exports | The rows in one column, separated by `; ` |
-| **Export as CSV, one line per row** | Each row on its own line, with the submission's other answers repeated on each. Offered on the Submissions screen of a form with a repeating section. |
-| A submission's page in the control panel | A table of rows. Edit them, move them up and down, add rows and remove them, within the section's minimum and maximum. |
+| **Export as CSV, one line per row** | Each row on its own line, with the other answers repeated. This is on the Submissions screen of forms with a repeating section. |
+| A submission's page | A table. You can edit, add, remove and move rows. |
 | Emails | `{field:handle}` is the rows separated by commas |
 | Connections | A mapped field is sent as its rows separated by commas |
-| [JSON API](/docs/formidable/headless/json-api) | A list. In the form's JSON, the section has `repeat` with its bounds and labels, and each of its fields has `repeated: true`. |
+| [JSON API](/docs/formidable/headless/json-api) | A list. In the form's JSON, the section has `repeat` with its limits and labels, and its fields have `repeated: true`. |
 
 ## In your own markup
 
-Each row's inputs are named `handle[0]`, `handle[1]` and so on. The theme's `repeat` and `repeat-row` parts render a repeating section. To change its markup, copy those parts into your template group, and keep their attribute variables (`{repeat_attributes}`, `{repeat_row_attributes}`, `{repeat_add_attributes}`, `{repeat_remove_attributes}`, `{repeat_up_attributes}` and `{repeat_down_attributes}`), which are what the script finds. `{repeat_up_label}` and `{repeat_down_label}` are the move buttons' accessible names. A copied `repeat-row` part without the move buttons still works; its rows just can't be reordered. See [Themes](/docs/formidable/displaying-forms/themes).
+Each row's inputs are named `handle[0]`, `handle[1]` and so on. The HTML comes from the theme's `repeat` and `repeat-row` parts. To change it, copy those parts into your template group. Keep these variables, because the script needs them: `{repeat_attributes}`, `{repeat_row_attributes}`, `{repeat_add_attributes}`, `{repeat_remove_attributes}`, `{repeat_up_attributes}` and `{repeat_down_attributes}`.
 
-A template that loops `{fields}` itself gets each repeating section as **one item**: its first field has `{field_repeats}` set and `{repeat_markup}` holding the whole section, with its rows and buttons. The section's other fields are not listed again. Output the markup for that item and render the rest as usual:
+`{repeat_up_label}` and `{repeat_down_label}` are the names screen readers use for the move buttons. If you leave the move buttons out, rows can't be reordered. See [Themes](/docs/formidable/displaying-forms/themes).
+
+If your template loops through `{fields}`, a repeating section counts as **one item**. `{field_repeats}` is true for it, and `{repeat_markup}` holds the whole section:
 
 ```ee title="templates/default_site/apply.group/index.html"
 {exp:formidable:form form_handle="application"}
@@ -107,4 +105,6 @@ A template that loops `{fields}` itself gets each repeating section as **one ite
 {/exp:formidable:form}
 ```
 
-The row template sits in a `<template hidden>`, so a CSS grid gives it no cell. In the Tailwind and Bootstrap themes the section spans the full width of the grid, and each row lays its fields out on its own grid.
+If you write radio buttons or checkboxes yourself inside a row, name them with `{field_input_name}`.
+
+In the Tailwind and Bootstrap themes, the section fills the full width of the grid, and each row has its own grid.

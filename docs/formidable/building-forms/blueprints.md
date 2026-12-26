@@ -1,6 +1,6 @@
 ---
 title: Blueprints, export and import
-description: Start a form from a blueprint, save your own forms as blueprints, and move a form between sites as a file.
+description: Start from a ready-made form, save your own forms as blueprints, and move forms between sites.
 keywords:
   - formidable
   - blueprints
@@ -11,11 +11,9 @@ keywords:
 
 # Blueprints, export and import
 
-## Introduction
+A **blueprint** is a ready-made form you can start from. Using one creates a normal form that you can change however you like. The blueprint isn't affected.
 
-A **blueprint** is a form to start from. Using one makes an ordinary new form you can change however you like; the blueprint stays as it was, and the form keeps no link to it.
-
-Formidable ships these:
+These are included:
 
 | Blueprint | What it holds |
 | --- | --- |
@@ -29,69 +27,69 @@ Formidable ships these:
 | **Job Application** | Three pages: the applicant, the role with a CV upload, and past employers as "Add another" rows, with statuses and buttons from Shortlist to Hire or Reject |
 | **Volunteer Sign-up** | Contact details, availability, interests and experience |
 
-Every email to your own team arrives switched off, with no recipient, until you choose who it goes to. Copies to the visitor go to the form's Email field and work straight away. You can save any of your own forms as a blueprint too, and every site in a Multiple Site Manager install can use it.
+Emails to your team are switched off until you choose who gets them. Copies to the visitor work straight away.
 
-Behind both is the **form document**: a form's settings, fields, statuses, workflows and submission actions as one JSON file. Export one from a form, import it on another site, and you have the same form there.
+You can also save your own forms as blueprints. If you run several sites from one install, they can all use them.
 
-Blueprints, export and import all need the **Manage forms** permission.
+To move a form to another install, export it as a file and import it there. You need the **Manage forms** permission for all of this.
 
 ## Starting from a blueprint
 
-1. Open **Formidable › Blueprints**, or choose **New › From a blueprint** on the Forms listing.
-2. Choose **Use** on a blueprint. You'll see its fields page by page, each workflow (when it runs, what it does, who it goes to, and whether it's ready or waiting to be set up), its statuses and buttons, and anything that won't come across as it was.
-3. Change the name and handle if you like, and choose **Create the form**. It opens in the builder.
+1. Open **Formidable › Blueprints**, or choose **New › From a blueprint** on the Forms screen.
+2. Choose **Use** on a blueprint. You'll see its fields, workflows, statuses and buttons, and anything that needs setting up.
+3. Change the name and handle if you like, then choose **Create the form**.
 
 ## Saving a form as a blueprint
 
-Open the form and choose **Save as blueprint** in its title bar. Give it a name, a handle and a description. It appears on the Blueprints screen, where it can be used, downloaded or deleted. Deleting a blueprint doesn't touch the forms made from it. The shipped blueprints can't be deleted.
+Open the form and choose **Save as blueprint** at the top. Give it a name, a handle and a description. You can then use, download or delete it from the Blueprints screen. You can't delete the included ones.
 
-A blueprint is a snapshot of the form when it was saved. Changing the form afterwards doesn't change the blueprint; save it again under a new name for that.
+The blueprint won't change if you edit the form later. To update it, save the form as a new blueprint with a different name. Deleting a blueprint doesn't affect forms made from it.
 
 ## Moving a form to another site
 
-1. On the form's page, choose **Export**. A `.formidable.json` file downloads.
-2. On the other site, choose **New › Import a form** on the Forms listing. Upload the file, or paste its contents, and choose **Check it**.
-3. Review what it holds and what won't come across, then choose **Create the form**.
+1. On the form's page, choose **Export** to download a `.formidable.json` file.
+2. On the other site, choose **New › Import a form** on the Forms screen. Upload the file or paste its contents, and choose **Check it**.
+3. Look over what will and won't be copied, then choose **Create the form**.
 
-The command line does the same: `formidable:form:export --form=handle > file.json` and `formidable:form:import --file=file.json`. See [Command line](/docs/formidable/reference/command-line).
+You can also use the command line, with `formidable:form:export --form=handle > file.json` and `formidable:form:import --file=file.json`. See [Command line](/docs/formidable/reference/command-line).
 
-## What comes across
+## What's copied {#what-comes-across}
 
-| Comes across | Doesn't |
+| Copied | Not copied |
 | --- | --- |
 | The form's settings, pages and sections | Submissions, drafts and counts |
-| Every field and its settings, including conditions and computed fields | A captured form's link to its template: an imported form is a builder form |
-| Statuses and submission actions | Email addresses typed into workflows, member and role recipients |
-| Workflows: when they run, their conditions and their email wording | Webhook URLs and secrets, and attached files |
-| A connection workflow's list and field mapping, and its connection by name | |
-| Field recipients ("email the address in the Email field") | Connection keys, ever |
+| Every field and its settings, including conditions and computed fields | A captured form's link to its template. It becomes a normal form. |
+| Statuses and submission actions | Email addresses typed into workflows, and member and role recipients |
+| Workflows, with their conditions and email wording | Webhook URLs and secrets, and attached files |
+| A connection workflow's list and field mapping, and the connection's name | Connection keys |
+| Field recipients ("email the address in the Email field") | |
 
-A field linked to your [field library](/docs/formidable/building-forms/fields) is exported with its settings as they read. On import it's linked again if the site has a library field with the same handle and fieldtype, and arrives as an ordinary field otherwise.
+If a field is linked to your [Field Library](/docs/formidable/building-forms/fields), its current settings are copied. On the new site it's linked again if the library there has a field with the same handle and fieldtype.
 
-## What is matched on the new site
+## What's matched on the new site {#what-is-matched-on-the-new-site}
 
-Some settings point at things on the site itself. They're carried by name and matched on the site the form lands on:
+Some settings refer to things on your site. Formidable looks for the same name on the new site:
 
-- **Choices from channel entries, categories or members**: the channel, entry statuses, category group and roles, by name.
-- **File fields**: the upload destination and folder, by name.
-- **Turnstile and hCaptcha, and connection workflows** (Mailchimp, HubSpot and the rest): the connection, by its name. Its keys are never exported; the new site needs a connection of the same name.
-- **Submission actions**: who may run them, by role.
-- **The theme**: by name. A theme the site doesn't have falls back to the site's own theme.
+- **Choices from entries, categories or members:** the channel, entry statuses, category group and roles.
+- **File fields:** the upload destination and folder.
+- **Turnstile, hCaptcha and connection workflows:** the connection.
+- **Submission actions:** the roles that can use them.
+- **The theme.** If it isn't there, the form uses the site's theme.
 
-Anything that can't be matched is listed before the form is made, and again once it's created:
+If something can't be matched, you'll see it listed before and after the form is created:
 
-- A field whose fieldtype the site doesn't have is left out.
-- A setting with nothing to match is left empty, to choose in the field's settings.
-- A workflow that lost its recipients or URL, or whose connection the site doesn't have, arrives **switched off**, until you set it up. One whose connection is found arrives switched on.
-- A submission action whose roles aren't all on the site arrives switched off, so it never opens up to more people than it did.
-- A File field arrives without an upload destination: choose one on its **File** tab before the form takes uploads.
-- A handle already taken gets a number added.
+- A field is left out if the site doesn't have its fieldtype.
+- Other settings are left blank for you to choose.
+- A workflow is **switched off** if it has no recipients or URL, or its connection isn't there.
+- A submission action is switched off if any of its roles are missing.
+- A File field needs an upload destination before it will accept files. Choose one on its **File** tab.
+- If a handle is already used, a number is added.
 
-A file exported by an older version of Formidable is brought up to date as it's imported.
+Files exported from older versions of Formidable can still be imported.
 
 ## For developers
 
-Blueprints can also be written in PHP, with the same builder the shipped ones use:
+You can write blueprints in PHP:
 
 ```php
 use Nerdgency\Formidable\Library\Blueprint\BlueprintBuilder;
@@ -106,9 +104,9 @@ $document = BlueprintBuilder::make('Event RSVP', 'event_rsvp')
     ->document();
 ```
 
-The document can be imported with `formidable:form:import`, or written to a file and imported in the control panel. A document from a newer version of Formidable is refused, so update the site first.
+Import the result with `formidable:form:import`, or save it to a file and import it in the control panel. A site can't import a file made by a newer version of Formidable.
 
-Connections are named by their handle, or as `provider:name`, never by id, so the same code works on every site that has a connection of that name. A workflow's `key` lets an update find it again after it's renamed:
+Name connections by handle or as `provider:name`. Give a workflow a `key` so that later updates can find it, even if someone renames it:
 
 ```php
 $document = BlueprintBuilder::make('Newsletter', 'newsletter')
@@ -123,30 +121,28 @@ $document = BlueprintBuilder::make('Newsletter', 'newsletter')
 
 ## Keeping forms in code
 
-To keep a form defined in code or in version control, update it from its document instead of making a new one each time:
+If you keep a form's definition in code or version control, you can update the existing form instead of creating a new one:
 
 ```bash
 php system/ee/eecli.php formidable:form:import --file=forms/newsletter.json --update --check
 php system/ee/eecli.php formidable:form:import --file=forms/newsletter.json --update
 ```
 
-From PHP, `FormImporter::sync($document)` does the same, and `FormImporter::checkSync($document)` returns the plan without changing anything.
+`--check` shows what would change without changing it. In PHP, use `FormImporter::sync($document)` and `FormImporter::checkSync($document)`.
 
-The form with the document's handle is updated in place, or created if it isn't there yet. Fields, statuses and actions are matched by handle, workflows by their key or name, and everything matched keeps its id, so **submissions, links and saved views are untouched**. The form's builder then shows that it's managed in code, since the next update replaces changes made there.
-
-An update is careful by default:
+The form with the same handle is updated, or created if there isn't one. Fields, statuses and actions are matched by handle, and workflows by key or name. Submissions and saved views aren't affected. The builder shows that the form is managed in code.
 
 | Change | What happens |
 | --- | --- |
-| A new field, status, workflow or action | Added |
-| A changed label, setting, option, condition or layout | Updated |
-| A field, status, workflow or action the document leaves out | Kept, and listed. `--prune` removes it. |
-| `--prune` on a field with answers, or a status submissions are in | Refused |
-| A field whose fieldtype changed | Refused, since its answers have the old shape. `--allow-type-changes` changes it anyway. |
-| An option removed that answers use | Updated, with a note: those answers keep their value |
-| Recipients, a webhook or a connection the document leaves blank | The site's own are kept, so updating from an exported file never wipes them |
-| Something **changed in the control panel since the last update**, which the document would change again | Refused, naming it, so the change isn't lost. Copy it into the document, or use `--overwrite-site-changes` to replace it. |
+| A new field, status, workflow or action | It's added. |
+| A changed label, setting, option, condition or layout | It's updated. |
+| A field, status, workflow or action missing from the file | It's kept and listed. Use `--prune` to remove it. |
+| `--prune` on a field with answers, or a status that's in use | Refused. |
+| A field with a different fieldtype | Refused, because the old answers wouldn't fit. Use `--allow-type-changes` to change it anyway. |
+| A removed option that has been used in answers | It's updated. The old answers keep their value, and you'll see a note. |
+| Blank recipients, webhooks or connections in the file | The site's own are kept. |
+| Something changed in the control panel since the last update, which the file would change again | Refused. Copy the change into the file, or use `--overwrite-site-changes` to replace it. |
 
-Only what actually differs is listed and written: running an update twice in a row changes nothing the second time. Each update records what it wrote, which is how a later one notices edits made in between (the first update after upgrading has nothing to compare with, and says so).
+If anything is refused, nothing is changed. Settings the file doesn't mention stay as they are. The first update after upgrading Formidable can't tell what was changed in the control panel, and says so.
 
-Anything refused stops the whole update, and nothing is changed. A form setting the document doesn't mention stays as the site has it. A captured form can't be updated this way, since its fields come from its template.
+You can't update a captured form this way, because its fields come from its template.

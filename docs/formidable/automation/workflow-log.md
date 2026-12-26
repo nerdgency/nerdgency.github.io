@@ -1,6 +1,6 @@
 ---
 title: The workflow log and queue
-description: Every workflow run, recorded and replayable, and how to run workflows in the background with retries.
+description: See what each workflow did, run one again, and run workflows in the background.
 keywords:
   - formidable
   - workflow log
@@ -10,15 +10,11 @@ keywords:
 
 # The workflow log and queue
 
-## Introduction
-
-Every time a [workflow](/docs/formidable/automation/workflows) runs, Formidable records what happened: whether it worked, what it sent, and what came back. When something goes wrong, the log tells you why, and **Run again** sends it once you've fixed it.
-
-By default, workflows run inside the visitor's request. A queue moves them into the background and retries the ones that fail.
+The workflow log shows what happened each time a [workflow](/docs/formidable/automation/workflows) ran. If something went wrong, you can fix it and run the workflow again.
 
 ## The workflow log
 
-Every run is recorded on **Formidable › Workflow Log**, with its result, action, time, duration and message. The same runs appear on each form's **Workflows** tab under **Recent runs**, and on each submission's page, opening on that submission's runs.
+Every run is listed on **Formidable › Workflow Log**. You can also see a form's runs on its **Workflows** tab under **Recent runs**, and a submission's runs on its own page.
 
 <Screenshot
   img={require('@site/static/img/screenshots/formidable/workflow-log.png')}
@@ -27,13 +23,13 @@ Every run is recorded on **Formidable › Workflow Log**, with its result, actio
   captured="ExpressionEngine 7.5.26, demo data"
 />
 
-| A run records | |
+| Each run shows | |
 | --- | --- |
-| **Result** | **Succeeded**, **Failed** (the mail server, API or URL refused), **Nothing to do** (it ran, but there was no recipient, no URL or no mapped field), or **Queued**. |
-| **Message** | Why it failed or had nothing to do. For a sent email, where it was handed over: sendmail, PHP `mail()` or the SMTP server. |
-| **Conditions** | The workflow's conditions at the time, each marked as held or not for the answers given. |
-| **Answers** | The values the conditions were checked against. |
-| **What was sent** | Email: recipients, from, reply-to, subject, attachments and the plain-text body. Webhook: the URL, whether it was signed, the body, and the response. Connection: the mapped payload and the provider's request and response. Credentials are never recorded. |
+| **Result** | **Succeeded**, **Failed**, **Nothing to do** (such as when there's no recipient) or **Queued**. |
+| **Message** | Why it failed or had nothing to do. For emails that were sent, which mail system took them: sendmail, PHP `mail()` or SMTP. |
+| **Conditions** | The conditions at the time, and whether each was met. |
+| **Answers** | The answers the conditions were checked against. |
+| **What was sent** | For an email, the recipients, subject, attachments and text. For a webhook, the URL, the data and the response. For a connection, the request and response. Passwords and keys are never shown. |
 
 <Screenshot
   img={require('@site/static/img/screenshots/formidable/workflow-run.png')}
@@ -42,27 +38,29 @@ Every run is recorded on **Formidable › Workflow Log**, with its result, actio
   captured="ExpressionEngine 7.5.26, demo data"
 />
 
-Run data is visitor data, so it is **encrypted at rest**.
+The log is encrypted, because it contains people's answers.
 
-**Run again** replays a run through the workflow **as it is configured now**, with the answers the original run was given. Correct a mapping or a recipient, then run it again. Conditions are not checked, because the person pressing the button decided it should run. The new run records which run it replayed and who pressed the button. It sends real email and calls real services.
+**Run again** repeats a run with the original answers and the workflow's **current** settings. It doesn't check the conditions. It sends real emails and calls real services. The new run shows who started it and which run it repeats.
 
-The log needs the **View workflow log** permission. **Run again** also needs **Manage forms**. Runs older than 30 days are pruned as new ones are written. Change that, or turn the log off, in `config.php`:
+You need the **View workflow log** permission to see the log, and **Manage forms** as well to run something again.
+
+Runs are kept for 30 days. You can change this, or turn off the log, in `config.php`:
 
 ```php title="system/user/config/config.php"
 $config['formidable_workflow_log_days'] = 90; // 0 keeps every run
 $config['formidable_workflow_log'] = 'n';     // record nothing
 ```
 
-A failure to write the log never fails the visitor's submission. It goes to ExpressionEngine's developer log instead.
+If the log can't be saved, the submission still goes through. The problem is recorded in ExpressionEngine's developer log.
 
 ## The workflow queue
 
-By default, each workflow runs inside the visitor's request, once. A slow mail server or CRM then slows the submission down, and a service that is down for a minute loses that run until someone presses **Run again**.
+Normally, workflows run while the visitor waits. If your mail server or CRM is slow, so is the form. If a service is down, the workflow fails until you run it again.
 
-With a queue, workflows run in the background instead, with retries. Formidable uses the first of these that applies:
+A queue runs workflows in the background and retries the ones that fail. There are two ways to use one:
 
-1. **BoldMinded's [Queue](https://github.com/litzinger/queue) add-on**, whenever it is installed. There is nothing to turn on in Formidable. Queue's worker (`php system/ee/eecli.php queue:work`) runs the workflows, and Queue's settings decide how often a failure is retried: `$config['queue']['max_tries']` and `backoff`. Queue tries a job once unless you raise `max_tries`. Queue is only handed the run's number; the answers stay in Formidable, encrypted.
-2. **Formidable's own queue**, when you turn it on:
+1. **BoldMinded's [Queue](https://github.com/litzinger/queue) add-on.** If it's installed, Formidable uses it automatically. Run its worker with `php system/ee/eecli.php queue:work`. Queue's own settings control retries, with `$config['queue']['max_tries']` and `backoff`. It only tries once unless you raise `max_tries`. Answers stay in Formidable.
+2. **Formidable's own queue.** Turn it on in `config.php`:
 
    ```php title="system/user/config/config.php"
    $config['formidable_workflow_queue'] = 'y';
@@ -71,14 +69,18 @@ With a queue, workflows run in the background instead, with retries. Formidable 
 
    Then run its worker every minute from cron. See [Command line](/docs/formidable/reference/command-line#running-the-workflow-queue).
 
-To keep Queue installed but not use it for workflows, set `$config['formidable_workflow_queue_boldminded'] = 'n'`. To send workflows to a named Queue queue, set `$config['formidable_workflow_queue_name']`, and give that queue its own worker (`queue:work --name=…`).
+:::caution Set up cron first
+If no worker is running, nothing is sent. Set up the cron job before you install Queue or turn on Formidable's queue.
+:::
 
-- **Conditions are checked when the submission is made**, against the answers as they were then. Each workflow that matches is queued, and shows in the log and on **Recent runs** as **Queued** straight away.
-- **A failed run is tried again.** On Formidable's queue: after a minute, then 5 minutes, then 30, then every 2 hours, until it has had its attempts. On Queue: as Queue's settings say. Its message says which attempt failed. A run that fails every attempt stays **Failed**, and **Run again** still works on it.
-- **If Queue is uninstalled**, runs still waiting for it are picked up by Formidable's worker.
-- **The workflow is read when the run happens.** A workflow switched off or deleted while its run waited is not sent.
-- **Run again** is not offered on a run that is still queued, so nothing is sent twice.
-- If a run cannot be queued, for example before the add-on update has run, it runs straight away as before.
-- **Commands can use the queue too.** On **Formidable › Utilities**, the commands that update many records offer [Run in the background](/docs/formidable/control-panel/utilities#running-in-the-background). They show in the log as **Command** runs, with their options and output. They aren't retried automatically, and they're left out of the dashboard's workflow figures.
+If you have Queue but don't want Formidable to use it, set `$config['formidable_workflow_queue_boldminded'] = 'n'`. To use a named queue, set `$config['formidable_workflow_queue_name']` and run a worker for it with `queue:work --name=…`.
 
-Without a worker nothing is sent. Install Queue, or turn on Formidable's queue, only once its cron job is in place. `formidable:workflows:work --status` counts what is waiting for Formidable's worker.
+- Conditions are checked when the form is submitted. Workflows that match show as **Queued** until they run.
+- Formidable's queue retries a failed run after 1 minute, 5 minutes, 30 minutes, then every 2 hours, up to the number of attempts you set. The message says which attempt failed. You can still use **Run again** after the last one.
+- If you uninstall Queue, Formidable's worker runs anything left waiting.
+- If you switch off or delete a workflow while a run is waiting, it isn't sent.
+- You can't use **Run again** on a run that's still queued.
+- If a run can't be added to the queue, it runs straight away.
+- Some commands in **Utilities** can also [run in the background](/docs/formidable/control-panel/utilities#running-in-the-background). They show in the log as **Command** runs, aren't retried, and aren't counted in the dashboard's workflow figures.
+
+To see how many runs are waiting for Formidable's worker, use `formidable:workflows:work --status`.

@@ -1,6 +1,6 @@
 ---
 title: Command line
-description: The ExpressionEngine CLI commands Formidable adds, for deploy scripts, builds and large sites.
+description: The commands Formidable adds to ExpressionEngine's command line.
 keywords:
   - formidable
   - cli
@@ -10,39 +10,44 @@ keywords:
 
 # Command line
 
-## Introduction
-
-Formidable adds these commands to ExpressionEngine's command line. Run them from the site's root:
+Run these from your site's root folder:
 
 ```bash
 php system/ee/eecli.php formidable:forms
 ```
 
 <CommandTable descriptions={{
-  'formidable:forms': 'List the forms. --json for scripts.',
-  'formidable:submissions': 'List submissions: --form=handle, --limit=20, --json.',
-  'formidable:capture-status': 'Show capture and drift state for captured forms: --form=handle, --json. See the capture tag.',
-  'formidable:seal-encrypted': 'Rewrite encrypted answers stored in the original format into the authenticated format: --form=handle, --dry-run. Optional: old answers still read correctly and are upgraded whenever a submission is next saved.',
-  'formidable:sync-fieldtypes': 'Create missing fieldtype rows and report mismatches between the Registry and the fieldtype classes: --dry-run. Also runs after every update.',
-  'formidable:recalculate': 'Work out computed answers again on stored submissions: --form=handle, --all, --batch=200, --dry-run.',
-  'formidable:drafts:prune': 'Delete save-and-resume drafts last saved more than draft_days ago, with their uploads: --limit=500. Saving a draft already clears a few; run this daily on a busy site.',
-  'formidable:drafts:remind': 'Run the Draft Reminder workflows for drafts that have waited their form\'s "Reminder after (days)", once each: --limit=200. Run from cron, hourly or daily.',
-  'formidable:workflows:work': 'Run the workflows waiting in the workflow queue and retry failed ones on their schedule: --limit=50, --status (only count what is waiting), --json. Run it from cron every minute when the queue is on.',
-  'formidable:connections:test': 'Test every enabled connection\'s saved credentials and keep the result for the Connections health check. Run it daily from cron.',
-  'formidable:theme:copy': 'Copy parts of a shipped theme into a template group: --theme, --group, --partials=a,b, --replace.',
-  'formidable:theme:status': 'List the themes, or where each part of one theme group comes from: --group, --json.',
-  'formidable:theme:classes': 'Write the control panel\'s classes into a theme group\'s _classes part, where a CSS build can read them: --group.',
-  'formidable:form:export': 'Print a form as a form document (JSON): --form=handle. Redirect it to a file: > contact_us.formidable.json. See Blueprints.',
-  'formidable:form:import': 'Create a form from a form document or a blueprint: --file=path or --blueprint=handle, --name, --handle, --check (list what would not come across, make nothing). --update updates the form with that handle instead, keeping its submissions, with --prune, --allow-type-changes and --overwrite-site-changes. See Keeping forms in code.',
+  'formidable:forms': 'Lists your forms. Add --json for scripts.',
+  'formidable:submissions': 'Lists submissions: --form=handle, --limit=20, --json.',
+  'formidable:capture-status': 'Shows which captured forms have changed: --form=handle, --json. See the capture tag.',
+  'formidable:seal-encrypted': 'Updates encrypted data saved by older versions to the newer, signed format: --form=handle (skips connections), --dry-run. This is optional. Older data still works, and is updated the next time it is saved.',
+  'formidable:sync-fieldtypes': 'Adds any missing fieldtypes and reports problems with existing ones: --dry-run. Also runs after every update.',
+  'formidable:person:find': 'Lists the submissions and drafts a member sent, or that have an address in an email field, and why each one matched: --email=address, --member=id, --json.',
+  'formidable:person:export': 'Outputs the same submissions as JSON, with encrypted answers readable: --email=address, --member=id. Recorded in the access log if a form has encrypted answers.',
+  'formidable:person:erase': 'Deletes the same submissions with their files and workflow runs: --email=address, --member=id, --only=12,15 for some of them. It only lists them unless you add --confirm.',
+  'formidable:submissions:prune': 'Deletes submissions older than their form\'s Delete Submissions After setting, with their files and workflow runs: --form=handle, --limit=500, --dry-run. Run it every day from cron.',
+  'formidable:files:encrypt': 'Encrypts files uploaded before you turned on Encrypt Uploaded Files: --form=handle, --dry-run.',
+  'formidable:answers:seal': 'Seals encrypted answers saved before the form had a Sealing Key: --form=handle. It only counts them unless you add --confirm.',
+  'formidable:rotate-key': 'Re-encrypts answers, submission activity, the workflow log and connection details after you change formidable_encryption_key: --form=handle (skips connections), --dry-run. Keep the old key in formidable_encryption_keys until there is nothing left to move.',
+  'formidable:recalculate': 'Recalculates Computed answers on saved submissions: --form=handle, --all, --batch=200, --dry-run.',
+  'formidable:drafts:prune': 'Deletes expired drafts and their files: --limit=500. A few are also deleted each time someone saves a draft. On a busy site, run this every day.',
+  'formidable:drafts:remind': 'Runs the Draft Reminder workflows for drafts that are due one, once each: --limit=200. Run it from cron, every hour or every day.',
+  'formidable:workflows:work': 'Runs the workflows in Formidable\'s queue and retries failed ones: --limit=50, --status (only counts what is waiting), --json. Run it from cron every minute when the queue is on.',
+  'formidable:connections:test': 'Tests every connection that is switched on, for the Connections health check. Run it every day from cron.',
+  'formidable:theme:copy': 'Copies parts of a theme into a template group: --theme, --group, --partials=a,b, --replace.',
+  'formidable:theme:status': 'Lists the themes, or where each part of one comes from: --group, --json.',
+  'formidable:theme:classes': 'Saves the classes set in the control panel to a theme\'s _classes part, so a CSS build can find them: --group.',
+  'formidable:form:export': 'Outputs a form as JSON: --form=handle. Save it to a file with > contact_us.formidable.json. See Blueprints.',
+  'formidable:form:import': 'Creates a form from a file or a blueprint: --file=path or --blueprint=handle, --name, --handle, --check (lists what would not be copied, without creating anything). --update updates the form with that handle and keeps its submissions, with --prune, --allow-type-changes and --overwrite-site-changes. See Keeping forms in code.',
 }} />
 
 ## From the control panel
 
-Every command can also run from [Utilities](/docs/formidable/control-panel/utilities), with a plain-English name and its options as form fields. It runs the same code and prints the same report, so a job tried in the browser can move to cron unchanged.
+You can also run these commands from [Utilities](/docs/formidable/control-panel/utilities).
 
 ## Running the workflow queue
 
-With [Formidable's workflow queue](/docs/formidable/automation/workflow-log#the-workflow-queue) turned on, add a cron job that runs the worker every minute. Overlapping runs are safe: each queued run is reserved before it is sent. When BoldMinded's Queue add-on is installed, workflows go to Queue instead, and its `queue:work` is the worker to schedule.
+If you turn on [Formidable's queue](/docs/formidable/automation/workflow-log#the-workflow-queue), add a cron job that runs its worker every minute. It's safe if two runs overlap. If you use BoldMinded's Queue add-on, schedule its `queue:work` instead.
 
 ```bash title="crontab"
 * * * * * cd /path/to/site && php system/ee/eecli.php formidable:workflows:work >> /dev/null 2>&1

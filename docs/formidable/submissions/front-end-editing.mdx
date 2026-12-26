@@ -1,6 +1,6 @@
 ---
 title: Front-end editing
-description: Send visitors to a page showing what they submitted, and let them change their answers, using each submission's public handle.
+description: Show visitors what they submitted and let them change it.
 keywords:
   - formidable
   - edit submission
@@ -9,14 +9,12 @@ keywords:
 
 # Front-end editing
 
-## Introduction
-
-Every stored submission has a **handle**: a long, random, public token. It is safe to put in a URL in a way a sequential id is not. This recipe uses it to send visitors to a page that shows their answers, with a link to change them.
+Every submission has a **handle**, a long random code you can use in a URL. This page shows how to use it to let visitors review and change their answers.
 
 <Steps>
   <Step title="Return to a page named after the submission">
 
-`SUBMISSION_HANDLE` in `return=` is replaced with the new submission's handle:
+Put `SUBMISSION_HANDLE` in `return=`. It's replaced with the new submission's handle:
 
 ```ee title="templates/default_site/contact.group/index.html"
 {exp:formidable:form form_handle="contact_us" return="contact/review/SUBMISSION_HANDLE"}
@@ -25,7 +23,7 @@ Every stored submission has a **handle**: a long, random, public token. It is sa
   </Step>
   <Step title="Show the answers">
 
-On the review page, `{exp:formidable:submissions}` finds the submission by handle. The `{answers}` loop prints every answer without naming each field:
+On the review page, use the handle to find the submission. The `{answers}` loop shows every answer:
 
 ```ee title="templates/default_site/contact.group/review.html"
 {exp:formidable:submissions form_handle="contact_us" submission_handle="{segment_3}"}
@@ -42,12 +40,12 @@ On the review page, `{exp:formidable:submissions}` finds the submission by handl
 {/exp:formidable:submissions}
 ```
 
-Answers are escaped, so a visitor's own text cannot inject markup. `{answer_label}` shows an option's label rather than its stored value.
+`{answer_label}` shows a choice's label instead of its saved value. Answers are escaped, so they can't add HTML to your page.
 
   </Step>
   <Step title="Edit the answers">
 
-On the edit page, `submission_handle=` on the form tag fills every field from the stored submission. Submitting the form then **updates that submission** rather than creating a new one, and runs workflows set to **Submission Updated**.
+On the edit page, `submission_handle=` fills in the form with the saved answers. Submitting it updates that submission and runs any **Submission Updated** workflows.
 
 ```ee title="templates/default_site/contact.group/edit.html"
 {exp:formidable:form
@@ -57,20 +55,20 @@ On the edit page, `submission_handle=` on the form tag fills every field from th
 }
 ```
 
-If the visitor makes a mistake while editing, their corrections are kept: submitted values take precedence over stored ones. Encrypted answers are decrypted to fill the form.
+Encrypted answers are filled in too. If there's an error, the visitor keeps the changes they made.
 
-**Uploaded files** are listed under each File field, each linked and with a ticked box. Untick a file to remove it when the form is saved. Choosing a new file replaces the stored one, or, on a field that takes several files, adds to the ones left ticked. Leaving the field alone keeps every file, and a stored file counts toward **Required**. Only files the submission already holds can be kept, whatever the page posts.
+**Uploaded files** are listed under each File field with a ticked box. Untick one to remove it. A new file replaces the old one, or is added to it if the field takes several. If the visitor doesn't touch the field, their files stay. Saved files count if the field is required.
 
   </Step>
 </Steps>
 
 ## Who can see a submission
 
-:::warning A handle is not a password
-Anyone who has the URL can see and change that submission's answers. Handles are random and cannot be guessed, but a URL can be forwarded, bookmarked on a shared computer, or logged.
+:::warning Anyone with the link can see the submission
+They can also change it. Handles can't be guessed, but links can be forwarded, saved on a shared computer or recorded in a log.
 :::
 
-For anything personal, also require that the visitor owns the submission. With `member_id="{logged_in_member_id}"`, the submissions tag only finds the submission for the member who made it, and finds nothing for a guest:
+For personal information, make visitors log in and add `member_id="{logged_in_member_id}"`. The tag then only finds the member's own submissions:
 
 ```ee title="templates/default_site/contact.group/review.html"
 {if logged_out}{redirect='member/login'}{/if}
@@ -85,7 +83,7 @@ For anything personal, also require that the visitor owns the submission. With `
 {/exp:formidable:submissions}
 ```
 
-Restrict the edit template in the same way, for example to logged-in members, and link to it only from a member's own submissions. For forms that should only ever be filled in by members, also set [`members_only="yes"`](/docs/formidable/reference/tags/form#members-only).
+Restrict the edit page as well. If only members should fill in the form at all, also set [`members_only="yes"`](/docs/formidable/reference/tags/form#members-only).
 
 ## Listing a member's own submissions
 
@@ -106,4 +104,4 @@ Restrict the edit template in the same way, for example to logged-in members, an
 {/exp:formidable:submissions}
 ```
 
-Without `member_id=`, the tag lists **every** member's submissions. That is right for a staff dashboard, and wrong for a member area. See [the submissions tag](/docs/formidable/reference/tags/submissions#the-tag-trusts-your-template).
+Without `member_id=`, the tag lists **every** member's submissions. See [the submissions tag](/docs/formidable/reference/tags/submissions#the-tag-trusts-your-template).

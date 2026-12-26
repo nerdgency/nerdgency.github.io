@@ -1,6 +1,6 @@
 ---
 title: Custom fieldtypes
-description: Add a fieldtype to Formidable from your own add-on, with a class that describes itself and the Registry row it needs.
+description: Add your own fieldtype to Formidable from an add-on.
 keywords:
   - formidable
   - custom fieldtype
@@ -9,17 +9,15 @@ keywords:
 
 # Custom fieldtypes
 
-## Introduction
+A fieldtype has two parts: a **PHP class** that handles the answer, and a **Registry row** with settings you can change in the control panel. Your add-on can add its own without changing Formidable. For examples, see Formidable's own classes in `App/Fieldtypes/Providers`.
 
-A fieldtype is two things: a **Registry row**, which an editor can see and configure, and a **PHP class**, which handles the field's answer. Formidable ships its classes in `App/Fieldtypes/Providers`. Your add-on can register its own, without editing Formidable.
-
-:::note Two kinds of "fieldtype"
-This page is about fieldtypes **inside** a Formidable form. The ExpressionEngine channel fieldtype Formidable adds is a different thing. See [Forms in entries](/docs/formidable/displaying-forms/forms-in-entries).
+:::note This is for fields inside a form
+For the channel field that puts a form on an entry, see [Forms in entries](/docs/formidable/displaying-forms/forms-in-entries).
 :::
 
 ## 1. Write the class
 
-Extend `Nerdgency\Formidable\App\Fieldtypes\Fieldtype`, the standard pipeline that reads the answer from `$_POST`, applies the required setting and the field's rules, casts the value and encrypts it if the field asks. Implement `SelfDescribingFieldtypeInterface` so the class says what it serves:
+Extend `Nerdgency\Formidable\App\Fieldtypes\Fieldtype`. It reads the answer, checks it, and encrypts it if needed. Implement `SelfDescribingFieldtypeInterface` too, so Formidable knows what the class is for:
 
 ```php title="system/user/addons/my_addon/Fieldtypes/Rating.php"
 <?php
@@ -57,11 +55,11 @@ class Rating extends Fieldtype implements SelfDescribingFieldtypeInterface
 }
 ```
 
-`handle()` can return `null` to serve **every** fieldtype on its engine, which is how Formidable's own Options class serves Select, Checkboxes and Radio Buttons. A class serving a handle wins over one serving its engine.
+If `handle()` returns `null`, the class is used for **every** fieldtype with that engine. Formidable's Options class does this for Select, Checkboxes and Radio Buttons. A class for a specific handle is used first.
 
 ## 2. Register it
 
-List the class in the site's config:
+Add the class to your site's config:
 
 ```php title="system/user/config/config.php"
 $config['formidable_fieldtypes'] = [
@@ -75,13 +73,13 @@ $config['formidable_fieldtypes'] = [
 php system/ee/eecli.php formidable:sync-fieldtypes
 ```
 
-The sync creates every missing row from each class's `registryDefaults()`, and reports every mismatch it finds: a listed class that does not exist, a row on a different storage engine from its class's `engine()`, or a class whose handle has no row. It never changes an existing row, because rows can be edited under **Registry › Fieldtypes**. It also runs after every Formidable update.
+This adds any missing rows, using `registryDefaults()`. It also reports classes that don't exist or have no row, and rows with the wrong storage engine. It doesn't change existing rows, because someone may have edited them. It runs after every Formidable update too.
 
-Once the row exists, the fieldtype appears in the builder's **Add field** palette in its group.
+Your fieldtype is now in the builder, in the group you chose.
 
 ## 4. Give it markup
 
-A field is a theme's `_field` shell around a `_control`. A new fieldtype has no `_control-rating` in any shipped theme, so it gets the generic `_control`, an `<input {field_attributes}>`. To ship your own control markup, override `controlTemplate()`. It uses the same variables as a theme's control part:
+Without its own markup, your fieldtype is displayed with the theme's `_control` part, `<input {field_attributes}>`. To use your own, add `controlTemplate()`. You can use the same variables as in a theme:
 
 ```php title="system/user/addons/my_addon/Fieldtypes/Rating.php"
 public function controlTemplate(mixed $field): string
@@ -90,19 +88,24 @@ public function controlTemplate(mixed $field): string
 }
 ```
 
-`:bag except="type"` drops the `type` the input would otherwise get from its storage input, so the markup's own `type="range"` is the only one. This is the **last** fallback: a site can still override it by adding `_control-rating` to its theme group.
+`:bag except="type"` leaves out the `type` attribute, so there's only the one you've written. A site can still replace your markup by adding `_control-rating` to its theme.
 
 ## What a fieldtype can change
 
-`Fieldtype` implements `FieldtypeInterface`. Override only what differs for your fieldtype:
+Override only the methods you need:
 
 | For | Methods |
 | --- | --- |
-| A submission | `collectValue()` reads the answer, `rule()` builds its validation rules, `validateExtra()` checks what a rule string cannot express, `store()` returns what to save |
-| Storage | `writeValue()` and its inverse, `readValue()` |
-| Display | `displayValue()`: what a stored answer means, for listings, exports and templates |
-| The control panel's submission editor | `controlFor()`, `choicesFor()` |
-| The front end | `renderContent()`, `attributes()`, `controlTemplate()` |
+| Submitting | `collectValue()` reads the answer, `rule()` sets its validation rules, `validateExtra()` adds checks that rules can't do, and `store()` returns what to save |
+| Saving | `writeValue()` and `readValue()` |
+| Displaying | `displayValue()` turns the saved answer into text for lists, exports and templates |
+| Editing in the control panel | `controlFor()`, `choicesFor()` |
+| The form | `renderContent()`, `attributes()`, `controlTemplate()` |
 | Several answers | `storesMultiple()` |
 
-Further interfaces opt into more: `DerivesValueInterface` for a value worked out from other fields (as Computed does), `FieldtypeVisibilityInterface` for a field that renders inside the hidden meta block, `QuarantinesUploadsInterface` for one that holds uploads between a failed submission and the next attempt, and `FieldtypeTabInterface` for a settings tab of its own.
+You can also implement these interfaces:
+
+- `DerivesValueInterface` for a value that's calculated from other fields, like Computed.
+- `FieldtypeVisibilityInterface` for a field that goes in the hidden inputs.
+- `QuarantinesUploadsInterface` for a field that keeps uploads when a submission has errors.
+- `FieldtypeTabInterface` for a field with its own settings tab.

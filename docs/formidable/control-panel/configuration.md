@@ -1,6 +1,6 @@
 ---
 title: Configuration
-description: The site-wide settings every form inherits, and the health checks that say whether Formidable is set up to work.
+description: Change the settings all your forms share, and check that Formidable is set up correctly.
 keywords:
   - formidable
   - configuration
@@ -10,49 +10,56 @@ keywords:
 
 # Configuration
 
-## Introduction
+**Formidable › Configuration** holds the settings all your forms use unless a form or tag overrides them. See [Settings](/docs/formidable/building-forms/settings). You need the **Manage registry** permission.
 
-**Formidable › Configuration** holds the site-wide settings every form starts from: what happens after a submission, the theme, spam protection, the JSON API's defaults, storage and the default status. A form's own settings override them, and a tag parameter overrides both. See [Settings and inheritance](/docs/formidable/building-forms/settings). The page needs the **Manage registry** permission.
-
-A few behaviours are set in your site's `config.php` instead. See the [config.php reference](/docs/formidable/reference/configuration).
+Some settings are in `config.php` instead. See the [config.php reference](/docs/formidable/reference/configuration).
 
 ## The setup wizard
 
-After installing, the dashboard offers to **set Formidable up**, for members with **Manage registry**. The wizard walks through the choices a new site should make, a step at a time:
+After you install Formidable, the dashboard offers to **set Formidable up**. The wizard covers:
 
-| Step | What it covers |
+| Step | What you choose |
 | --- | --- |
-| **How forms look** | The theme every form starts from, and the grid its fields are laid out on. |
-| **Spam protection** | The honeypots and double-submit protection, with a pointer to Turnstile and hCaptcha. |
-| **Email** | Who workflow emails come from, with a button that sends you a test. |
-| **What is kept** | Whether submissions and their answers are stored, and save and resume. |
-| **Background work** | Whether workflows run in the background, with the `config.php` line and cron jobs to copy. |
-| **Ready** | Anything the health checks still flag, and a button to build your first form. |
+| **How forms look** | The theme and grid. |
+| **Spam protection** | The honeypots and protection against submitting twice. |
+| **Email** | Who workflow emails come from. You can send yourself a test. |
+| **What is kept** | Whether to save submissions and their answers, and whether visitors can save a form for later. |
+| **Background work** | Whether workflows run in the background. You get the `config.php` line and cron jobs to copy. |
+| **Ready** | Anything still to fix, and a button to build your first form. |
 
-Every step changes the same settings as this page, so you can skip any of them, leave and come back to where you were, or change your mind here later. Choose **Not now** to stop the dashboard offering it. Run it again any time from **Setup wizard** in this page's header.
+You can skip any step, and change everything later on this page. Choose **Not now** if you don't want it offered again. To run it again, choose **Setup wizard** at the top of this page.
 
 ## Health checks
 
-At the top of the page, Formidable checks whether it's set up to work, and says what to do about anything that isn't:
+At the top of the page, Formidable checks its setup and tells you how to fix anything that's wrong:
 
-| Check | What it looks for | The fix it offers |
+| Check | What it looks for | How to fix it |
 | --- | --- | --- |
-| **Database** | Every table Formidable needs exists. A table goes missing when the add-on is updated and its migrations haven't run. | The command to run them. |
-| **Fieldtypes** | Every fieldtype that ships with Formidable is registered, so the builder offers it. | **Add missing fieldtypes** in [Utilities](./utilities.md). |
-| **Encryption** | ExpressionEngine's encryption key is set. Encrypted answers and API keys need it. | The `config.php` line to add. |
-| **Email** | The site has a valid email address for workflow emails to come from. | ExpressionEngine's email settings. |
-| **Queue worker** | With Formidable's own [workflow queue](/docs/formidable/automation/workflow-log#the-workflow-queue) on, its worker has run in the last 15 minutes. | The cron line. |
-| **Waiting runs** | No queued workflow run has waited more than 15 minutes. | The workflow log. |
-| **Workflow failures** | No workflow failed in the last day. | The workflow log. |
-| **Spam checks** | Every Turnstile or hCaptcha field has an enabled connection to verify against. Without one, its form refuses every submission. | **Connections**. |
-| **Connections** | Every enabled connection passed its last test, and was tested in the last week. Tests run when you press **Test connection** on a connection or run **Test connections**; the check never calls a provider itself, so it doesn't slow the page. | **Utilities › Test connections**, or `php eecli.php formidable:connections:test` daily from cron. |
+| **Database** | All of Formidable's tables exist. One may be missing if you updated the files without running the update. | Run the command shown. |
+| **Fieldtypes** | All of Formidable's fieldtypes are installed. | **Add missing fieldtypes** in [Utilities](./utilities.md). |
+| **Encryption** | ExpressionEngine has an encryption key of at least 32 characters. | If there's no key, add the `config.php` line shown. Don't change a short key, because your encrypted answers would become unreadable. |
+| **Email** | The site has a valid email address to send from. | Change ExpressionEngine's email settings. |
+| **Queue worker** | If Formidable's [queue](/docs/formidable/automation/workflow-log#the-workflow-queue) is on, its worker has run in the last 15 minutes. | Add the cron line shown. |
+| **Waiting runs** | No workflow has been waiting more than 15 minutes. | Check the workflow log. |
+| **Workflow failures** | No workflow has failed in the last day. | Check the workflow log. |
+| **Spam checks** | Every Turnstile or hCaptcha field has a working connection. Without one, the form refuses every submission. | Go to **Connections**. |
+| **Connections** | Each connection passed its last test, within the last week. | **Utilities › Test connections**, or run `php eecli.php formidable:connections:test` every day from cron. |
+| **Secure connection** | The site uses `https://`. Local addresses such as `.test` are ignored. | **Settings › URL and Path Settings**. |
+| **Spam protection** | Every form guests can use has a honeypot or CAPTCHA, and the limit on repeat submissions is on. | The **Forms** screen, or **Configuration › Spam**. |
+| **Sensitive answers** | No unencrypted field has a name that suggests something private, such as a passport number, date of birth or medical detail. It only looks at the name, so it can miss some or get it wrong. | Turn on **Encrypt Stored Value** on the field's **Advanced** tab. |
+| **Encrypted answers in email** | No email includes an encrypted answer. | Link to the submission instead. |
+| **Upload types** | Every File field's upload directory limits which file types it accepts. | Change the upload directory's settings. |
+| **Public uploads** | Forms with encrypted fields don't save uploads in a folder anyone can open. Cloud storage isn't checked. | Turn on [Encrypt Uploaded Files](/docs/formidable/building-forms/fields#encrypted-uploads), or use a folder outside the web root. |
+| **Keeping time** | No submission is more than two days past its [Delete Submissions After](/docs/formidable/submissions/managing-submissions#deleting-old-submissions) date. | **Utilities › Delete old submissions**, or run it every day from cron. |
+| **Sealing keys** | Forms with a [Sealing Key](/docs/formidable/submissions/sealed-forms) are sealing their answers. | Turn on **Encrypt Stored Value** for the fields to seal, or add the key again. |
+| **Stored credentials** | Connection details and submission activity are [protected against tampering](/docs/formidable/submissions/spam-and-security#built-in-to-every-form). | **Utilities › Upgrade encrypted answers**. |
 
-A check that doesn't apply to your site, such as the queue worker with the queue off, isn't shown. Anything that needs attention also appears on the [dashboard](./dashboard.md) for members with **Manage registry**.
+You only see the checks that apply to your site. Problems also show on the [dashboard](./dashboard.md).
 
 ## Finding a setting
 
-Type in **Search settings**, above the tabs, to see every tab's settings at once: only those whose name or description match, each under its tab's name. Clear the box or press Esc to go back to the tabs.
+Type in **Search settings** to find settings on any tab. Clear the box or press Esc to go back.
 
 ## Settings fixed in config.php
 
-The rate limit, its window and the duplicate window can also be set in `config.php`, which then wins. The page shows such a setting locked, with the value `config.php` gives it, rather than a box whose value would be ignored. When `config.php` switches the JSON API off, the API settings say so.
+If you set the rate limit or duplicate limit in `config.php`, that value is used. It's shown here but locked. If the JSON API is turned off in `config.php`, the API settings say so.

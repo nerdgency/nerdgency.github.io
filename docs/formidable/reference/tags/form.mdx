@@ -1,7 +1,7 @@
 ---
 title: "{exp:formidable:form}"
 sidebar_label: "{exp:formidable:form}"
-description: Every parameter and variable of the Formidable form tag, which renders a form built in the control panel.
+description: Every parameter and variable of the form tag, which displays a form.
 formidable_tag: form
 toc_max_heading_level: 3
 keywords:
@@ -13,38 +13,35 @@ keywords:
 
 # `{exp:formidable:form}`
 
-Renders a form built in the control panel: the `<form>` element, its hidden processing inputs, its pages, sections and fields, their values and errors, and the navigation. With no markup between the tags it renders everything from the form's [theme](/docs/formidable/displaying-forms/themes). Any part can be replaced with your own markup. See [Render a form your way](/docs/formidable/displaying-forms/rendering).
-
+Displays a form you built in the control panel. On its own, it uses the form's [theme](/docs/formidable/displaying-forms/themes) for all the HTML. You can also put your own HTML inside the tag. See [Rendering a form](/docs/formidable/displaying-forms/rendering).
 
 ```ee title="templates/default_site/contact.group/index.html"
 {exp:formidable:form form_handle="contact_us"}
 ```
 
-The tag can be used as a single tag, as above, or as a pair with markup between the tags.
+You can use it as a single tag, as above, or as a pair with HTML inside.
 
 ## Parameters
-
-Every parameter name on this page is checked against the add-on's source when the documentation builds.
 
 ### Choosing the form
 
 <Param tag="form" name="form_handle" required="One of these" example='form_handle="contact_us"'>
 
-The handle of the form to render. Handles are the same across environments, so prefer them to ids.
+The form's handle. Use this rather than the id, because the id can be different on each copy of your site.
 
 </Param>
 
 <Param tag="form" name="form_id" required="One of these" example='form_id="3"'>
 
-The id of the form to render.
+The form's id.
 
 </Param>
 
-If neither is given or neither matches, the tag renders its `{if no_results}` block, or halts with a message under `debug="on"`.
+If the form can't be found, you get the `{if no_results}` content, or an error message with `debug="on"`.
 
 <Param tag="form" name="debug" default="off" values={<><code>on</code>, <code>yes</code>, <code>y</code>, <code>true</code>, <code>1</code></>}>
 
-Turns quiet fallbacks into errors that name the problem: a missing form, a form with no fields, or fields filtered out. Use it while building, and turn it off on a live site. See [Troubleshooting](/docs/formidable/getting-started/troubleshooting).
+Shows an error if the form is missing, has no fields, or all its fields have been filtered out. Turn it off on a live site. See [Troubleshooting](/docs/formidable/getting-started/troubleshooting).
 
 </Param>
 
@@ -52,43 +49,43 @@ Turns quiet fallbacks into errors that name the problem: a missing form, a form 
 
 <Param tag="form" name="return" default="the page the form was submitted from" example='return="contact/thanks/SUBMISSION_HANDLE"'>
 
-Where to send the visitor after a successful submission: a template path or a full URL. Two tokens are replaced if present:
+Where to go after the form is submitted. Use a template path or a full URL. You can include:
 
 | Token | Replaced with |
 | --- | --- |
-| `SUBMISSION_HANDLE` | The new submission's random public handle |
-| `SUBMISSION_ID` | Its sequential id |
+| `SUBMISSION_HANDLE` | The submission's handle, a long random code |
+| `SUBMISSION_ID` | Its id |
 
-Prefer `SUBMISSION_HANDLE`. A sequential id lets a visitor guess their neighbours' ids. When the form does not store submissions there is nothing to reference, and the tokens are left as they are.
+Use `SUBMISSION_HANDLE` in URLs, because ids are easy to guess. If the form doesn't store submissions, the tokens aren't replaced.
 
-A full URL on this site, such as `{page_url}` or `{current_url}`, is used as written, query string and `#fragment` included. A URL on another host is refused unless that host is listed in `$config['formidable_return_hosts']`. Inherits from the form's and the site's **Return** setting. See [Settings and inheritance](/docs/formidable/building-forms/settings).
+You can use full URLs on your own site, such as `{page_url}`. They keep their query string and `#fragment`. To use another site, add it to `$config['formidable_return_hosts']`. If you leave this out, the form's or site's **Return** setting is used. See [Settings](/docs/formidable/building-forms/settings).
 
 </Param>
 
 <Param tag="form" name="return_on_error" default="the page the form was submitted from" example='return_on_error="contact"'>
 
-Where to send the visitor when validation fails. The form there shows its errors and keeps what was typed. The submitting page is recorded in the signed form meta as the form renders, so this works even when the browser sends no `Referer` header. On a URL with segments, the recorded address leaves out the query string. Set `return_on_error=` explicitly if you need one.
+Where to go if there are errors. The form on that page shows them and keeps the visitor's answers. By default, visitors go back to the page they came from. If that URL has segments, its query string is left out, so set this if you need one.
 
 </Param>
 
 <Param tag="form" name="success_message" default="the form's, then the site's" example='success_message="Thanks, we will be in touch."'>
 
-The message `{form_success_notice}` and `{form_success_message}` show after a successful submission.
+The message shown by `{form_success_notice}` and `{form_success_message}` after the form is submitted.
 
 </Param>
 
 <Param tag="form" name="success_values" default="no" values={<><code>yes</code>, <code>no</code></>}>
 
-Makes the submitted answers available after a successful submission as `{submission:HANDLE}`. It is off by default, because it writes the visitor's answers into the session's flash data on a path that does not otherwise need them.
+Makes the visitor's answers available as `{submission:HANDLE}` after the form is submitted. The answers are kept in the session until the next page loads.
 
 </Param>
 
 <Param tag="form" name="submission_handle" example='submission_handle="{segment_3}"'>
 
-Pre-fills every field from a stored submission, identified by its public handle, never by its id. Submitting the form then **updates that submission** instead of creating a new one, and raises the **Submission Updated** workflow event. A handle belonging to another form is ignored, and so is an unknown one. Encrypted answers are decrypted to fill the form.
+Fills in the form with a saved submission's answers, including encrypted ones. Submitting the form **updates that submission** and runs **Submission Updated** workflows. A handle that doesn't exist or belongs to another form is ignored.
 
-:::warning A handle is not a password
-The handle is unguessable, but anyone holding it can see and change that submission's answers on a page that uses it. Restrict the template, for example to the member who made the submission. See [Edit a submission](/docs/formidable/submissions/front-end-editing).
+:::warning Protect pages that use this
+Anyone with the handle can see and change the answers. Restrict the page, such as to the member who sent the submission. See [Front-end editing](/docs/formidable/submissions/front-end-editing).
 :::
 
 </Param>
@@ -97,7 +94,7 @@ The handle is unguessable, but anyone holding it can see and change that submiss
 
 <Param tag="form" name="members_only" default="the form's, then the site's" values={<><code>yes</code>, <code>no</code></>}>
 
-Only logged-in members may fill the form in. A guest sees the members-only message instead of the form, and a guest's submission is refused however it arrives. To place the message in your own markup, use the [closed-form variables](#closed-forms), whose reason is `members`.
+Only lets logged-in members use the form. Guests see a message instead, and can't submit it. To place the message yourself, use the [closed form variables](#closed-forms). The reason is `members`.
 
 </Param>
 
@@ -109,19 +106,19 @@ The message guests see on a members-only form.
 
 <Param tag="form" name="drafts" default="the form's, then the site's (off)" values={<><code>yes</code>, <code>no</code></>}>
 
-Save and resume: a **Save and continue later** button on each page, and a resumed draft filled in from its link or for its member. See [Save and resume](/docs/formidable/submissions/save-and-resume).
+Adds a **Save and continue later** button to each page. See [Save and resume](/docs/formidable/submissions/save-and-resume).
 
 </Param>
 
 <Param tag="form" name="draft_save_label" example='draft_save_label="Finish later"'>
 
-The Save button's text.
+The text on the Save button.
 
 </Param>
 
 <Param tag="form" name="draft_autosave" default="the form's, then the site's (off)" values={<><code>yes</code>, <code>no</code></>}>
 
-With `drafts` on, also save the draft quietly each time the visitor presses Next.
+Also saves the draft each time the visitor presses Next. Needs `drafts`.
 
 </Param>
 
@@ -129,23 +126,23 @@ With `drafts` on, also save the draft quietly each time the visitor presses Next
 
 <Param tag="form" name="only" example='only="first_name|email_address"'>
 
-Pipe-separated field handles. The `{fields}` loop renders only these.
+Only shows these fields in the `{fields}` loop. Separate handles with `|`.
 
 </Param>
 
 <Param tag="form" name="exclude" example='exclude="email_address"'>
 
-Pipe-separated field handles. The `{fields}` loop renders everything except these. If both are given, `only=` wins. Use `exclude=` when you place a few fields by hand with [named fields](#named-fields) and let the loop render the rest.
+Shows every field except these in the `{fields}` loop. Separate handles with `|`. Use it when you place some fields yourself with [named fields](#named-fields). If you use both, `only=` is used.
 
 </Param>
 
-:::note Left out is not removed
-A field left out of the loop is still part of the form, and its rules still apply on submission. A required field you leave out fails validation with nothing on the page to correct. Relax it with `field:HANDLE:rules=`. Invisible fields, such as Hidden, CAPTCHA and Turnstile, render inside `{form_meta}` and are not affected by `only=` or `exclude=`.
+:::note Fields you leave out are still checked
+If you leave out a required field, the form can't be submitted. Change its rules with `field:HANDLE:rules=`. Hidden, CAPTCHA and Turnstile fields are in `{form_meta}`, so `only=` and `exclude=` don't affect them.
 :::
 
 <Param tag="form" name="page" example='page="2"'>
 
-Renders only that page of a multi-page form, as its own submission. The page's navigation becomes a single submit button. Without it, every page renders and the visitor steps through them in the browser. See [Multi-page forms](/docs/formidable/building-forms/multi-page-forms).
+Shows only this page of a multi-page form, with one submit button, and saves it as its own submission. Without it, visitors go through all the pages in the browser. See [Multi-page forms](/docs/formidable/building-forms/multi-page-forms).
 
 </Param>
 
@@ -153,83 +150,83 @@ Renders only that page of a multi-page form, as its own submission. The page's n
 
 <Param tag="form" name="theme" default="the form's, then the site's, then default" example='theme="bootstrap"'>
 
-The [theme](/docs/formidable/displaying-forms/themes) for this render: `default`, `tailwind`, `bootstrap`, or a template group a theme was copied into.
+The [theme](/docs/formidable/displaying-forms/themes) to use: `default`, `tailwind`, `bootstrap`, or a template group you copied one into.
 
 </Param>
 
 <Param tag="form" name="template_columns" default="the form's, then the site's, then 12" example='template_columns="16"'>
 
-The width of your site's grid. Each field's width in the builder (a quarter, half, three-quarters or all of the row) is scaled to it and published as `{field_columns}`, so `col-span-{field_columns}` works with any grid.
+How many columns your site's grid has. Field widths are converted to this grid, so you can use `col-span-{field_columns}`.
 
 </Param>
 
 <Param tag="form" name="page_heading_level" default="each page's own level (2 unless changed)" example='page_heading_level="3"'>
 
-The heading level for page names, `1` to `6`, published as `{page_heading_tag}`.
+The heading level for page names, from `1` to `6`. Used by `{page_heading_tag}`.
 
 </Param>
 
 <Param tag="form" name="section_heading_level" default="each section's own level (3 unless changed)" example='section_heading_level="4"'>
 
-The heading level for section names, `1` to `6`, published as `{section_heading_tag}`.
+The heading level for section names, from `1` to `6`. Used by `{section_heading_tag}`.
 
 </Param>
 
 <Param tag="form" name="error_heading" example='error_heading="Please check these answers"'>
 
-The heading of the error summary.
+The heading above the list of errors.
 
 </Param>
 
 <Param tag="form" name="prefix" example='prefix="signup_"'>
 
-Prefixes every variable the tag publishes, so two forms on one page do not collide. With `prefix="signup_"`, `{form_attributes}` becomes `{signup_form_attributes}`. Theme parts are written without prefixes and work whatever prefix the tag uses.
+Adds a prefix to all of the tag's variables, so you can have two forms on a page. With `prefix="signup_"`, `{form_attributes}` becomes `{signup_form_attributes}`. Don't use the prefix in theme parts.
 
 </Param>
 
 ### Structure switches
 
-Placing a composite variable yourself already stops Formidable adding its own, so these are rarely needed.
+You'll rarely need these. If you place a part yourself, such as `{form_meta}`, Formidable doesn't add it again.
 
 <Param tag="form" name="include_form_wrapper" default="detected" values={<><code>yes</code>, <code>no</code></>}>
 
-Whether the tag writes the `<form>` element. A literal `<form` in your markup is detected, and the tag writes none. Use `no` when the `<form>` is **outside** the tag, in your page, where the tag cannot see it. Use `yes` to force the wrapper.
+Whether to add the `<form>` element. If there's one inside the tag, Formidable doesn't add another. Use `no` if yours is **outside** the tag, and `yes` to always add one.
 
 </Param>
 
 <Param tag="form" name="include_meta_wrapper" default="yes" values={<><code>yes</code>, <code>no</code></>}>
 
-Whether `{form_meta}`'s hidden inputs are wrapped in their own hidden `<div>`.
+Whether to put `{form_meta}`'s hidden inputs in a hidden `<div>`.
 
 </Param>
 
 <Param tag="form" name="include_content_wrapper" default="yes" values={<><code>yes</code>, <code>no</code></>}>
 
-Whether `{form_fields}` has its wrapping `<div>`.
+Whether to put a `<div>` around `{form_fields}`.
 
 </Param>
 
 <Param tag="form" name="include_error_summary" default="yes" values={<><code>yes</code>, <code>no</code></>}>
 
-Whether the error summary renders at all, including `{form_error_summary}`. Each field still shows its own error.
+Whether to show the list of errors, including `{form_error_summary}`. Each field still shows its own error.
 
 </Param>
 
 <Param tag="form" name="include_success_notice" default="yes" values={<><code>yes</code>, <code>no</code></>}>
 
-Whether the success notice renders at all, including `{form_success_notice}`.
+Whether to show the success message, including `{form_success_notice}`.
 
 </Param>
 
 <Param tag="form" name="include_page_progress" default="yes" values={<><code>yes</code>, <code>no</code></>}>
 
-Whether the step indicator renders on a multi-page form. The page navigation is not affected.
+Whether to show the step indicator on multi-page forms. The page buttons stay.
 
 </Param>
 
 <Param tag="form" name="include_js" default="yes" values={<><code>yes</code>, <code>no</code></>}>
 
-Whether `formidable.js` is added to the page when the form needs it: for conditions, multiple pages, Computed fields, the JavaScript honeypot, or disabling the submit button while sending. Scripts a fieldtype needs, such as the signature pad, are always added.
+Whether to add `formidable.js` to the page. It's only added if the form needs it: for conditions, pages, Computed fields, the JavaScript honeypot, or disabling the submit button while sending. Scripts for fields such as Signature are always added.
 
 </Param>
 
@@ -237,13 +234,13 @@ Whether `formidable.js` is added to the page when the form needs it: for conditi
 
 <Param tag="form" name="honeypot" default="formidable_hp" example='honeypot="your_website"'>
 
-The name of the honeypot input, when the form's honeypot is on.
+The name of the honeypot input.
 
 </Param>
 
 <Param tag="form" name="honeypot_js" default="_formidable_js_ok" example='honeypot_js="_ok"'>
 
-The name of the JavaScript honeypot input, when that honeypot is on.
+The name of the JavaScript honeypot input.
 
 </Param>
 
@@ -251,39 +248,39 @@ The name of the JavaScript honeypot input, when that honeypot is on.
 
 <Param tag="form" name="output" values={<code>json</code>}>
 
-`output="json"` returns the form as a JSON document instead of markup, for a template of type JSON or a script that renders the form itself. See [Form JSON](/docs/formidable/headless/form-json).
+`json` returns the form as JSON instead of HTML. See [Form JSON](/docs/formidable/headless/form-json).
 
 </Param>
 
-### Attributes, settings and rules for one render
+### Attributes, settings and rules {#attributes-settings-and-rules-for-one-render}
 
 <Param tag="form" name="REGION:attribute:NAME" example='label:attribute:class="form-label"'>
 
-Sets one attribute on every instance of a region. `class` appends to what other layers set. Start the value with `=` to replace. Any region works. See [Regions and attributes](/docs/formidable/displaying-forms/regions-and-attributes) for the list. The `<form>` element is the `form` region: `form:attribute:novalidate=""`.
+Sets an attribute on every instance of a region. Classes are added to any that are already set. Start the value with `=` to replace them. The `<form>` element is the `form` region, such as `form:attribute:novalidate=""`. See [Regions and attributes](/docs/formidable/displaying-forms/regions-and-attributes) for the full list.
 
 </Param>
 
 <Param tag="form" name="field:HANDLE:REGION:attribute:NAME" example='field:email_address:label:attribute:class="sr-only"'>
 
-The same, for one field. Only field-level and option-level regions take this form: <RegionList level="field" />.
+The same, for one field. You can use these regions: <RegionList level="field" />.
 
 </Param>
 
 <Param tag="form" name="field:HANDLE:attribute:NAME" example='field:email_address:attribute:placeholder="you@example.com"'>
 
-One attribute on one field's input. Short for `field:HANDLE:field:attribute:NAME`.
+Sets an attribute on one field's input. Short for `field:HANDLE:field:attribute:NAME`.
 
 </Param>
 
 <Param tag="form" name="form:setting:NAME" example='form:setting:enable_storage="no"'>
 
-Overrides one of the form's settings for this render, without changing the saved form. Accepted names: <FormSettingsList />. Booleans accept `yes`/`no`, `1`/`0`, `true`/`false` and `on`/`off`. Unknown names are ignored. Settings that affect what is stored travel to the server in the signed form meta, so they apply to the submission too.
+Overrides one of the form's settings on this page. You can use: <FormSettingsList />. For on or off settings, use `yes`/`no`, `1`/`0`, `true`/`false` or `on`/`off`. Unknown names are ignored. The setting also applies when the form is submitted.
 
 </Param>
 
 <Param tag="form" name="field:HANDLE:rules" example='field:email_address:rules="required|email"'>
 
-Adds validation rules to one field for this render and its submission, in ExpressionEngine's rule syntax. Rules merge with the field's saved rules by name. Start the value with `=` to replace them:
+Adds validation rules to a field, using ExpressionEngine's rule syntax. They're added to the field's own rules. A rule with the same name replaces the saved one. Start the value with `=` to replace all of them:
 
 ```text
 field:email_address:rules="email"     adds to the saved rules
@@ -291,23 +288,23 @@ field:email_address:rules="=email"    replaces them
 field:email_address:rules="="         removes them
 ```
 
-A pipe inside brackets belongs to the rule: `enum[editor|author|guest]` is one rule. The rules travel to the server in the signed form meta, so they change real validation. See [Validation rules](/docs/formidable/building-forms/validation#rules).
+A `|` inside brackets is part of the rule, so `enum[editor|author|guest]` is one rule. The rules are checked on the server too. See [Validation](/docs/formidable/building-forms/validation#rules).
 
 </Param>
 
 ## Composite variables
 
-Each composite renders one structural part. **Placing one is what tells the tag not to add its own.** Write the expansion instead when you want the markup to be yours.
+Each of these outputs one part of the form. **If you place one yourself, the tag doesn't add it again.**
 
-| Variable | Renders |
+| Variable | What it outputs |
 | --- | --- |
-| `{form_meta}` | The hidden block: signed meta, CSRF token, honeypots, and any invisible fields. Every form must place it. If you forget, it is added after your `<form>` tag. |
-| `{form_success_notice}` | The success notice, once, after a successful submission. Nothing otherwise. |
-| `{form_error_summary}` | The error summary after a failed submission. Nothing otherwise. |
-| `{form_page_progress}` | The step indicator on a multi-page form. |
-| `{form_fields}` | The content wrapper with every page, section and field in it. |
+| `{form_meta}` | The hidden inputs: signed meta, CSRF token, honeypots and invisible fields. Every form needs it. If you forget, it's added after your `<form>` tag. |
+| `{form_success_notice}` | The success message, once, after the form is submitted |
+| `{form_error_summary}` | The list of errors, if there are any |
+| `{form_page_progress}` | The step indicator on a multi-page form |
+| `{form_fields}` | Every page, section and field |
 
-With no markup between the tags, the theme's `_form` part renders, which for every shipped theme is:
+If there's nothing inside the tag, the theme's `_form` part is used. In the included themes it's this, inside `<form {form_attributes}>`:
 
 ```ee title="The Default theme's _form part (comment removed)"
 {form_meta}
@@ -321,63 +318,64 @@ With no markup between the tags, the theme's `_form` part renders, which for eve
 {form_fields}
 ```
 
-…inside a generated `<form {form_attributes}>`.
-
 ## Form variables
 
-| Variable | |
+| Variable | What it is |
 | --- | --- |
 | `{form_id}`, `{form_handle}`, `{form_name}` | The form |
-| `{form_attributes}` | Every `<form>` attribute: `id`, `name`, `method`, `action`, `enctype` when the form has a file field, and anything set on the form or the tag. Takes the `:bag` modifier. |
+| `{form_attributes}` | All of the `<form>` attributes: `id`, `name`, `method`, `action`, `enctype` if there's a File field, and any you've added. Works with `:bag`. |
 | `{form_attribute:NAME}` | One attribute's value, such as `{form_attribute:action}` |
-| `{form_page}`, `{form_page_count}` | The current page number and the number of pages |
+| `{form_page}`, `{form_page_count}` | The current page number, and how many there are |
 | `{form_is_captured}` | Whether the form was made by `{exp:formidable:capture}` |
-| `{form_stores_submissions}`, `{form_stores_submission_data}` | Whether submissions, and their answers, are stored |
-| `{form_shows_instructions}` | `t` or `b`, where instructions go. Also `{form_shows_instructions_on_top}` and `{form_shows_instructions_on_bottom}`. |
+| `{form_stores_submissions}`, `{form_stores_submission_data}` | Whether submissions, and their answers, are saved |
+| `{form_shows_instructions}` | Where instructions go: `t` for above or `b` for below. There's also `{form_shows_instructions_on_top}` and `{form_shows_instructions_on_bottom}`. |
 | `{statuses}…{/statuses}` | The form's statuses, with `{status_id}`, `{status_name}`, `{status_handle}` and `{status_color}` |
 
 ## Fields
 
 ### The `{fields}` loop
 
-Loops over every field that renders in the layout, in builder order (page, then section, then position), limited by `page=`, `only=` and `exclude=`. Inside it:
+Loops through the form's fields in the order they're in the builder. Limit it with `page=`, `only=` and `exclude=`.
 
-| Variable | |
+| Variable | What it is |
 | --- | --- |
-| `{field_template}` | The field rendered in full by the theme: its `_field` shell around its `_control` |
-| `{field_id}`, `{field_handle}`, `{field_name}` | The field's id, handle (also its default `id` and `name`), and label text |
-| `{field_type}`, `{field_group}` | The fieldtype's handle (`email`) and its group's (`inputs`) |
-| `{field_label}` | A complete `<label>` bound to the input |
+| `{field_template}` | The whole field, drawn by the theme |
+| `{field_id}`, `{field_handle}`, `{field_name}` | The field's id, handle and label text |
+| `{field_input_name}` | The input's name: the handle, or `qty[2]` in a row of a repeating section. Add `[]` if the field takes several answers. |
+| `{field_type}`, `{field_group}` | The fieldtype's handle, such as `email`, and its group's, such as `inputs` |
+| `{field_label}` | A complete `<label>` for the input |
 | `{field_instructions}` | The instructions as plain text |
-| `{field_instructions_top}`, `{field_instructions_bottom}` | The instructions element, filled only in the position the form uses |
-| `{field_attributes}` | Every attribute for the input. Takes `:bag`. |
-| `{field_attribute:NAME}` | One input attribute's value |
-| `{field_wrapper_attributes}` | Attributes for the field's outer element, including `data-formidable-*` hooks for columns, pages and conditions. Takes `:bag`. |
-| `{field_wrapper_attribute:NAME}` | One wrapper attribute's value |
-| `{label_attributes}`, `{instructions_attributes}`, `{error_attributes}`, `{options_wrapper_attributes}` | The other field-level regions |
-| `{field_value}` | The value to show: what was submitted, else the stored submission's, else the default |
-| `{field_submitted_value}` | Only what this visitor sent, so "left blank" can be told from "not asked yet" |
-| `{field_content}` | The content of an HTML field, and the markup of special fieldtypes |
-| `{field_required_mark}` | `<span class="formidable-required-mark" aria-hidden="true">*</span>` when the field is required, else nothing. `{field_label}` already ends with it |
-| `{field_files}…{/field_files}` | A File field's stored files when `submission_handle=` (or a resumed draft) fills the form: `{file_id}`, `{file_name}`, `{file_url}`, `{file_is_image}`. With `{field_files_count}`, `{field_files_note}` (what the boxes do), and `{field_files_keep}`, the name for each file's keep box (`value="{file_id}"`, after one empty hidden input of the same name) |
-| `{field_columns}` | The field's width in your grid. See `template_columns=`. |
-| `{field_page}`, `{field_section}` | The page number and section id the field is in |
-| `{field_error}`, `{field_has_error}` | The validation message, and whether there is one |
-| `{field_is_required}`, `{field_is_hidden}` | Conditionals |
-| `{field_has_conditions_show}`, `{field_conditions_show}`, `{field_conditions_mode}` | Whether the field has show/hide rules, the rules as JSON, and `show` or `hide` |
-| `{field_has_conditions_require}`, `{field_conditions_require}` | The same, for require-if rules |
-| `{field_repeats}`, `{repeat_markup}` | Whether this item is a [repeating section](/docs/formidable/building-forms/repeating-sections#in-your-own-markup), and the whole section's markup, with its rows and buttons. The section's other fields are not listed again. |
+| `{field_instructions_top}`, `{field_instructions_bottom}` | The instructions with their HTML. Only the one for the form's setting has anything in it. |
+| `{field_attributes}` | All of the input's attributes. Works with `:bag`. |
+| `{field_attribute:NAME}` | One of the input's attributes |
+| `{field_wrapper_attributes}` | Attributes for the element around the field, including the `data-formidable-*` ones the script needs. Works with `:bag`. |
+| `{field_wrapper_attribute:NAME}` | One of the wrapper's attributes |
+| `{label_attributes}`, `{instructions_attributes}`, `{error_attributes}`, `{options_wrapper_attributes}` | Attributes for the other regions |
+| `{field_value}` | The value to show: what the visitor just sent, or the saved answer, or the default |
+| `{field_submitted_value}` | Only what the visitor just sent |
+| `{field_content}` | An HTML field's content, or the HTML of a special fieldtype |
+| `{field_required_mark}` | `<span class="formidable-required-mark" aria-hidden="true">*</span>` if the field is required. `{field_label}` already includes it. |
+| `{field_files}…{/field_files}` | The files already saved for a File field, when editing a submission or draft. Has `{file_id}`, `{file_name}`, `{file_url}` and `{file_is_image}`. |
+| `{field_files_count}`, `{field_files_note}` | How many files there are, and a note explaining the boxes |
+| `{field_files_keep}` | The name for each file's "keep" box. Give the box `value="{file_id}"`, and put an empty hidden input with the same name before them. |
+| `{field_columns}` | The field's width on your grid. See `template_columns=`. |
+| `{field_page}`, `{field_section}` | The field's page number and section id |
+| `{field_error}`, `{field_has_error}` | The error message, and whether there is one |
+| `{field_is_required}`, `{field_is_hidden}` | Whether it's required or hidden |
+| `{field_has_conditions_show}`, `{field_conditions_show}`, `{field_conditions_mode}` | Whether it has show or hide rules, the rules as JSON, and `show` or `hide` |
+| `{field_has_conditions_require}`, `{field_conditions_require}` | The same, for "require if" rules |
+| `{field_repeats}`, `{repeat_markup}` | Whether this is a [repeating section](/docs/formidable/building-forms/repeating-sections#in-your-own-markup), and the whole section's HTML. The section's fields aren't listed separately. |
 
 ### `{field_options}`
 
-Inside `{fields}`, loops over a field's resolved choices, whatever their source. It is empty for a field without choices.
+Inside `{fields}`, loops through a field's choices. It's empty for fields without any.
 
-| Variable | |
+| Variable | What it is |
 | --- | --- |
 | `{value}`, `{label}` | The choice's value and label |
-| `{selected}` | Whether it is currently chosen |
+| `{selected}` | Whether it's chosen |
 | `{option_id}`, `{option_index}` | An id for the choice's input, and its position |
-| `{option_attributes}`, `{option_label_attributes}` | The `option` and `option_label` regions |
+| `{option_attributes}`, `{option_label_attributes}` | Attributes for the choice and its label |
 
 ```ee title="A select"
 <select {field_attributes}>
@@ -389,7 +387,7 @@ Inside `{fields}`, loops over a field's resolved choices, whatever their source.
 
 ### Named fields
 
-Every variable in the loop is also available outside it, by handle: drop the leading `field_` and put `field:HANDLE:` in front.
+You can also use these variables outside the loop. Remove `field_` from the start and add `field:HANDLE:`.
 
 | In the loop | By name |
 | --- | --- |
@@ -398,11 +396,11 @@ Every variable in the loop is also available outside it, by handle: drop the lea
 | `{label_attributes}` | `{field:email_address:label_attributes}` |
 | `{field_options}…{/field_options}` | `{field:email_address:options}…{/field:email_address:options}` |
 
-A field placed by name is not rendered again inside `{form_meta}`, so an invisible field placed by hand posts once.
+If you place an invisible field yourself, `{form_meta}` doesn't add it again.
 
 ## Pages and sections in your own markup
 
-`{form_fields}` renders each page through the theme's `_page` part and each section through `_section`. To write that structure yourself, loop `{form_layout}`: the pages this render shows, which is all of them, or the one `page=` names.
+To write the HTML for pages and sections yourself, use `{form_layout}`. It loops through all the pages, or just the one in `page=`.
 
 ```ee title="templates/default_site/apply.group/index.html"
 {exp:formidable:form form_handle="application"}
@@ -427,48 +425,48 @@ A field placed by name is not rendered again inside `{form_meta}`, so an invisib
 {/exp:formidable:form}
 ```
 
-Keep `{page_attributes}`, `{section_attributes}` and `{page_nav}`: they carry the `data-formidable-page`, `data-formidable-section` and navigation hooks the stepper uses.
+Keep `{page_attributes}`, `{section_attributes}` and `{page_nav}`, because the page buttons won't work without them.
 
-| Page variable | |
+| Page variable | What it is |
 | --- | --- |
-| `{page_number}`, `{page_id}` | Position (from 1) and stable id |
+| `{page_number}`, `{page_id}` | The page's number, starting at 1, and its id |
 | `{page_name}`, `{page_description}` | From the builder |
-| `{page_heading_level}`, `{page_heading_tag}` | `2` and `h2`, unless changed |
-| `{page_attributes}`, `{page_heading_attributes}`, `{page_description_attributes}` | Region attributes |
-| `{page_content}` | The page's sections, rendered |
-| `{page_sections}…{/page_sections}` | One row per section |
-| `{page_nav}` | The page's Back, Next and Submit buttons, rendered |
-| `{page_is_first}`, `{page_is_last}`, `{page_is_current}` | Where the page sits |
+| `{page_heading_level}`, `{page_heading_tag}` | `2` and `h2`, unless you change them |
+| `{page_attributes}`, `{page_heading_attributes}`, `{page_description_attributes}` | Attributes for each region |
+| `{page_content}` | The page's sections, already drawn |
+| `{page_sections}…{/page_sections}` | Loops through the sections |
+| `{page_nav}` | The Back, Next and Submit buttons |
+| `{page_is_first}`, `{page_is_last}`, `{page_is_current}` | Which page this is |
 | `{page_state}` | `complete`, `current` or `upcoming` |
-| `{page_has_back}`, `{page_has_next}`, `{page_has_save}` | Which buttons the page renders. Save is there only with [save and resume](/docs/formidable/submissions/save-and-resume) on. |
-| `{page_previous_label}`, `{page_next_label}`, `{page_save_label}`, `{page_submit_label}` | Their text, defaults filled in |
-| `{page_nav_attributes}`, `{page_back_attributes}`, `{page_next_attributes}`, `{page_save_attributes}`, `{page_submit_attributes}` | Region attributes |
+| `{page_has_back}`, `{page_has_next}`, `{page_has_save}` | Which buttons the page has. Save needs [save and resume](/docs/formidable/submissions/save-and-resume). |
+| `{page_previous_label}`, `{page_next_label}`, `{page_save_label}`, `{page_submit_label}` | The text on the buttons |
+| `{page_nav_attributes}`, `{page_back_attributes}`, `{page_next_attributes}`, `{page_save_attributes}`, `{page_submit_attributes}` | Attributes for each region |
 
-| Section variable | |
+| Section variable | What it is |
 | --- | --- |
 | `{section_id}`, `{section_name}`, `{section_description}` | From the builder |
-| `{section_heading_level}`, `{section_heading_tag}` | `3` and `h3`, unless changed |
-| `{section_attributes}`, `{section_heading_attributes}`, `{section_description_attributes}` | Region attributes |
-| `{section_content}` | Each field's `{field_template}` |
-| `{section_fields}…{/section_fields}` | One row per field, with every field variable |
-| `{section_repeats}` | Whether it is a [repeating section](/docs/formidable/building-forms/repeating-sections). Its `{section_content}` is then its rows, through the theme's `repeat` part. |
+| `{section_heading_level}`, `{section_heading_tag}` | `3` and `h3`, unless you change them |
+| `{section_attributes}`, `{section_heading_attributes}`, `{section_description_attributes}` | Attributes for each region |
+| `{section_content}` | The section's fields, already drawn |
+| `{section_fields}…{/section_fields}` | Loops through the fields, with all the field variables |
+| `{section_repeats}` | Whether it's a [repeating section](/docs/formidable/building-forms/repeating-sections). If so, `{section_content}` has its rows. |
 
-`{form_pages}` has the same rows for **every** page, for a step indicator. Mark each step with `data-formidable-page-step="{page_number}"`, and the script keeps `aria-current="step"` and `data-formidable-page-state` up to date as the visitor moves. See [Multi-page forms](/docs/formidable/building-forms/multi-page-forms#a-custom-step-indicator).
+`{form_pages}` always loops through **every** page. Use it for a step indicator, and add `data-formidable-page-step="{page_number}"` to each step. See [Multi-page forms](/docs/formidable/building-forms/multi-page-forms#a-custom-step-indicator).
 
 ## Errors
 
-After a failed submission:
+You can use these after a submission with errors:
 
-| Variable | |
+| Variable | What it is |
 | --- | --- |
-| `{form_has_errors}` | Whether the last submission failed validation |
-| `{form_error_count}` | How many fields failed |
-| `{form_errors}…{/form_errors}` | One row per error: `{error_name}` (the field's label), `{error_handle}`, `{error_message}`, `{error_item_attributes}` |
-| `{error:HANDLE}` | One field's message, such as `{error:email_address}`. Empty when that field has no error. |
-| `{value:HANDLE}` | One field's submitted value. Empty until a submission fails. |
-| `{error_wrapper_attributes}`, `{error_heading_attributes}`, `{error_list_attributes}` | The summary's regions |
+| `{form_has_errors}` | Whether there are errors |
+| `{form_error_count}` | How many fields have one |
+| `{form_errors}…{/form_errors}` | Loops through them, with `{error_name}` (the field's label), `{error_handle}`, `{error_message}` and `{error_item_attributes}` |
+| `{error:HANDLE}` | One field's message, such as `{error:email_address}`. Blank if there isn't one. |
+| `{value:HANDLE}` | What the visitor entered in a field. Blank unless there was an error. |
+| `{error_wrapper_attributes}`, `{error_heading_attributes}`, `{error_list_attributes}` | Attributes for the error list |
 
-In a conditional, quote `{error:HANDLE}` and `{value:HANDLE}`, as in `{if "{error:email_address}" != ""}`. Unquoted, `{if error:email_address}` is always false, because ExpressionEngine reads the part after the colon as a modifier.
+Put quotes around `{error:HANDLE}` and `{value:HANDLE}` in conditionals, such as `{if "{error:email_address}" != ""}`. Without them, ExpressionEngine treats the condition as false.
 
 ```ee title="An error summary written by hand"
 {if form_has_errors}
@@ -485,20 +483,20 @@ In a conditional, quote `{error:HANDLE}` and `{value:HANDLE}`, as in `{if "{erro
 
 ## After a successful submission
 
-A form shows its success state once, on the next page load after a successful submission. That page doesn't have to be the form's own: any page with a tag for the same form (this one or [`{exp:formidable:capture}`](/docs/formidable/reference/tags/capture)) sees it. A `return=` page without one, such as a separate thank-you template, doesn't.
+The success message shows once, on the next page with a tag for the same form. That can be this tag or [`{exp:formidable:capture}`](/docs/formidable/reference/tags/capture). If your `return=` page has neither, write your own message there.
 
-| Variable | |
+| Variable | What it is |
 | --- | --- |
-| `{form_success}` | Whether the previous request succeeded |
-| `{form_success_message}` | The message: see `success_message=` |
-| `{submission_id}`, `{submission_handle}` | The stored submission, if the form stores submissions |
-| `{submission:HANDLE}` | One answer, only with `success_values="yes"` |
-| `{success_wrapper_attributes}`, `{success_message_attributes}` | The notice's regions |
-| `{form_draft_saved}`, `{form_resume_url}` | Whether the previous request saved a draft instead, and the link back to it. See [Save and resume](/docs/formidable/submissions/save-and-resume). |
+| `{form_success}` | Whether the form was just submitted |
+| `{form_success_message}` | The message. See `success_message=`. |
+| `{submission_id}`, `{submission_handle}` | The saved submission, if the form stores them |
+| `{submission:HANDLE}` | One answer. Needs `success_values="yes"`. |
+| `{success_wrapper_attributes}`, `{success_message_attributes}` | Attributes for the message |
+| `{form_draft_saved}`, `{form_resume_url}` | Whether a draft was just saved, and the link to it. See [Save and resume](/docs/formidable/submissions/save-and-resume). |
 
 ## Closed forms
 
-A form past its closing date or submission limit, or a members-only form shown to a guest, renders its message instead of its fields. To place the message inside your own markup, mention `form_closed` in the tag body:
+A form shows a message instead of its fields before it opens, after it closes, when it's full, or when it's for members only and the visitor is a guest. To place the message yourself, use `form_closed`:
 
 ```ee title="templates/default_site/contact.group/index.html"
 {exp:formidable:form form_handle="contact_us"}
@@ -508,15 +506,18 @@ A form past its closing date or submission limit, or a members-only form shown t
 {/exp:formidable:form}
 ```
 
-| Variable | |
+| Variable | What it is |
 | --- | --- |
-| `{form_closed}` | True when the form is closed |
-| `{form_closed_reason}` | `date`, `maximum` or `members` |
-| `{form_closed_message}` | The message for that reason |
+| `{form_closed}` | Whether the form is closed |
+| `{form_closed_reason}` | `not_open`, `date`, `maximum`, `members` or `sealed`. The last one means the submission has [sealed answers](/docs/formidable/submissions/sealed-forms) and can't be edited. |
+| `{form_closed_message}` | The message |
+| `{form_not_yet_open}` | Whether it's closed because it hasn't opened yet |
+| `{form_opens_at}` | When it opens, in the site's time zone. You can add `format=`, such as `{form_opens_at format="%l %j %F at %g:%i%a"}`. |
+| `{form_opens_in}` | How many seconds until it opens |
 
 ## The `:bag` modifier
 
-Any attribute variable can be narrowed or added to where it is used. `only=` and `except=` take pipe-separated attribute names. Any other parameter is layered on as an attribute, with `class` appending:
+Add `:bag` to an attribute variable to change what it outputs. `only=` and `except=` take attribute names separated by `|`. Anything else is added as an attribute, and classes are added to the existing ones.
 
 ```ee title="templates/default_site/contact.group/index.html"
 <form {form_attributes:bag except="id|class"}>
@@ -526,4 +527,4 @@ Any attribute variable can be narrowed or added to where it is used. `only=` and
 
 ## `{if no_results}`
 
-Rendered when no form matches, or the form has no fields, and `debug=` is off.
+Shown if the form can't be found or has no fields, and `debug=` is off.

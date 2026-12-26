@@ -1,6 +1,6 @@
 ---
 title: Dashboard
-description: Formidable's front page in the control panel -- your forms, the latest submissions, a fourteen-day chart, workflow health and what needs attention.
+description: See your forms, recent submissions, workflow results and anything that needs fixing.
 keywords:
   - formidable
   - dashboard
@@ -11,9 +11,7 @@ keywords:
 
 ## Introduction
 
-The dashboard is Formidable's front page in the control panel. It answers the questions you open Formidable with: what came in, what needs a look, and where to go next.
-
-It opens for anyone with any of Formidable's [permissions](./permissions.md), and each part of it appears only for those who may open the screen it summarises.
+The dashboard is the first screen in Formidable. What you see depends on your [permissions](./permissions.md).
 
 <Screenshot
   img={require('@site/static/img/screenshots/formidable/dashboard.png')}
@@ -24,51 +22,47 @@ It opens for anyone with any of Formidable's [permissions](./permissions.md), an
 
 ## At a glance
 
-Across the top: how many forms you have, how many submissions they've collected, how many arrived in the last seven days (with the change on the week before), and how many save-and-resume drafts are still in progress. The submission figures need **View submissions**.
+The top row shows how many forms you have, how many submissions in total and in the last seven days, and how many drafts are unfinished. You need **View submissions** for the submission figures.
 
 ## Submissions, last 14 days
 
-A bar for each day, counted on your site's own midnights. Hover a bar for its date and count. The chart follows the form filter below, so you can see one form's activity on its own.
+A chart of submissions per day in the site's time zone. Hover over a bar for the date and number.
 
 ## Latest submissions
 
-The eight newest submissions, with their status, form and when they arrived. Drafts aren't shown until they're sent. Click one to open it.
+The eight newest submissions, with their status, form and time. Click one to open it. Drafts aren't included.
 
-Choose a form from **Show submissions of** to narrow the list and the chart to that form, then follow **All submissions to…** for its full listing.
-
-Both need **View submissions**.
+Choose a form from **Show submissions of** to see only its submissions in the list and the chart. **All submissions to…** opens its full list. You need **View submissions** for this.
 
 ## Forms
 
-The six forms submitted to most recently, each with its total submissions, this week's count and when it last received one. **Edit** opens the builder (with **Manage forms**) and **Submissions** opens its listing (with **View submissions**). **New form** and **All forms** sit at the top.
-
-With **Manage forms** and no forms yet, this becomes a card that helps you build your first.
+The six forms that were submitted most recently, with their totals, this week's count and the latest submission. **Edit** opens the builder and **Submissions** opens the list. If you don't have any forms yet, you'll see a card to help you build one.
 
 ## Needs attention
 
-Appears only when something does, for members with **Manage forms**:
+If you have **Manage forms**, this lists:
 
-- **A captured form whose template markup has changed** since it was captured. Open the form to see what changed. See [Capturing forms](/docs/formidable/displaying-forms/capturing-forms).
-- **A form whose computed answers are out of date**, because a calculation changed after submissions were stored. The link opens its **Recalculate** page, which needs **Manage submissions**. See [Computed fields](/docs/formidable/building-forms/computed-fields#when-the-calculation-changes).
+- captured forms whose HTML has changed. Open the form to see what's different. See [Capturing forms](/docs/formidable/displaying-forms/capturing-forms);
+- forms whose Computed answers are out of date. The link opens the **Recalculate** page, which needs **Manage submissions**. See [Computed fields](/docs/formidable/building-forms/computed-fields#when-the-calculation-changes).
 
 ## Set-up needs attention
 
-For members with **Manage registry**, any [health check](./configuration.md#health-checks) that isn't passing appears here, such as a missing table, an unregistered fieldtype or a queue worker that has stopped. Each links to **Configuration**, where the check says how to fix it.
+If you have **Manage registry**, this lists any [health checks](./configuration.md#health-checks) that found a problem. Each one links to **Configuration**, which explains how to fix it.
 
 ## Workflows, last 7 days
 
-For members with **View workflow log**: how many runs succeeded, failed or had nothing to do, what's waiting in the [workflow queue](/docs/formidable/automation/workflow-log#the-workflow-queue) when it's on, and the three latest failures, each linking to its run in the log.
+If you have **View workflow log**, this shows how many runs succeeded, failed or had nothing to do, how many are waiting in the [queue](/docs/formidable/automation/workflow-log#the-workflow-queue), and the three latest failures.
 
 ## Documentation
 
-Links into these docs for the things people most often look up. The address comes from the `FORMIDABLE_DOCS_URL` constant in the add-on's `addon.setup.php`.
+Links to these docs. The address comes from `FORMIDABLE_DOCS_URL` in the add-on's `addon.setup.php`.
 
 ## Support
 
-The green card under **Documentation** is where to go when something's wrong or missing: report a bug or request a feature (new fieldtypes included) on the [issue tracker](https://github.com/nerdgency/ee-addon-issues), browse what's already been reported, or email a security vulnerability privately. See [Getting help](/docs/formidable/getting-started/support).
+Links for reporting a bug, asking for a feature and reporting a security problem. See [Getting help](/docs/formidable/getting-started/support).
 
 ## Guided tours
 
-The dashboard, a form's builder, its **Workflows** tab, its submissions, **Blueprints**, **Utilities**, the **Registry**, **Themes** and each theme's page have a short guided tour. It points at one part of the screen at a time and says what it's for. Each tour starts by itself the first time you open its screen, once, and on any browser. The dashboard's waits until the [setup wizard](./configuration.md#the-setup-wizard) is finished or set aside.
+Several screens have a short tour that points out what each part does. Each one starts by itself the first time you open the screen. The dashboard's waits until you've finished or skipped the [setup wizard](./configuration.md#the-setup-wizard).
 
-**Take the tour**, below the page's panels, runs it again whenever you like, with **Docs for this page** beside it. Step through with **Next** and **Back** or the arrow keys, and close it with Esc or **Skip the tour**. A step about something you can't see, such as a card your permissions don't open, is skipped.
+To see a tour again, choose **Take the tour** at the bottom of the page. **Docs for this page** is beside it. Use **Next** and **Back** or the arrow keys, and press Esc to close it.
