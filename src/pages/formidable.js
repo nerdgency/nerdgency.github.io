@@ -70,7 +70,7 @@ export default function Formidable() {
           <p className={styles.reqs}>
             <span>ExpressionEngine 7.5+</span>
             <span>PHP 8.2+</span>
-            <span>Version 1.1</span>
+            <span>Version 1.2</span>
           </p>
           <p className={styles.store}>
             Sold and downloaded through the <a href={store.formidable.url}>ExpressionEngine add-on store</a>.
@@ -101,13 +101,13 @@ export default function Formidable() {
             "Add another" rows for dependants or line items, with sums and counts across them.
           </Feature>
           <Feature icon={icons.reports} title="Submissions to work with" to="/docs/formidable/submissions/managing-submissions">
-            Filters, saved views, statuses, encryption at rest, and exports to CSV, JSON, XML or text.
+            Filters, saved views, statuses, a report for every form, and exports to CSV, JSON, XML or text.
           </Feature>
           <Feature icon={icons.save} title="Save and resume" to="/docs/formidable/submissions/save-and-resume">
             Long forms saved part-way, finished on any device, with a reminder for anyone who wanders off.
           </Feature>
           <Feature icon={icons.security} title="Secure by default" to="/docs/formidable/submissions/spam-and-security">
-            Signed form data, CSRF, honeypots and rate limits on day one. Turnstile and hCaptcha when you want them.
+            Spam protection from the start, plus Turnstile and hCaptcha. Encrypt answers and uploads, or seal answers so only you can read them.
           </Feature>
         </FeatureGrid>
       </Section>
@@ -140,7 +140,7 @@ export default function Formidable() {
         tone="ink"
         eyebrow="After the submit"
         title="Workflows that tell you what happened."
-        lede="Send email, call a signed webhook or push to your CRM, each with its own conditions. Every run is logged with what it sent and what came back, and one click runs it again.">
+        lede="Send email, call a signed webhook or push to your CRM, each with its own conditions. Preview each one before it goes out. Every run is logged with what it sent and what came back, and one click runs it again.">
         <div className={styles.workflows}>
           <ul className={styles.providers}>
             {providers.map((name) => (
@@ -170,7 +170,7 @@ export default function Formidable() {
       <Section
         eyebrow="For developers"
         title="Headless when you need it. Extensible always."
-        lede="A JSON API with the same validation as a posted form, eighteen extension hooks, your own fieldtypes and providers, and every command runnable from cron or the control panel.">
+        lede="A JSON API with the same validation as a posted form, 20 extension hooks, your own fieldtypes and providers, and every command runnable from cron or the control panel.">
         <div className={styles.dev}>
           <CodeWindow title="ext.my_addon.php" language="php">{`public function formidable_workflow_email(array $message, $workflow): array
 {
@@ -189,7 +189,7 @@ export default function Formidable() {
               Teach workflows a new service in one PHP class.
             </Feature>
             <Feature icon={icons.queue} title="Commands and queues" to="/docs/formidable/reference/command-line">
-              Background workflows with retries, and a dozen commands.
+              Background workflows with retries, and 22 commands.
             </Feature>
           </FeatureGrid>
         </div>
@@ -209,8 +209,8 @@ export default function Formidable() {
             <Link className="button button--secondary button--lg" to="/docs/formidable/getting-started/your-first-form">
               Build your first form
             </Link>
-            <Link className="button button--secondary button--lg" to="/blog/introducing-formidable-1-0">
-              Read the announcement
+            <Link className="button button--secondary button--lg" to="/blog/formidable-1-2">
+              See what's new in 1.2
             </Link>
           </div>
         </div>

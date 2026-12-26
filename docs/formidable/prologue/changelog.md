@@ -70,6 +70,7 @@ To update, replace the two Formidable folders and choose **Update** on the **Add
 - A calculation with a mistake in it couldn't be saved, with no explanation. You now see what's wrong.
 - Conditions that depended on a Name or Address field didn't work until the form was sent.
 - Editing a form with a saved upload showed `{field_files}` on the page.
+- The [JSON API](/docs/formidable/headless/json-api)'s message when a caller isn't allowed to do something was garbled. It now reads, for example, "This caller may not read submissions." The `forbidden` code hasn't changed.
 
 ### For developers and theme authors
 
