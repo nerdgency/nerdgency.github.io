@@ -16,15 +16,15 @@ Every release and every change a site might notice, newest first. Formidable fol
 - **Minor releases** (1.x.0) add things without breaking anything.
 - **Nothing breaking** ships before 2.0.0, so any 1.x update is a matter of copying the files and running ExpressionEngine's update. See the [upgrade guide](./upgrade-guide.md).
 
-## Next release
+## 1.2.2 — 28 December 2026
 
-This release makes forms and the control panel faster, and fixes the built-in workflow queue.
+This release makes forms and the control panel faster. It also fixes workflow emails, submission filters and the built-in workflow queue.
 
-To update, replace the two Formidable folders and choose **Update** on the **Add-Ons** screen. The update adds two database indexes. You don't need to change your templates.
+To update, replace the two Formidable folders and choose **Update** on the **Add-Ons** screen. The update adds two database indexes. You don't need to change your templates. The [upgrade guide](./upgrade-guide.md#from-121-to-122) lists what to check afterwards.
 
 **If you turned on [Formidable's own queue](/docs/formidable/automation/workflow-log#the-workflow-queue), read this first.** The worker has never been able to run, so workflows may have been waiting for a long time. Once you update, the next run of `formidable:workflows:work` sends them. Look for **Queued** runs in the workflow log before you update.
 
-### Fixed {#fixed-next}
+### Fixed {#fixed-in-122}
 
 - **The built-in workflow queue.** With `formidable_workflow_queue` on, workflows were queued but never sent, because the worker stopped with an error. This has been broken since 1.0.0. Sites using BoldMinded's Queue, or no queue, weren't affected.
 - **Editing an international phone number.** A submission's edit screen now shows the country list, as the form does. It used to show one plain box.
@@ -52,7 +52,7 @@ To update, replace the two Formidable folders and choose **Update** on the **Add
 - Deleting a fieldtype asked for confirmation without saying which one.
 - The list, rule and attribute editors were all titled "Fieldtype".
 
-### Performance {#performance-next}
+### Performance {#performance-in-122}
 
 - Forms, submissions, reports, the dashboard and the workflow editor run far fewer queries. In our tests a 42-field form took about 40% less time.
 - On sites with a lot of submissions, opening one and opening the dashboard are much faster.
