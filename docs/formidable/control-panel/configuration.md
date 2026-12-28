@@ -44,6 +44,7 @@ At the top of the page, Formidable checks its setup and tells you how to fix any
 | **Workflow failures** | No workflow has failed in the last day. | Check the workflow log. |
 | **Spam checks** | Every Turnstile or hCaptcha field has a working connection. Without one, the form refuses every submission. | Go to **Connections**. |
 | **Connections** | Each connection passed its last test, within the last week. | **Utilities › Test connections**, or run `php eecli.php formidable:connections:test` every day from cron. |
+| **Older connections** | No connection uses an API its service is retiring. | Open the connection and change its **API Version**, then send the form once to check. See [HubSpot](/docs/formidable/automation/connections#hubspot). |
 | **Secure connection** | The site uses `https://`. Local addresses such as `.test` are ignored. | **Settings › URL and Path Settings**. |
 | **Spam protection** | Every form guests can use has a honeypot or CAPTCHA, and the limit on repeat submissions is on. | The **Forms** screen, or **Configuration › Spam**. |
 | **Sensitive answers** | No unencrypted field has a name that suggests something private, such as a passport number, date of birth or medical detail. It only looks at the name, so it can miss some or get it wrong. | Turn on **Encrypt Stored Value** on the field's **Advanced** tab. |

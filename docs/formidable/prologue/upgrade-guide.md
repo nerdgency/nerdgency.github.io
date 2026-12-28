@@ -26,6 +26,13 @@ You can also add new fieldtypes on their own, from the command line or [Utilitie
 php system/ee/eecli.php formidable:sync-fieldtypes
 ```
 
+## From 1.2 to 1.3
+
+You don't need to change your templates. After updating, check this:
+
+- **HubSpot connections.** They keep using HubSpot's v3 API, which HubSpot stops supporting in September 2027. A health check reminds you. See [how to move them to the new API](/docs/formidable/automation/connections#hubspot).
+- **Workflows that run after a submission action.** Conditions on the submission's status, such as "status is Approved", didn't work after an action like Approve. They do now, so those workflows will start running.
+
 ## From 1.2.1 to 1.2.2
 
 You don't need to change your templates.

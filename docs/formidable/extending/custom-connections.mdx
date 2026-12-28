@@ -77,6 +77,8 @@ class ExampleCrm extends Connection implements PushProviderInterface, TestablePr
 `api.example-crm.test` is only an example. Use your service's real address.
 
 - **Settings** marked `secret` are encrypted. Read a setting with `$connection->getSetting('key')`, or with `requireSetting()` to show an error if it's blank.
+- **A `select` setting** can have `default`, what a new connection starts with, and `unset`, what to show for a connection saved before you added the setting. Use both when you add a setting that changes how existing connections behave.
+- **`isOutdated($connection)`** can return `true` for a connection that uses something the service is retiring. The health check then lists it.
 - **`$payload`** has the answers chosen in the workflow. The keys are `email`, `name`, `first_name`, `last_name`, `phone`, `company`, or the service's own field names.
 - **`requestJson()`** sends and reads JSON, and waits up to 8 seconds. If the request fails or the status is 400 or higher, it throws an exception. The run then shows as **Failed** in the workflow log, with the service's error message if there is one.
 - **The workflow log** shows what was sent and the response, using `lastExchange()`. Headers aren't saved, because they contain your keys.

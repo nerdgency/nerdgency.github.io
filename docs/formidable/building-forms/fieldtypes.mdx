@@ -26,9 +26,20 @@ To add a whole form to an entry, use the [Formidable Form](/docs/formidable/disp
 
 One line of text. **Maximum Length** sets the most characters allowed.
 
+| Setting (**Text** tab) | What it does |
+| --- | --- |
+| **Character Counter** | Shows how much of the Maximum Length has been used, such as "23 of 100 characters". You need to set a Maximum Length first. |
+| **Format** | Only accepts a Canadian postal code, a US ZIP code, a UK postcode or your own pattern. |
+| **Pattern** | Your own [regular expression](https://www.regular-expressions.info/quickstart.html), such as `[A-Z]{2}-[0-9]{4}` for `AB-1234`. The whole answer has to match it. |
+| **Message When It Doesn't Fit** | What the visitor sees if their answer is refused. Postal codes have a message already. With your own pattern, say what you expect. |
+
+People can type a postal code any way they like. Formidable tidies it before saving, so `m5v3l9` becomes `M5V 3L9`. It checks that the code looks right, not that the address exists.
+
+The counter needs `formidable.js`, which the form tag adds for you. To style it, use the classes `formidable-counter` and, when there's no room left, `formidable-counter--full`.
+
 ### Textarea {#textarea}
 
-Several lines of text.
+Several lines of text. It can have a **Character Counter**, as [Text](#text) does.
 
 ### Email {#email}
 

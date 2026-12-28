@@ -26,8 +26,16 @@ These are included:
 | **Feedback Survey** | An overall rating, an agree-or-disagree grid, a 0–10 "would you recommend us" scale and suggestions |
 | **Job Application** | Three pages: the applicant, the role with a CV upload, and past employers as "Add another" rows, with statuses and buttons from Shortlist to Hire or Reject |
 | **Volunteer Sign-up** | Contact details, availability, interests and experience |
+| **Time-off Request** | First and last day off, the kind of leave and a note. Approve and Decline buttons email the person your answer. |
+| **Waiver** | An emergency contact, your terms, an "I agree" box and a signature. You can [print](/docs/formidable/submissions/managing-submissions#print) the signed copy. |
+| **Workshop Choices** | A top three, in order. The form's [report](/docs/formidable/submissions/managing-submissions#reports) shows which are wanted most. |
+| **Expense Claim** | A row for each expense, a total that adds itself up, and receipts, with buttons for Approve, Mark as paid and Send back |
+| **Accessibility Feedback** | What got in someone's way and how they'd like a reply. Only the first question is required. |
+| **Privacy Request** | Someone asks to see, correct or delete their information. Their name and the details are encrypted. |
 
-Emails to your team are switched off until you choose who gets them. Copies to the visitor work straight away.
+Emails to your team are switched off until you choose who gets them. Emails to the visitor work straight away.
+
+Two need something from you first. The Waiver comes with sample terms, so replace them with your own. The Expense Claim's **Receipts** field needs an upload destination, and its total uses a `$` sign that you can change on the field's **Computation** tab.
 
 You can also save your own forms as blueprints. If you run several sites from one install, they can all use them.
 

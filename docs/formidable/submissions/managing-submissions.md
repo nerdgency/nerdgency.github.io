@@ -53,6 +53,21 @@ The **Workflow runs** tab shows what each workflow did with this submission and 
   captured="ExpressionEngine 7.5.26, demo data"
 />
 
+## Print or save as a PDF {#print}
+
+Choose the printer button at the top of a submission. It opens a page with only the form's name, the date and the answers. Choose **Print or save as PDF** there, then pick a printer, or **Save as PDF** in your browser's print window.
+
+Signatures are printed as drawn, repeating sections as tables and files by name. Passwords are left out. Encrypted answers are hidden unless you have the **View encrypted answers** permission.
+
+You can also give visitors a link to their own copy:
+
+- `{submission_print_url}` in the [form tag](/docs/formidable/reference/tags/form#after-a-successful-submission), after they submit
+- `{print_url}` in the [submissions tag](/docs/formidable/reference/tags/submissions#variables)
+
+:::warning Anyone with the link can read the answers
+The page shows every answer, including encrypted ones and any your template doesn't show. Fields the form hides from visitors are left out, and so is the status. The link stops working after an hour. Only add one to a page that the right person can see.
+:::
+
 ## Export
 
 **Export** downloads every submission that matches the current filter, with the columns you can see.
@@ -97,7 +112,13 @@ A form's **Report** tab covers the last 7 days, 30 days, 12 weeks or 12 months:
 - **Submissions over time** by day, week or month. Point at a bar for its number, or choose **Show as a table**.
 - **By status**, using the status each submission has now.
 - **Workflow runs** that succeeded, failed or were skipped. The [workflow log](/docs/formidable/automation/workflow-log) only keeps 30 days unless you change `formidable_workflow_log_days`, so longer periods may be incomplete. The tab tells you if so.
-- **Rankings** for each [Ranking](/docs/formidable/building-forms/fieldtypes#ranking) field, with each choice's average position, how often it came first and how many people ranked it. This uses the newest 5,000 submissions.
+- **Answers** to each field with choices:
+  - Select, Checkboxes, Radio Buttons and other fields with an **Options** tab show how many people picked each choice, and what share of the answers that is. When people can pick more than one, the shares add up to more than 100%. The 15 most picked are shown if there are more.
+  - Rating and Scale also show the average.
+  - [Matrix](/docs/formidable/building-forms/fieldtypes#matrix) fields show a table with a row for each statement.
+  - [Ranking](/docs/formidable/building-forms/fieldtypes#ranking) fields show each choice's average position, how often it came first and how many people ranked it.
+
+The answers come from the newest 5,000 submissions in the period. Encrypted fields aren't counted.
 
 Drafts, spam and deleted submissions aren't counted as submissions.
 

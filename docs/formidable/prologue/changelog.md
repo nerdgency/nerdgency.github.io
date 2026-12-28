@@ -16,6 +16,30 @@ Every release and every change a site might notice, newest first. Formidable fol
 - **Minor releases** (1.x.0) add things without breaking anything.
 - **Nothing breaking** ships before 2.0.0, so any 1.x update is a matter of copying the files and running ExpressionEngine's update. See the [upgrade guide](./upgrade-guide.md).
 
+## Next release
+
+This release adds printable submissions, answers in each form's report, six blueprints and new options for text fields. It also moves HubSpot to its new API and fixes workflows that run after a submission action.
+
+To update, replace the two Formidable folders and choose **Update** on the **Add-Ons** screen. You don't need to change your templates. The [upgrade guide](./upgrade-guide.md#from-12-to-13) lists what to check afterwards.
+
+### Added
+
+- **Print a submission, or save it as a PDF.** Use the printer button on a submission, or give visitors a link to their own copy with `{submission_print_url}` or `{print_url}`. The link works for an hour. Nothing changes for visitors unless you add one. See [Managing submissions](/docs/formidable/submissions/managing-submissions#print).
+- **Answers in the Report tab.** Each field with choices shows how many people picked each one. Rating and Scale show the average too, and Matrix shows a table. See [Managing submissions](/docs/formidable/submissions/managing-submissions#reports).
+- **Six new blueprints:** Time-off Request, Waiver, Workshop Choices, Expense Claim, Accessibility Feedback and Privacy Request. See [Blueprints](/docs/formidable/building-forms/blueprints).
+- **Formats for Text fields.** Ask for a Canadian postal code, a US ZIP code, a UK postcode or your own pattern. Postal codes are tidied before they're saved, so `m5v3l9` becomes `M5V 3L9`. See [Fieldtypes](/docs/formidable/building-forms/fieldtypes#text).
+- **Character counter** for Text and Textarea fields that have a Maximum Length. It's off unless you turn it on. See [Fieldtypes](/docs/formidable/building-forms/fieldtypes#text).
+- **HubSpot's new API.** New connections use it, and the help text now asks for a Service Key, since HubSpot no longer lets you create the private apps it used to ask for. Connections you already have stay on the old API until you change them. HubSpot stops supporting it in September 2027, and a health check reminds you. See [Connections](/docs/formidable/automation/connections#hubspot).
+- **For developers:** a connection provider can give a setting a `default` for new connections and an `unset` value for older ones, and can say it's outdated with `isOutdated()`. See [Custom connections](/docs/formidable/extending/custom-connections).
+
+### Fixed
+
+- **Workflows after a submission action.** After an action such as Approve moved a submission, workflows couldn't see its new status. `{status}` was blank in emails, and conditions such as "status is Approved" never matched. They work now, so workflows with those conditions will start running.
+- **HubSpot refusals.** If HubSpot refused a contact but answered as if all was well, the workflow log said it succeeded. It now says it failed, and why.
+- **Error messages in repeating sections** now name the field and the row, such as "Date (row 2)", instead of `date[1]`.
+- **Settings on a field's own page.** Settings that only apply to one choice, such as those on a Computed field's **Computation** tab, were all shown until you changed something.
+- **The Report tab's tables** no longer run past the edge on narrower screens.
+
 ## 1.2.2 — 28 December 2026
 
 This release makes forms and the control panel faster. It also fixes workflow emails, submission filters and the built-in workflow queue.
