@@ -110,6 +110,27 @@ $payload = json_decode($body, true);
 // $payload['event'] is always present; the rest depends on "What to send".
 ```
 
+### Names, addresses and date ranges {#webhook-compound}
+
+In `values`, these answers are sent in parts for a new submission, and as one text after an edit. To get the same thing every time, read `compound`:
+
+```json
+{
+  "event": "submission_created",
+  "values": {
+    "name": { "first": "Ada", "last": "Lovelace" }
+  },
+  "compound": {
+    "name": {
+      "text": "Ada Lovelace",
+      "parts": { "first": "Ada", "last": "Lovelace" }
+    }
+  }
+}
+```
+
+It's sent with the answers, if the form has one of these fields. In a repeating section, `text` is a list with one entry per row, and `parts` is `null`. `compound` was added in 1.2.2.
+
 ### Previewing a webhook
 
 The **Preview** tab shows the URL, whether the request is signed, and the exact JSON. Nothing is sent. Choose the answers in the same way as for [an email](#previewing-an-email). Sample answers have no member, so your own details are shown.

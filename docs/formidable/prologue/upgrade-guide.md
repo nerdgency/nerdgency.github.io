@@ -18,7 +18,7 @@ Replace the two Formidable folders, then choose **Update** on the **Add-Ons** sc
 - adds any new fieldtypes. The ones you already have aren't changed;
 - clears the Jump Menu cache, so new commands show up.
 
-If your site uses Cloudflare or another cache, clear `formidable.js` from it after updating. Its address doesn't change, so visitors could keep getting the old one.
+If you're updating to 1.2.1 or earlier and your site uses Cloudflare or another cache, clear `formidable.js` from it afterwards. In later versions the address changes with each release, so there's nothing to clear.
 
 You can also add new fieldtypes on their own, from the command line or [Utilities](/docs/formidable/control-panel/utilities):
 
