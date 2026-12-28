@@ -16,6 +16,47 @@ Every release and every change a site might notice, newest first. Formidable fol
 - **Minor releases** (1.x.0) add things without breaking anything.
 - **Nothing breaking** ships before 2.0.0, so any 1.x update is a matter of copying the files and running ExpressionEngine's update. See the [upgrade guide](./upgrade-guide.md).
 
+## 1.2.2 — 28 December 2026
+
+This release makes forms and the control panel faster. It also fixes workflow emails, submission filters and the built-in workflow queue.
+
+To update, replace the two Formidable folders and choose **Update** on the **Add-Ons** screen. The update adds two database indexes. You don't need to change your templates. The [upgrade guide](./upgrade-guide.md#from-121-to-122) lists what to check afterwards.
+
+**If you turned on [Formidable's own queue](/docs/formidable/automation/workflow-log#the-workflow-queue), read this first.** The worker has never been able to run, so workflows may have been waiting for a long time. Once you update, the next run of `formidable:workflows:work` sends them. Look for **Queued** runs in the workflow log before you update.
+
+### Fixed {#fixed-in-122}
+
+- **The built-in workflow queue.** With `formidable_workflow_queue` on, workflows were queued but never sent, because the worker stopped with an error. This has been broken since 1.0.0. Sites using BoldMinded's Queue, or no queue, weren't affected.
+- **Editing an international phone number.** A submission's edit screen now shows the country list, as the form does. It used to show one plain box.
+- Saving a submission without changing anything could run its "updated" workflows, if it had an answer to a multi-select field or an "Other" answer. Changing only part of a name or address didn't run them, and now does.
+- A few Australian and Kazakh phone numbers changed when a saved draft was opened and sent.
+- **Names, addresses and date ranges in workflow emails.** On a new submission, `{field:name}` printed the parts as code and `{field:name:first}` didn't work. Connections were sent the same. Emails sent after an edit were right.
+- **`{submission_answers}` lists only answers.** It included CAPTCHA responses, HTML blocks, passwords and a second copy of each part of a name. A drawn signature now says "Signed" instead of printing the image as text. To send a password, name the field: `{field:HANDLE}`.
+- **Workflow conditions on names, addresses and date ranges.** On a new submission, "name equals Ada Lovelace" never matched, because the condition checked first and last name separately. It now checks the whole name, as it already did after an edit. If you have a condition that matches only a first or last name with "Equals", change it to "Contains".
+- **Names in webhooks.** `values` has a name in parts on a new submission and as one text after an edit. That can't change without breaking receivers, so the body now also has `compound`, with both, the same every time.
+- **Webhooks that sent no answers.** A webhook with no saved **What to send** setting sent only the event name. That can be one saved before 0.9.1, or made by a blueprint that leaves it out. It now sends the form, submission and answers.
+- **Filtering submissions by an answer on MariaDB.** It stopped with a database error. MySQL wasn't affected.
+- **Filters and unanswered fields.** "Is not", "Does not contain" and "Is none of" now include submissions with no answer. "Less than", "Before" and similar no longer include them. Workflow conditions already worked this way. Saved views that use these filters may show different submissions.
+- **Filtering Checkboxes, Multi Select and repeating sections.** "Equals", "Is any of", numbers and dates now work on these. "Contains" on a field with choices finds that choice only, so "red" no longer finds "redwood".
+- A `%` or `_` in a filter is now that character, not a wildcard. "Between" works with its two values either way round.
+- "Is empty" missed signature fields that weren't signed.
+- Sorting Connections by Provider or Enabled, or the Field Library by Fieldtype, Available To or Linked Fields, stopped with a database error.
+- The Fieldtypes and Fieldtype Groups lists had headings like `registry.name`.
+- Some breadcrumb links went to a page that doesn't exist.
+- A CAPTCHA field left its label on the form when there was nothing to answer.
+- The labels inside Name, Address and Date Range fields repeated the same ID, which could confuse screen readers.
+- A form's Actions tab now looks like its other tabs when it's empty.
+- Using a custom member field or category field as a choice's label or value didn't work: the preview was blank and the form could show no choices.
+- Browsers and CDNs could keep an old `formidable.js` after an update. The address of each script and stylesheet now includes the version.
+- Name, Address and Date Range fields on one form each loaded the same stylesheet.
+- Deleting a fieldtype asked for confirmation without saying which one.
+- The list, rule and attribute editors were all titled "Fieldtype".
+
+### Performance {#performance-in-122}
+
+- Forms, submissions, reports, the dashboard and the workflow editor run far fewer queries. In our tests a 42-field form took about 40% less time.
+- On sites with a lot of submissions, opening one and opening the dashboard are much faster.
+
 ## 1.2.1 — 27 December 2026
 
 This release fixes forms that sometimes refused people at the Turnstile check, and sending forms through the JSON API.

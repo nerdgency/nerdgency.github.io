@@ -18,13 +18,26 @@ Replace the two Formidable folders, then choose **Update** on the **Add-Ons** sc
 - adds any new fieldtypes. The ones you already have aren't changed;
 - clears the Jump Menu cache, so new commands show up.
 
-If your site uses Cloudflare or another cache, clear `formidable.js` from it after updating. Its address doesn't change, so visitors could keep getting the old one.
+If you're updating to 1.2.1 or earlier and your site uses Cloudflare or another cache, clear `formidable.js` from it afterwards. In later versions the address changes with each release, so there's nothing to clear.
 
 You can also add new fieldtypes on their own, from the command line or [Utilities](/docs/formidable/control-panel/utilities):
 
 ```bash
 php system/ee/eecli.php formidable:sync-fieldtypes
 ```
+
+## From 1.2.1 to 1.2.2
+
+You don't need to change your templates.
+
+**Before you update**, if you've turned on [Formidable's own queue](/docs/formidable/automation/workflow-log#the-workflow-queue), look for **Queued** runs in the workflow log. The worker couldn't run before this release, so the next run of `formidable:workflows:work` sends everything that's waiting, however old.
+
+After updating, check these:
+
+- **Conditions on part of a name.** On a new submission, a workflow condition like "name equals Ada" used to match a first name on its own. It now checks the whole name. Change it to "contains".
+- **Webhooks that sent only the event name.** They now send the form, submission and answers. To send less, change **What to send** on the workflow.
+- **Saved views that filter by an answer.** "Is not", "does not contain" and "is none of" now include people who didn't answer. "Contains", on a field with choices, now finds only that choice.
+- **Passwords in emails.** `{submission_answers}` no longer includes them.
 
 ## From 1.1 to 1.2
 
