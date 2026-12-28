@@ -137,7 +137,7 @@ Shows every field except these in the `{fields}` loop. Separate handles with `|`
 </Param>
 
 :::note Fields you leave out are still checked
-If you leave out a required field, the form can't be submitted. Change its rules with `field:HANDLE:rules=`. Hidden, CAPTCHA and Turnstile fields are in `{form_meta}`, so `only=` and `exclude=` don't affect them.
+If you leave out a required field, the form can't be submitted. Change its rules with `field:HANDLE:rules=`. Hidden fields, and Captcha fields that use reCAPTCHA, are in `{form_meta}`, so `only=` and `exclude=` don't affect them. Turnstile and hCaptcha are ordinary fields, so don't leave them out.
 :::
 
 <Param tag="form" name="page" example='page="2"'>

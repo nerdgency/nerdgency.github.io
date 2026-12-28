@@ -78,6 +78,24 @@ Formidable ignores parameters it doesn't recognise. Check the spelling in the [f
 
 [Utilities](/docs/formidable/control-panel/utilities) runs commands in your browser, so a long one can hit your server's time limit. Run it from the command line instead. To recalculate a lot of submissions, you can also use the form's **Recalculate** page.
 
+### Turnstile sometimes refuses a submission
+
+Look in ExpressionEngine's developer log, under **Developer › Logs**. Formidable records why:
+
+| The log says | What it means |
+| --- | --- |
+| `timeout-or-duplicate` | The check had expired, or had been used already. |
+| `invalid-input-secret` | The secret key on the connection is wrong. |
+| `invalid-input-response` | The browser sent something that isn't a valid check. This is often a bot. |
+
+If the visitor sees "This field is required" instead, Turnstile hadn't finished, or was blocked by a browser extension.
+
+Turnstile also writes messages to the browser's console, such as a 401 error. You can ignore those if the widget shows **Success**.
+
+### Visitors see "Too many submissions" after sending one form
+
+Formidable limits how many forms one IP address can send. If your site is behind Cloudflare or another proxy, ExpressionEngine may see the proxy's address instead of each visitor's, so everyone shares one limit. Open the control panel log under **Developer › Logs** and check that it lists your own IP address. If it isn't, set up your proxy in ExpressionEngine, or ask your host to pass on the visitor's address.
+
 ### Uploads arrive empty
 
 A form with a File field needs `enctype="multipart/form-data"`. Without it, files are lost with no error. If you write your own `<form>` element, include `{form_attributes}`, which adds this for you.

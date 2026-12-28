@@ -16,6 +16,21 @@ Every release and every change a site might notice, newest first. Formidable fol
 - **Minor releases** (1.x.0) add things without breaking anything.
 - **Nothing breaking** ships before 2.0.0, so any 1.x update is a matter of copying the files and running ExpressionEngine's update. See the [upgrade guide](./upgrade-guide.md).
 
+## 1.2.1 — 27 December 2026
+
+This release fixes forms that sometimes refused people at the Turnstile check, and sending forms through the JSON API.
+
+To update, replace the two Formidable folders and choose **Update** on the **Add-Ons** screen. If your site uses Cloudflare or another cache, clear `formidable.js` from it. You don't need to change your templates.
+
+### Fixed {#fixed-in-121}
+
+- **Turnstile and hCaptcha on long forms.** With **Save on each page** on, choosing **Next** used up the visitor's check, so the form could be refused when they sent it. One check now covers the saves and one submission.
+- **Turnstile on multi-page forms.** Checks expire after five minutes. If a visitor reaches the Turnstile page later than that, the form now gets a new one.
+- If someone sends a form before Turnstile has finished, the form waits a few seconds for it instead of failing.
+- Clicking Submit twice on a form with a CAPTCHA could show an error even though the form was sent. The second click is now ignored, as it is on other forms.
+- The developer log now says why Turnstile or hCaptcha refused someone.
+- Sending a form through the [JSON API](/docs/formidable/headless/json-api) stopped with an error. This has been broken since 1.0.0.
+
 ## 1.2.0 — 26 December 2026
 
 This release is mostly about looking after the answers people send you. It also adds two fieldtypes, previews for workflows and a report for every form.
