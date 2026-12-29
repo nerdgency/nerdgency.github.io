@@ -259,6 +259,7 @@ const FIELDTYPE_BLURBS = {
   signature: ['✍', 'Signed with a finger or mouse.'],
   attribution: ['⇢', 'Where the visitor came from.'],
   computed: ['ƒx', 'Worked out from other answers.'],
+  reference: ['#', 'A number to quote, given to each submission.'],
 };
 
 export function FieldtypeDirectory() {
