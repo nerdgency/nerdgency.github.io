@@ -17,7 +17,7 @@ To see a form's submissions, open **Submissions** from the **Forms** screen, or 
 - **Filter** submissions with [conditions](/docs/formidable/building-forms/conditions#operators).
 - **Choose columns** from the submission's details and the form's fields.
 - **Save a view** to keep a filter with its columns, page size and sort order. Views are saved per form and per member. You can use one in a template with `view=` on [`{exp:formidable:submissions}`](/docs/formidable/reference/tags/submissions), which applies its filter, page size and sort order.
-- **Tick several** to delete them or run a [submission action](/docs/formidable/submissions/submission-actions#in-bulk).
+- **Tick several** to delete them, [tag them](#tags) or run a [submission action](/docs/formidable/submissions/submission-actions#in-bulk).
 
 The list never shows encrypted answers.
 
@@ -32,7 +32,7 @@ The list never shows encrypted answers.
 
 Open a submission to read its answers, edit them or change its status. The fields are laid out as they are on the form.
 
-Any [submission actions](/docs/formidable/submissions/submission-actions) you can use are at the top. The **Activity** tab lists the ones that have been used.
+Any [submission actions](/docs/formidable/submissions/submission-actions) you can use are at the top. The **Activity** tab lists the ones that have been used, and every edit.
 
 - **Repeating sections** are tables. You can edit, add, remove and move rows.
 - **Files** are cards with a thumbnail for images. You can choose a different file, or mark one to be removed when you save.
@@ -52,6 +52,55 @@ The **Workflow runs** tab shows what each workflow did with this submission and 
   caption="Editing repeating rows on a submission"
   captured="ExpressionEngine 7.5.26, demo data"
 />
+
+## Tags
+
+Tags are your team's own labels, such as *Featured* or *Call back*. Type one under **Tags** on a submission and press Enter or a comma, then save. The box suggests tags the form already uses.
+
+To tag several submissions, tick them in the list and choose **Add tags…** or **Remove tags…** from **With selected**.
+
+Once submissions have tags, you can:
+
+- filter the list by them, and save that as a view;
+- show them as a column, and export them;
+- list tagged submissions in a template with [`tags="featured"`](/docs/formidable/reference/tags/submissions), such as testimonials you've chosen to publish;
+- get them from the [JSON API](/docs/formidable/headless/json-api#reading-submissions).
+
+A submission can have up to 20 tags. The person who sent the form doesn't see them unless your template shows them. You need the **Manage submissions** permission to change them. Added in 1.3.
+
+## What an answer used to be {#history}
+
+If someone changes an answer, **Changed once** appears under it. Open it to see what the answer was, who changed it and when. The **Activity** tab lists every edit, including edits visitors make [on your site](/docs/formidable/submissions/front-end-editing) and computed fields you've recalculated.
+
+<Screenshot
+  img={require('@site/static/img/screenshots/formidable/submission-history.png')}
+  alt="A submission with two tags, a link to the form as it was when sent, and an answer showing what it was before it was changed"
+  caption="Tags, and an answer that’s been changed"
+  captured="ExpressionEngine 7.5.27, demo data"
+/>
+
+- The history is encrypted, and kept as long as the submission is. Deleting the submission or erasing someone's data deletes it.
+- Earlier answers to encrypted fields are hidden unless you have the **View encrypted answers** permission.
+- For passwords and [sealed answers](/docs/formidable/submissions/sealed-forms), you'll only see that they changed.
+- It starts from version 1.3. Edits made before you updated aren't listed.
+
+To stop keeping it, set `$config['formidable_answer_history'] = 'n'`. [Submission actions](/docs/formidable/submissions/submission-actions) are still recorded.
+
+## The form when it was sent {#form-when-sent}
+
+If you've changed a form since a submission was sent, the submission's page says so. Choose **See it as it was** to see the questions, instructions and choices the person was given, with their answers, and a list of what's changed. Answers to fields you've deleted since are there too.
+
+<Screenshot
+  img={require('@site/static/img/screenshots/formidable/form-when-sent.png')}
+  alt="The form as it was, with a list of four things that have changed since, and an answer to a field that has been deleted"
+  caption="The form when it was sent"
+  captured="ExpressionEngine 7.5.27, demo data"
+/>
+
+- It shows the form's words, not its design.
+- The answers are the ones stored now. If one's been edited, see its [history](#history).
+- Choices that come from entries, categories, members or roles aren't kept, because they change by themselves.
+- It works for submissions sent after you update to 1.3.
 
 ## Print or save as a PDF {#print}
 
@@ -148,7 +197,7 @@ If someone asks what you hold about them, or asks you to delete it, use the **Pr
 - have their address in an email field, including encrypted ones.
 
 1. **Find** lists them and explains why each one matched. Check the list, because their address might be in someone else's submission, such as a referral.
-2. **Export** gives you their answers as JSON.
+2. **Export** gives you their answers as JSON, with your tags and what any changed answers used to be.
 3. **Erase** lists them again. Tick **Erase them now** to delete them with their files and workflow log entries. To erase only some, enter their submission numbers.
 
 You can't undo this. It also doesn't cover:

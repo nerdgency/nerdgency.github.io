@@ -33,6 +33,9 @@ You don't need to change your templates. After updating, check this:
 - **HubSpot connections.** They keep using HubSpot's v3 API, which HubSpot stops supporting in September 2027. A health check reminds you. See [how to move them to the new API](/docs/formidable/automation/connections#hubspot).
 - **Workflows that run after a submission action.** Conditions on the submission's status, such as "status is Approved", didn't work after an action like Approve. They do now, so those workflows will start running.
 
+- **Fields linked to the Field Library.** They stopped following the library once you'd saved them on a form. The update reconnects every setting that still matches the library, and from then on library changes reach your forms again. A setting that no longer matches is left as it is, because it might be yours. To follow the library again, open the field, tick the setting under **Linked to Library** on its **Advanced** tab, and save.
+- **Edits are recorded.** Formidable now keeps what an answer was when someone changes it. If your privacy policy or retention rules need it off, set `$config['formidable_answer_history'] = 'n'` before you update. See [What an answer used to be](/docs/formidable/submissions/managing-submissions#history).
+
 ## From 1.2.1 to 1.2.2
 
 You don't need to change your templates.

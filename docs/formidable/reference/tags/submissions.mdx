@@ -70,6 +70,12 @@ Status handles, separated by `|`.
 
 </Param>
 
+<Param tag="submissions" name="tags" example='tags="featured|homepage"'>
+
+[Tags](/docs/formidable/submissions/managing-submissions#tags) separated by `|`. Shows submissions with any of them. Added in 1.3.
+
+</Param>
+
 <Param tag="submissions" name="view" example='view="3"'>
 
 A [saved view's](/docs/formidable/submissions/managing-submissions#the-listing) id. Uses its filter, page size and sort order, but not its columns. Other parameters override the view, so `view="3" limit="5"` shows five. A view from another form is ignored.
@@ -125,6 +131,7 @@ The base path for the page links.
 | `{form_id}`, `{form_name}`, `{form_handle}` | The form |
 | `{created_at}`, `{updated_at}` | When it was sent and last changed. You can add `format=`. |
 | `{print_url}` | A link to a [copy to print](/docs/formidable/submissions/managing-submissions#print), which works for an hour. It shows every answer, so take care where you use it. |
+| `{submission_tags}` | Its [tags](/docs/formidable/submissions/managing-submissions#tags), with commas between them. Added in 1.3. |
 | `{count}`, `{absolute_count}` | Its place on this page, and in the whole list |
 | `{total_results}` | How many match, ignoring the limit |
 

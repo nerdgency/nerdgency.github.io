@@ -78,5 +78,17 @@
   "channel-entry": {
     "capturedAt": "2026-12-28",
     "expressionEngine": "ExpressionEngine 7.5.27"
+  },
+  "submission-history": {
+    "capturedAt": "2026-12-28",
+    "expressionEngine": "ExpressionEngine 7.5.27"
+  },
+  "form-when-sent": {
+    "capturedAt": "2026-12-28",
+    "expressionEngine": "ExpressionEngine 7.5.27"
+  },
+  "builder-selection": {
+    "capturedAt": "2026-12-28",
+    "expressionEngine": "ExpressionEngine 7.5.27"
   }
 }

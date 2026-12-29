@@ -18,7 +18,7 @@ Every release and every change a site might notice, newest first. Formidable fol
 
 ## Next release
 
-This release can turn submissions into channel entries. It also adds printable submissions, answers in each form's report, seven blueprints and new options for text fields. It moves HubSpot to its new API, and fixes workflows that run after a submission action.
+This release can turn submissions into channel entries. It also adds tags, a history of each answer, printable submissions, answers in each form's report, seven blueprints and new options for text fields. You can change several fields at once in the builder. It moves HubSpot to its new API, and fixes workflows that run after a submission action.
 
 To update, replace the two Formidable folders and choose **Update** on the **Add-Ons** screen. You don't need to change your templates. The [upgrade guide](./upgrade-guide.md#from-12-to-13) lists what to check afterwards.
 
@@ -26,6 +26,10 @@ To update, replace the two Formidable folders and choose **Update** on the **Add
 
 - **Create or update a channel entry.** A new workflow action turns a submission into an entry. Choose the channel, its status and author, and which answer fills each field. Run it from an Approve action and the entry appears only once someone says yes. If the workflow runs again, it updates the same entry. Answers can't add HTML or template tags to your site. See [Create channel entries](/docs/formidable/automation/channel-entries).
 - **Set up entry workflows permission.** Only Super Admins can add or change these workflows until you give it to another role. See [Permissions](/docs/formidable/control-panel/permissions).
+- **Tags on submissions.** Add them on a submission or to several in the list, then filter by them, show them as a column or export them. In templates, use `tags="featured"` and `{submission_tags}`. The person who sent the form never sees them unless your template shows them. See [Tags](/docs/formidable/submissions/managing-submissions#tags).
+- **A history of each answer.** When an answer is changed, its page shows what it was, who changed it and when. The Activity tab lists every edit as well as submission actions. It's encrypted, and deleted with the submission. To keep none, set `$config['formidable_answer_history'] = 'n'`. See [What an answer used to be](/docs/formidable/submissions/managing-submissions#history).
+- **The form when it was sent.** If a form has changed since a submission was sent, its page links to the form as it was: the questions, the choices, and answers to fields you've deleted since. This starts with submissions sent after you update. See [The form when it was sent](/docs/formidable/submissions/managing-submissions#form-when-sent).
+- **Change several fields at once.** Tick fields in the builder to make them required, change their width, move them, encrypt them or delete them together. See [Forms](/docs/formidable/building-forms/forms#changing-several-fields).
 - **Print a submission, or save it as a PDF.** Use the printer button on a submission, or give visitors a link to their own copy with `{submission_print_url}` or `{print_url}`. The link works for an hour. Nothing changes for visitors unless you add one. See [Managing submissions](/docs/formidable/submissions/managing-submissions#print).
 - **Answers in the Report tab.** Each field with choices shows how many people picked each one. Rating and Scale show the average too, and Matrix shows a table. See [Managing submissions](/docs/formidable/submissions/managing-submissions#reports).
 - **Seven new blueprints:** Submit an Event, Time-off Request, Waiver, Workshop Choices, Expense Claim, Accessibility Feedback and Privacy Request. See [Blueprints](/docs/formidable/building-forms/blueprints).
@@ -38,6 +42,8 @@ To update, replace the two Formidable folders and choose **Update** on the **Add
 ### Fixed
 
 - **Workflows after a submission action.** After an action such as Approve moved a submission, workflows couldn't see its new status. `{status}` was blank in emails, and conditions such as "status is Approved" never matched. They work now, so workflows with those conditions will start running.
+- **Field Library links.** Once you saved a linked field on a form, it stopped following the library, and **Revert** did nothing. Both work now. The update also reconnects settings that still match the library. If a field shows changes you didn't make, tick them under **Linked to Library** and save. See the [upgrade guide](./upgrade-guide.md#from-12-to-13).
+- **Names in the delete box (security).** The "are you sure?" box for a field, workflow or submission action showed its name as HTML, so a script in a name would run for whoever opened the box. Names are now shown as plain text.
 - **HubSpot refusals.** If HubSpot refused a contact but answered as if all was well, the workflow log said it succeeded. It now says it failed, and why.
 - **Error messages in repeating sections** now name the field and the row, such as "Date (row 2)", instead of `date[1]`.
 - **Settings on a field's own page.** Settings that only apply to one choice, such as those on a Computed field's **Computation** tab, were all shown until you changed something.
