@@ -21,7 +21,7 @@ Choose **Add Workflow** on the form's **Workflows** tab.
 | **Name** | A name for you, shown in the log. |
 | **Enabled** | Whether it's switched on. |
 | **Event** | When it runs. See the table below. |
-| **Action** | **Send an email**, **Call a webhook**, **Send to a connection** or **Create or update an entry**. |
+| **Action** | **Send an email**, **Call a webhook**, **Send to a connection**, **Create or update an entry**, **Create or update a member** or **Assign the submission**. |
 | **Conditions** | Optional. It only runs if the answers meet these [conditions](/docs/formidable/building-forms/conditions). |
 
 | Event | When it runs |
@@ -31,6 +31,8 @@ Choose **Add Workflow** on the form's **Workflows** tab.
 | **Submission Created or Updated** | Either of those. |
 | **Submission Status Changed** | A submission's status changes. |
 | **Submission Action** | Someone uses a [submission action](/docs/formidable/submissions/submission-actions#with-workflows). |
+| **Submission Assigned** | Someone is given the submission. |
+| **Mentioned in a Note** | A [note](/docs/formidable/submissions/managing-submissions#notes) mentions someone with @. |
 | **Draft Saved** | A visitor [saves the form](/docs/formidable/submissions/save-and-resume) to finish later. |
 | **Draft Reminder** | A saved draft hasn't been finished after the number of days you set. |
 
@@ -162,6 +164,41 @@ Turns the submission into a channel entry. You choose the channel, status and au
 ## Create or update a member
 
 Makes a member from the submission, or changes the member who sent it. New members get an email with a link to choose a password. See [Create or update members](/docs/formidable/automation/members).
+
+## Assign the submission
+
+Gives a new submission to someone on your team, so nobody has to share them out. Added in 1.3.
+
+| Setting | What it is |
+| --- | --- |
+| **Assign to** | One person, or everyone in a role, taking turns. |
+| **Even if someone has it already** | Off, a submission that's already assigned is left alone. |
+
+Only people who can view submissions are listed. With a role, each submission goes to whoever has waited longest for one from this form.
+
+To choose by an answer, add a workflow for each person with a condition, such as "Region is West".
+
+## Email whoever is dealing with it {#tell-your-team}
+
+To tell people when they're given a submission, add a workflow with the event **Submission Assigned** and choose **Send an email**. Add a recipient of the type **Assigned or mentioned**, and pick **Whoever it's assigned to**.
+
+For notes, use the event **Mentioned in a Note** and pick **Whoever the note mentions**.
+
+These work in the subject and the message:
+
+| Variable | What it is |
+| --- | --- |
+| `{assigned_to}`, `{assigned_by}` | Who has it, and who gave it to them. |
+| `{note}`, `{note_by}` | The note, and who wrote it. |
+| `{submission_cp_url}` | A link to the submission in the control panel. |
+
+```text title="Message"
+{assigned_by} has given you a submission from {form_name}.
+
+{submission_cp_url}
+```
+
+You can use **Whoever it's assigned to** with other events too, such as **Submission Status Changed**.
 
 ## Would this run?
 

@@ -17,7 +17,7 @@ To see a form's submissions, open **Submissions** from the **Forms** screen, or 
 - **Filter** submissions with [conditions](/docs/formidable/building-forms/conditions#operators).
 - **Choose columns** from the submission's details and the form's fields.
 - **Save a view** to keep a filter with its columns, page size and sort order. Views are saved per form and per member. You can use one in a template with `view=` on [`{exp:formidable:submissions}`](/docs/formidable/reference/tags/submissions), which applies its filter, page size and sort order.
-- **Tick several** to delete them, [tag them](#tags) or run a [submission action](/docs/formidable/submissions/submission-actions#in-bulk).
+- **Tick several** to delete them, [tag them](#tags), [assign them](#assigning) or run a [submission action](/docs/formidable/submissions/submission-actions#in-bulk).
 
 The list never shows encrypted answers.
 
@@ -32,7 +32,7 @@ The list never shows encrypted answers.
 
 Open a submission to read its answers, edit them or change its status. The fields are laid out as they are on the form.
 
-Any [submission actions](/docs/formidable/submissions/submission-actions) you can use are at the top. The **Activity** tab lists the ones that have been used, and every edit.
+Any [submission actions](/docs/formidable/submissions/submission-actions) you can use are at the top. The **Notes and activity** tab lists the ones that have been used, every edit, and your team's [notes](#notes).
 
 - **Repeating sections** are tables. You can edit, add, remove and move rows.
 - **Files** are cards with a thumbnail for images. You can choose a different file, or mark one to be removed when you save.
@@ -68,9 +68,55 @@ Once submissions have tags, you can:
 
 A submission can have up to 20 tags. The person who sent the form doesn't see them unless your template shows them. You need the **Manage submissions** permission to change them. Added in 1.3.
 
+## Assigning submissions {#assigning}
+
+Choose who's dealing with a submission under **Assigned To** on its page. To assign several, tick them in the list and choose from **With selected**. Added in 1.3.
+
+You can choose anyone whose role can view submissions. **Assigned to me** and **Not assigned**, above the list, show those. You can also show the person as a column, export it, or filter by it. **Me** in a saved view means whoever is looking at it.
+
+To do it automatically:
+
+- a [submission action](/docs/formidable/submissions/submission-actions) can assign the submission to whoever uses it, or to someone you choose;
+- a [workflow](/docs/formidable/automation/workflows#assign-the-submission) can assign new submissions to one person, or to everyone in a role in turn.
+
+Nobody is emailed unless you [add a workflow for it](/docs/formidable/automation/workflows#tell-your-team).
+
+## Notes
+
+Leave a note for your team on the **Notes and activity** tab. Type `@` to mention someone. They're only emailed if the form has a [workflow for it](/docs/formidable/automation/workflows#tell-your-team). Added in 1.3.
+
+<Screenshot
+  img={require('@site/static/img/screenshots/formidable/submission-notes.png')}
+  alt="The Notes and activity tab with a box to leave a note, and two notes from different people"
+  caption="Notes on a submission"
+  captured="ExpressionEngine 7.5.27, demo data"
+/>
+
+- Whoever sent the form never sees notes. They aren't in templates, exports, the API or the printed page.
+- They're encrypted, and deleted with the submission.
+- You can delete your own notes but not edit them. Super Admins can delete anyone's.
+
+## The board {#board}
+
+Choose **Board** above the list to see submissions as cards, in a column for each status. Added in 1.3.
+
+<Screenshot
+  img={require('@site/static/img/screenshots/formidable/submissions-board.png')}
+  alt="A board of expense claims with columns for Submitted, Approved, Paid and Sent back"
+  caption="Expense claims on the board"
+  captured="ExpressionEngine 7.5.27, demo data"
+/>
+
+- **Drag a card** to another column to change its status. You can also do it from the card's **…** menu, which can assign it and run [submission actions](/docs/formidable/submissions/submission-actions) too.
+- **Filters and saved views** work as they do in the list.
+- **Cards show answers** from the columns you've chosen, up to four.
+- **Moving a card runs workflows**, just like changing the status on the submission's page. Turn off **Run workflows** above the board to tidy up without emailing anyone.
+
+Formidable remembers whether you last used the list or the board. You need **Manage submissions** to move cards, assign them or leave notes. With only **View submissions**, you can look.
+
 ## What an answer used to be {#history}
 
-If someone changes an answer, **Changed once** appears under it. Open it to see what the answer was, who changed it and when. The **Activity** tab lists every edit, including edits visitors make [on your site](/docs/formidable/submissions/front-end-editing) and computed fields you've recalculated.
+If someone changes an answer, **Changed once** appears under it. Open it to see what the answer was, who changed it and when. The **Notes and activity** tab lists every edit, including edits visitors make [on your site](/docs/formidable/submissions/front-end-editing) and computed fields you've recalculated.
 
 <Screenshot
   img={require('@site/static/img/screenshots/formidable/submission-history.png')}
@@ -197,7 +243,7 @@ If someone asks what you hold about them, or asks you to delete it, use the **Pr
 - have their address in an email field, including encrypted ones.
 
 1. **Find** lists them and explains why each one matched. Check the list, because their address might be in someone else's submission, such as a referral.
-2. **Export** gives you their answers as JSON, with your tags and what any changed answers used to be.
+2. **Export** gives you their answers as JSON, with your tags and what any changed answers used to be. It doesn't include your team's [notes](#notes). If the law where you are gives people a right to see those, copy them from the submission's page.
 3. **Erase** lists them again. Tick **Erase them now** to delete them with their files and workflow log entries. To erase only some, enter their submission numbers.
 
 You can't undo this. It also doesn't cover:

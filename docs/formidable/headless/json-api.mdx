@@ -125,7 +125,7 @@ GET …&endpoint=forms/contact_us/submissions&page=2&per_page=50&status=new|read
 | `member_id` | One member's submissions. Only for keys and members with **View submissions**. |
 | `include_handles` | `1` adds each submission's `handle`, which can be used to edit it |
 
-Each submission has `answers`, and `labels` with the text for each choice and the names of files. Keys and members with **View submissions** also get its `tags`. `meta` has `page`, `per_page` and `total`.
+Each submission has `answers`, and `labels` with the text for each choice and the names of files. Keys and members with **View submissions** also get its `tags`, and `assigned_to` with the `member_id` and `name` of whoever has it. `meta` has `page`, `per_page` and `total`.
 
 If the caller can't see encrypted answers, they're hidden. See [Permissions](/docs/formidable/control-panel/permissions).
 

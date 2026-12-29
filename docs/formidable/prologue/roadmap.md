@@ -20,7 +20,6 @@ See the [changelog](./changelog.md).
 
 Planned for 1.3:
 
-- **A board for submissions**, with a column for each status. Assign submissions to people, and leave notes for each other.
 - **One question at a time**, a layout that shows a single question on the screen.
 - **Hand-offs**: one form filled in by several people, such as a parent finishing what their child started.
 
