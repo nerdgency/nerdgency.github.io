@@ -18,13 +18,10 @@ See the [changelog](./changelog.md).
 
 ## Next
 
-Version 1.3. Its features are built, and the [changelog](./changelog.md#next-release) lists them. We're testing it before it's released.
+Version 1.3. The [changelog](./changelog.md#next-release) lists what's built so far. Still to come:
 
-After that, we're planning:
-
+- **Adding a submission yourself**, for answers taken by phone or on paper.
 - **More connections**, and choosing your lists and fields from a menu.
-- **Unique answers**, such as one entry per email address.
-- **A review page**, so people can check their answers before they send them.
 
 ## Exploring
 

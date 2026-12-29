@@ -253,6 +253,7 @@ const FIELDTYPE_BLURBS = {
   matrix: ['▦', 'Statements on one scale (Likert).'],
   ranking: ['1·2', 'Choices put in order of preference.'],
   html: ['</>', 'Content between the fields.'],
+  review: ['✓≡', 'Everything answered so far, to check before sending.'],
   captcha: ['?!', "ExpressionEngine's CAPTCHA."],
   turnstile: ['☁', 'Cloudflare Turnstile.'],
   hcaptcha: ['h', 'hCaptcha.'],

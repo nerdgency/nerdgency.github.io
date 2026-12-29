@@ -287,6 +287,24 @@ What the visitor writes is saved as their answer. Conditions can check what was 
 
 A heading, paragraph or other content between fields. It's shown exactly as written, including scripts, so only let people you trust edit it.
 
+### Review {#review}
+
+Shows people everything they've answered, so they can check it before they send it. Put it on the last page of a form. Added in 1.3.
+
+Each page has a **Change** link. After a change, **Back to Review** goes straight back.
+
+| Setting | What it does |
+| --- | --- |
+| **Pages to Show** | Tick the pages to go over. None ticked shows them all. |
+| **Leave Out Unanswered Questions?** | Off shows them as "Not answered", so people can see what they skipped. |
+| **What to Say for No Answer** | Your own words instead of "Not answered". |
+| **Show Answers to Encrypted Fields?** | Off says "Answered" instead. |
+
+- Passwords are never shown. Neither are questions that weren't asked because of a condition.
+- It stores nothing, and isn't in emails or exports.
+- Without JavaScript, all of a form's pages show at once, so this field shows nothing.
+- To change how it looks, use the classes that start with `formidable-review`, or set `--formidable-review-line` and `--formidable-review-quiet` in your CSS.
+
 ### Captcha {#captcha}
 
 ExpressionEngine's own CAPTCHA. It follows **Settings › CAPTCHA**, including whether logged-in members see it.
