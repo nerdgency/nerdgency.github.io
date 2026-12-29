@@ -19,9 +19,9 @@ A **connection** holds the login details for another service. Set it up once on 
 | Service | Used by | What you need |
 | --- | --- | --- |
 | Mailchimp | Workflows | API key; optional double opt-in |
-| Campaign Monitor | Workflows | API key; consent to track |
+| Campaign Monitor | Workflows | API key; consent to track. See [Campaign Monitor](#campaign-monitor). |
 | Constant Contact | Workflows | API key, app secret, then **Connect**. See [Constant Contact](#constant-contact). |
-| Dotdigital | Workflows | API user, API password, region |
+| Dotdigital | Workflows | API user, API password, region, API version. See [Dotdigital](#dotdigital). |
 | HubSpot | Workflows | A Service Key, API version. See [HubSpot](#hubspot). |
 | Salesforce | Workflows | Instance URL, consumer key, consumer secret; optional API version. See [Salesforce](#salesforce). |
 | Mailjet | Workflows | API key, secret key; optional force subscribe |
@@ -52,6 +52,16 @@ To move an older connection:
 3. Look at the [workflow log](/docs/formidable/automation/workflow-log). If HubSpot refused the contact, the log says which property is missing. Add it to the workflow's field mapping, then choose **Run again**.
 
 [Health checks](/docs/formidable/control-panel/configuration#health-checks) remind you while a connection is still on v3.
+
+## Dotdigital {#dotdigital}
+
+Leave **API Version** on **v3**. The list's ID goes in the workflow. Dotdigital used to call lists address books, and their IDs haven't changed.
+
+Connections made before Formidable 1.3 stay on v2, which Dotdigital has deprecated. To move one, choose **v3** under **API Version**, save, send the form once and look at the [workflow log](/docs/formidable/automation/workflow-log). Your workflows don't need changing.
+
+## Campaign Monitor {#campaign-monitor}
+
+Someone who has unsubscribed is put back on the list only if they sent the form after they unsubscribed. If they left later, or it can't tell, the workflow is skipped and the [workflow log](/docs/formidable/automation/workflow-log) says why. This matters when a workflow runs late, such as after an Approve action or when you choose **Run again**.
 
 ## Salesforce {#salesforce}
 
