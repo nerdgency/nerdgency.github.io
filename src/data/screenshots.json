@@ -74,5 +74,9 @@
   "submission-rows": {
     "capturedAt": "2026-10-12",
     "expressionEngine": "ExpressionEngine 7.5.26"
+  },
+  "channel-entry": {
+    "capturedAt": "2026-12-28",
+    "expressionEngine": "ExpressionEngine 7.5.27"
   }
 }

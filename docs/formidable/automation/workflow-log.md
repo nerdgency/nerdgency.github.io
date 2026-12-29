@@ -29,7 +29,7 @@ Every run is listed on **Formidable › Workflow Log**. You can also see a form'
 | **Message** | Why it failed or had nothing to do. For emails that were sent, which mail system took them: sendmail, PHP `mail()` or SMTP. |
 | **Conditions** | The conditions at the time, and whether each was met. |
 | **Answers** | The answers the conditions were checked against. |
-| **What was sent** | For an email, the recipients, subject, attachments and text. For a webhook, the URL, the data and the response. For a connection, the request and response. Passwords and keys are never shown. |
+| **What was sent** | For an email, the recipients, subject, attachments and text. For a webhook, the URL, the data and the response. For a connection, the request and response. For a channel entry, what filled each field, what was left out, and a link to the entry. Passwords and keys are never shown. |
 
 <Screenshot
   img={require('@site/static/img/screenshots/formidable/workflow-run.png')}

@@ -1,0 +1,95 @@
+---
+title: Create channel entries
+description: Turn submissions into channel entries, straight away or once someone approves them.
+keywords:
+  - formidable
+  - channel entries
+  - workflows
+  - approval
+  - front-end entry form
+---
+
+# Create channel entries
+
+A [workflow](/docs/formidable/automation/workflows) can turn a submission into a channel entry. Use it for community events, testimonials, job posts, directory listings, or anything else visitors send in and you publish.
+
+Added in 1.3.
+
+## Setting it up
+
+You need the **Set up entry workflows** and **Manage forms** [permissions](/docs/formidable/control-panel/permissions).
+
+1. On the form's **Workflows** tab, choose **Add Workflow**.
+2. Set **Action** to **Create or update an entry**, and choose a channel.
+3. Choose what fills each of the entry's fields.
+4. Check it on the **Preview** tab, then save.
+
+<Screenshot
+  img={require('@site/static/img/screenshots/formidable/channel-entry.png')}
+  alt="The workflow’s settings: the channel, statuses and author, then a list of the entry’s fields and the answer that fills each one"
+  caption="The settings for an Events channel"
+  captured="ExpressionEngine 7.5.27, demo data"
+/>
+
+| Setting | What it is |
+| --- | --- |
+| **Channel** | Where the entry goes. |
+| **Status of a new entry** | **Closed** unless you change it, so nothing is published until an editor has looked at it. |
+| **If the submission has already made an entry** | Change that entry, or leave it alone. See [When a workflow runs again](#updates). |
+| **Status when it changes an entry** | A new status, or keep the one it has. |
+| **Author** | The member who sent the form, or always the same member. If you choose the sender, also choose an author for forms sent by guests. |
+| **What goes in the entry** | What fills each part. Pick an answer, or **Your own text**, which can include answers, such as `At {field:venue}`. |
+
+If you don't choose anything for the title, the submission's name is used. The URL title is made from the title, with a number added if it's already taken.
+
+## Publish only what you approve {#approve}
+
+There are two ways to check entries before they appear:
+
+- **Approve the submission.** Set **Event** to **Submission Action**, add the condition *Submission action is Approve*, and set the entry's status to **Open**. There's no entry until someone presses Approve. You need an Approve [action](/docs/formidable/submissions/submission-actions) on the form.
+- **Approve the entry.** Set **Event** to **Submission Created** and keep the status **Closed**. The entry is waiting in the channel for an editor to open.
+
+The **Submit an Event** [blueprint](/docs/formidable/building-forms/blueprints) is set up the first way. Choose your channel on its **Make the entry** workflow, fill in the fields and switch it on.
+
+## What can fill each field {#fields}
+
+Only answers that fit a field are offered.
+
+| Entry field | Filled from |
+| --- | --- |
+| Text, Textarea, Email, URL, Number | Any written answer, or your own text |
+| Rich Text Editor | The same. Blank lines start a new paragraph. |
+| Date | Date answers. An expiration date without a time lasts until the end of that day. |
+| Select, Radio, Checkboxes and other choices | An answer with the same value or label as one of the field's choices |
+| Toggle | A tick box, toggle or Yes/No answer |
+| File | An upload. It's copied to the field's own upload directory. |
+| Relationships | A field that uses **Channel Entries** for its choices |
+| Categories | An answer with the same name as a category |
+
+Grid, Fluid and fields from other add-ons can't be filled this way. You can fill them from your own add-on with [`formidable_entry_data`](/docs/formidable/extending/hooks#formidable_entry_data).
+
+If an answer doesn't fit, such as a choice the channel doesn't have, it's left out and the rest of the entry is still made. The [workflow log](/docs/formidable/automation/workflow-log) lists what was left out and why.
+
+If ExpressionEngine refuses the entry, usually because a required field is empty, the run fails with its message. Fix the workflow, then choose **Run again** in the log.
+
+## When a workflow runs again {#updates}
+
+Formidable remembers which entry each submission made, for each channel. If a workflow runs again for the same submission, it changes that entry instead of making another.
+
+- Only the fields you've filled in on the workflow change. Anything else an editor has done to the entry is kept.
+- To keep the entry matching the submission, use the **Submission Created or Updated** event.
+- If someone deletes the entry, it isn't made again. To make a new one, choose **Run again** in the workflow log.
+- If the form doesn't store submissions, every run makes a new entry.
+
+The submission's page links to its entry.
+
+:::caution Deleting a submission doesn't delete its entry
+The entry stays if you delete the submission, or erase someone's data. If the entry has personal details in it, delete it too.
+:::
+
+## Keeping it safe
+
+- Visitors can't choose the channel, status or author.
+- HTML and template tags in an answer show as text. They don't run.
+- [Encrypted answers](/docs/formidable/submissions/spam-and-security) are saved in the entry as plain text. The preview warns you if you use one.
+- Encrypted uploads and [sealed answers](/docs/formidable/submissions/sealed-forms) can't be used in an entry.

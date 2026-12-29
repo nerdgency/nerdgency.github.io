@@ -62,6 +62,7 @@ const sidebars = {
     section('Automation', [
       f('automation/workflows'),
       f('automation/email-notifications'),
+      f('automation/channel-entries'),
       f('automation/connections'),
       f('automation/workflow-log'),
     ]),
@@ -90,7 +91,7 @@ const sidebars = {
       f('reference/configuration'),
       f('reference/command-line'),
     ]),
-    section('Extending', [f('extending/hooks'), f('extending/custom-fieldtypes'), f('extending/custom-connections')]),
+    section('Extending', [f('extending/hooks'), f('extending/custom-fieldtypes'), f('extending/custom-connections'), f('extending/custom-workflow-actions')]),
   ],
 };
 

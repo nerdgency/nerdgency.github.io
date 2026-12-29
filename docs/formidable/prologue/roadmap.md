@@ -18,7 +18,7 @@ See the [changelog](./changelog.md).
 
 ## Next
 
-- **Your own workflow actions.** You can already add your own connections. We'd like add-ons to be able to add other kinds of workflow action too.
+- **Create members from submissions**, such as a registration form that makes the account. Channel entries come first, in 1.3.
 
 ## Exploring
 
@@ -31,7 +31,7 @@ We may or may not build these.
 
 - **A visual email designer.** Emails are templates in an email theme.
 - **Embedding forms on sites that don't use ExpressionEngine.** Formidable needs ExpressionEngine's template engine.
-- **Payments.** A dedicated add-on is a better fit. Custom workflow actions would let the two work together.
+- **Payments.** A dedicated add-on is a better fit. [Custom workflow actions](/docs/formidable/extending/custom-workflow-actions) let the two work together.
 
 ## How we decide
 

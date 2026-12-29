@@ -25,6 +25,7 @@ Super Admins can do everything in Formidable. Other roles can't do anything unti
 | **View workflow log** | Read the workflow log, including the answers in it. To run a workflow again, you also need **Manage forms**. |
 | **Manage API keys** | Create, change and delete [JSON API](/docs/formidable/headless/json-api) keys in **Utilities**. |
 | **Manage submission actions** | Create and change [submission actions](/docs/formidable/submissions/submission-actions). To use one, you need **Manage submissions**. |
+| **Set up entry workflows** | Create and change workflows that [make channel entries](/docs/formidable/automation/channel-entries). You also need **Manage forms**. These workflows can post to any channel, including ones the member can't. Added in 1.3. |
 | **View encrypted answers** | Read encrypted answers in the control panel, exports and the [JSON API](/docs/formidable/headless/json-api). Without it, those answers are hidden, workflow runs for those forms don't show their details, and previews use sample answers. |
 | **View access log** | See who has opened or exported [encrypted answers](/docs/formidable/submissions/spam-and-security#the-access-log). |
 | **Run commands** | Run commands from [Utilities](/docs/formidable/control-panel/utilities). Each command also needs the permission for what it changes. |

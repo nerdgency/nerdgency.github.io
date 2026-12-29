@@ -1,0 +1,129 @@
+---
+title: Custom workflow actions
+description: Add your own kind of workflow action from an add-on.
+keywords:
+  - formidable
+  - custom workflow action
+  - workflows
+  - developers
+---
+
+# Custom workflow actions
+
+A workflow can send an email, call a webhook, send to a connection or [make a channel entry](/docs/formidable/automation/channel-entries). Your add-on can add other actions. They get events, conditions, the queue, the workflow log and **Run again** without any extra work.
+
+To send answers to another service, write a [custom connection](/docs/formidable/extending/custom-connections) instead.
+
+Added in 1.3.
+
+## Write the action
+
+Extend `Nerdgency\Formidable\App\WorkflowActions\WorkflowAction`. Only `handle()`, `name()` and `run()` are required. This one writes to ExpressionEngine's developer log:
+
+```php title="system/user/addons/my_addon/WorkflowActions/DeveloperLog.php"
+<?php
+
+namespace MyAddon\WorkflowActions;
+
+use Nerdgency\Formidable\App\WorkflowActions\ActionContext;
+use Nerdgency\Formidable\App\WorkflowActions\WorkflowAction;
+use Nerdgency\Formidable\Library\Workflow\WorkflowSkipped;
+
+class DeveloperLog extends WorkflowAction
+{
+    public function handle(): string
+    {
+        return 'developer_log';
+    }
+
+    public function name(): string
+    {
+        return 'Add to the developer log';
+    }
+
+    /** The settings in the workflow editor. */
+    public function fields(mixed $group, mixed $workflow, mixed $form, string $toggle): void
+    {
+        $group->getFieldSet('Message')
+            ->setDesc('Can use variables, such as {field:email}.')
+            ->set('group', $toggle)
+            ->getField('data_developer_log_message', 'text')
+            ->setValue($workflow->getProperty('data')['developer_log_message'] ?? '');
+    }
+
+    /** Why the settings can't be saved, or null. */
+    public function problem(array $post): ?string
+    {
+        return trim($post['data_developer_log_message'] ?? '') === '' ? 'Write a message.' : null;
+    }
+
+    public function run(ActionContext $context): string
+    {
+        $message = $context->text((string) $context->setting('developer_log_message'));
+
+        if (trim($message) === '') {
+            throw new WorkflowSkipped('The message was blank.');
+        }
+
+        $context->log(['rows' => [['label' => 'Message', 'value' => $message]]]);
+
+        ee()->load->library('logger');
+        ee()->logger->developer(htmlspecialchars($message));
+
+        return 'Added to the developer log.';
+    }
+
+    /** What the Preview tab shows. */
+    public function preview(ActionContext $context): array
+    {
+        return [
+            'rows' => [['label' => 'Message', 'value' => $context->text((string) $context->setting('developer_log_message'))]],
+            'warnings' => [],
+        ];
+    }
+}
+```
+
+Your add-on has to be installed.
+
+- **`handle()`** is saved with each workflow, so don't change it once it's in use.
+- **Settings** are saved if their input's name starts with `data_`. Leave that off when you read one with `$context->setting()`. Start the rest of the name with your handle, so it can't clash with another action's.
+- **`$toggle`** hides your settings until someone chooses your action.
+- **`run()`** returns what happened, for the workflow log. If there's nothing to do, throw `WorkflowSkipped`. Any other exception marks the run as failed, and Formidable's queue tries it again.
+
+## What you're given
+
+`run()` and `preview()` both get an `ActionContext`:
+
+| | |
+| --- | --- |
+| `$context->workflow`, `$context->form` | The workflow and its form. |
+| `$context->submission` | The submission, or `null` if the form doesn't store them. In a preview it may only have sample answers. |
+| `$context->answers()` | The answers, by field handle. |
+| `$context->text($template)` | Your text with its variables filled in. |
+| `$context->html($template)` | The same for HTML, with the answers escaped. |
+| `$context->setting($key, $default)` | One of the workflow's settings. |
+| `$context->log($details)` | Adds details to the run's page in the log. `rows` is shown as a list. |
+| `$context->preview` | `true` in a preview. Don't change anything. |
+| `$context->byHand` | `true` if someone chose **Run again**. |
+
+## More you can add
+
+| Method | What it's for |
+| --- | --- |
+| `icon()` | A Font Awesome icon name, such as `ticket`. |
+| `permission()` | A permission someone needs, as well as **Manage forms**, to set up your action. |
+| `normalise($post)` | Tidies the settings before they're saved. |
+| `summary($workflow, $form)` | A list of `label` and `value` pairs describing the workflow, for the form's **Workflows** tab. |
+
+## Register it
+
+```php title="system/user/config/config.php"
+$config['formidable_workflow_actions'] = [
+    \MyAddon\WorkflowActions\DeveloperLog::class,
+];
+```
+
+It's now in every workflow's **Action** menu. You can't replace the actions for email, webhooks or connections.
+
+If you remove your add-on, workflows that use its action stay on the form, but their runs fail with a message saying why.

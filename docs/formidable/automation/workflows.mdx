@@ -10,7 +10,7 @@ keywords:
 
 # Workflows
 
-A **workflow** does something after a form is submitted, such as sending an email, calling a webhook or adding someone to a mailing list. Each form has its own, on its **Workflows** tab.
+A **workflow** does something after a form is submitted, such as sending an email, calling a webhook, adding someone to a mailing list or making a channel entry. Each form has its own, on its **Workflows** tab.
 
 ## Creating a workflow
 
@@ -21,7 +21,7 @@ Choose **Add Workflow** on the form's **Workflows** tab.
 | **Name** | A name for you, shown in the log. |
 | **Enabled** | Whether it's switched on. |
 | **Event** | When it runs. See the table below. |
-| **Action** | **Send an email**, **Call a webhook** or **Send to a connection**. |
+| **Action** | **Send an email**, **Call a webhook**, **Send to a connection** or **Create or update an entry**. |
 | **Conditions** | Optional. It only runs if the answers meet these [conditions](/docs/formidable/building-forms/conditions). |
 
 | Event | When it runs |
@@ -155,6 +155,10 @@ The **Preview** tab shows the service, the target and each value, with the field
 
 You'll see a warning if the connection is missing or switched off, nothing is mapped, a mapped field is no longer on the form, a needed email address is missing, or you're sending encrypted answers.
 
+## Create or update an entry
+
+Turns the submission into a channel entry. You choose the channel, status and author, and which answer fills each field. See [Create channel entries](/docs/formidable/automation/channel-entries).
+
 ## Would this run?
 
 This is at the top of the **Preview** tab. It checks the workflow's conditions against the sample answers or a submission, and shows which ones are met.
@@ -188,4 +192,7 @@ These [hooks](/docs/formidable/extending/hooks) let you change how workflows run
 
 - [`formidable_workflow_should_run`](/docs/formidable/extending/hooks#formidable_workflow_should_run) can stop a workflow.
 - [`formidable_workflow_email`](/docs/formidable/extending/hooks#formidable_workflow_email), [`formidable_webhook_payload`](/docs/formidable/extending/hooks#formidable_webhook_payload) and [`formidable_connection_payload`](/docs/formidable/extending/hooks#formidable_connection_payload) can change what's sent.
+- [`formidable_entry_data`](/docs/formidable/extending/hooks#formidable_entry_data) can change an entry before it's saved, and [`formidable_entry_saved`](/docs/formidable/extending/hooks#formidable_entry_saved) runs after.
 - [`formidable_workflow_complete`](/docs/formidable/extending/hooks#formidable_workflow_complete) runs afterwards.
+
+You can also write your own [workflow actions](/docs/formidable/extending/custom-workflow-actions).

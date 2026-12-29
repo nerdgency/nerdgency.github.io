@@ -26,6 +26,7 @@ These are included:
 | **Feedback Survey** | An overall rating, an agree-or-disagree grid, a 0–10 "would you recommend us" scale and suggestions |
 | **Job Application** | Three pages: the applicant, the role with a CV upload, and past employers as "Add another" rows, with statuses and buttons from Shortlist to Hire or Reject |
 | **Volunteer Sign-up** | Contact details, availability, interests and experience |
+| **Submit an Event** | People send in an event. Approve makes it a [channel entry](/docs/formidable/automation/channel-entries), and they're told what you decided. |
 | **Time-off Request** | First and last day off, the kind of leave and a note. Approve and Decline buttons email the person your answer. |
 | **Waiver** | An emergency contact, your terms, an "I agree" box and a signature. You can [print](/docs/formidable/submissions/managing-submissions#print) the signed copy. |
 | **Workshop Choices** | A top three, in order. The form's [report](/docs/formidable/submissions/managing-submissions#reports) shows which are wanted most. |
@@ -35,7 +36,7 @@ These are included:
 
 Emails to your team are switched off until you choose who gets them. Emails to the visitor work straight away.
 
-Two need something from you first. The Waiver comes with sample terms, so replace them with your own. The Expense Claim's **Receipts** field needs an upload destination, and its total uses a `$` sign that you can change on the field's **Computation** tab.
+Three need something from you first. Submit an Event needs you to choose a channel on its **Make the entry** workflow. The Waiver comes with sample terms, so replace them with your own. The Expense Claim's **Receipts** field needs an upload destination, and its total uses a `$` sign that you can change on the field's **Computation** tab.
 
 You can also save your own forms as blueprints. If you run several sites from one install, they can all use them.
 
@@ -71,6 +72,7 @@ You can also use the command line, with `formidable:form:export --form=handle > 
 | Workflows, with their conditions and email wording | Webhook URLs and secrets, and attached files |
 | A connection workflow's list and field mapping, and the connection's name | Connection keys |
 | Field recipients ("email the address in the Email field") | |
+| An entry workflow's settings and the channel's name | The member chosen as the author |
 
 If a field is linked to your [Field Library](/docs/formidable/building-forms/fields), its current settings are copied. On the new site it's linked again if the library there has a field with the same handle and fieldtype.
 
@@ -81,6 +83,7 @@ Some settings refer to things on your site. Formidable looks for the same name o
 - **Choices from entries, categories or members:** the channel, entry statuses, category group and roles.
 - **File fields:** the upload destination and folder.
 - **Turnstile, hCaptcha and connection workflows:** the connection.
+- **Entry workflows:** the channel.
 - **Submission actions:** the roles that can use them.
 - **The theme.** If it isn't there, the form uses the site's theme.
 
@@ -88,7 +91,8 @@ If something can't be matched, you'll see it listed before and after the form is
 
 - A field is left out if the site doesn't have its fieldtype.
 - Other settings are left blank for you to choose.
-- A workflow is **switched off** if it has no recipients or URL, or its connection isn't there.
+- A workflow is **switched off** if it has no recipients or URL, or its connection or channel isn't there.
+- A workflow that makes entries is left out if you don't have the **Set up entry workflows** permission.
 - A submission action is switched off if any of its roles are missing.
 - A File field needs an upload destination before it will accept files. Choose one on its **File** tab.
 - If a handle is already used, a number is added.

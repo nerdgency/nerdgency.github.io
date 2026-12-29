@@ -801,6 +801,10 @@
       "default": "900"
     },
     {
+      "key": "formidable_workflow_actions",
+      "default": null
+    },
+    {
       "key": "formidable_workflow_log",
       "default": "'y'"
     },
@@ -829,6 +833,8 @@
     "formidable_api_response",
     "formidable_connection_payload",
     "formidable_draft_saved",
+    "formidable_entry_data",
+    "formidable_entry_saved",
     "formidable_export_row",
     "formidable_form_output",
     "formidable_form_schema",

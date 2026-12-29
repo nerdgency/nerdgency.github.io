@@ -18,18 +18,21 @@ Every release and every change a site might notice, newest first. Formidable fol
 
 ## Next release
 
-This release adds printable submissions, answers in each form's report, six blueprints and new options for text fields. It also moves HubSpot to its new API and fixes workflows that run after a submission action.
+This release can turn submissions into channel entries. It also adds printable submissions, answers in each form's report, seven blueprints and new options for text fields. It moves HubSpot to its new API, and fixes workflows that run after a submission action.
 
 To update, replace the two Formidable folders and choose **Update** on the **Add-Ons** screen. You don't need to change your templates. The [upgrade guide](./upgrade-guide.md#from-12-to-13) lists what to check afterwards.
 
 ### Added
 
+- **Create or update a channel entry.** A new workflow action turns a submission into an entry. Choose the channel, its status and author, and which answer fills each field. Run it from an Approve action and the entry appears only once someone says yes. If the workflow runs again, it updates the same entry. Answers can't add HTML or template tags to your site. See [Create channel entries](/docs/formidable/automation/channel-entries).
+- **Set up entry workflows permission.** Only Super Admins can add or change these workflows until you give it to another role. See [Permissions](/docs/formidable/control-panel/permissions).
 - **Print a submission, or save it as a PDF.** Use the printer button on a submission, or give visitors a link to their own copy with `{submission_print_url}` or `{print_url}`. The link works for an hour. Nothing changes for visitors unless you add one. See [Managing submissions](/docs/formidable/submissions/managing-submissions#print).
 - **Answers in the Report tab.** Each field with choices shows how many people picked each one. Rating and Scale show the average too, and Matrix shows a table. See [Managing submissions](/docs/formidable/submissions/managing-submissions#reports).
-- **Six new blueprints:** Time-off Request, Waiver, Workshop Choices, Expense Claim, Accessibility Feedback and Privacy Request. See [Blueprints](/docs/formidable/building-forms/blueprints).
+- **Seven new blueprints:** Submit an Event, Time-off Request, Waiver, Workshop Choices, Expense Claim, Accessibility Feedback and Privacy Request. See [Blueprints](/docs/formidable/building-forms/blueprints).
 - **Formats for Text fields.** Ask for a Canadian postal code, a US ZIP code, a UK postcode or your own pattern. Postal codes are tidied before they're saved, so `m5v3l9` becomes `M5V 3L9`. See [Fieldtypes](/docs/formidable/building-forms/fieldtypes#text).
 - **Character counter** for Text and Textarea fields that have a Maximum Length. It's off unless you turn it on. See [Fieldtypes](/docs/formidable/building-forms/fieldtypes#text).
 - **HubSpot's new API.** New connections use it, and the help text now asks for a Service Key, since HubSpot no longer lets you create the private apps it used to ask for. Connections you already have stay on the old API until you change them. HubSpot stops supporting it in September 2027, and a health check reminds you. See [Connections](/docs/formidable/automation/connections#hubspot).
+- **For developers:** your add-on can bring its own [workflow actions](/docs/formidable/extending/custom-workflow-actions). Two new [hooks](/docs/formidable/extending/hooks#formidable_entry_data), `formidable_entry_data` and `formidable_entry_saved`, let you change an entry before it's saved and act on it after.
 - **For developers:** a connection provider can give a setting a `default` for new connections and an `unset` value for older ones, and can say it's outdated with `isOutdated()`. See [Custom connections](/docs/formidable/extending/custom-connections).
 
 ### Fixed

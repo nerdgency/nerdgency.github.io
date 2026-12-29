@@ -251,6 +251,36 @@ public function formidable_connection_payload(
 
 `$preview` was added in 1.2.0. It's `true` for a [preview](/docs/formidable/automation/workflows#previewing-a-connection), when nothing is sent.
 
+### `formidable_entry_data`
+
+**Filter.** The entry a [workflow](/docs/formidable/automation/channel-entries) is about to save. Use it to fill fields the workflow can't, such as a Grid. `$data` has `title`, `url_title` and `status`, and `field_id_N` for each custom field. `$entry` is the entry being changed, or `null` for a new one. If `$preview` is `true`, nothing will be saved. Added in 1.3.
+
+```php title="system/user/addons/my_addon/ext.my_addon.php"
+public function formidable_entry_data(
+    array $data,
+    $entry,
+    $channel,
+    $workflow,
+    $form,
+    $submission,
+    bool $preview,
+): array
+```
+
+### `formidable_entry_saved`
+
+**Notification.** A workflow has saved an entry. `$isNew` is `false` if it changed one. `$submission` is `null` when the form doesn't store submissions. Added in 1.3.
+
+```php title="system/user/addons/my_addon/ext.my_addon.php"
+public function formidable_entry_saved(
+    $entry,
+    bool $isNew,
+    $workflow,
+    $form,
+    $submission,
+): void
+```
+
 ### `formidable_workflow_complete`
 
 **Notification.** A workflow has run, failed or been skipped. Called for every attempt, including retries. `$outcome` has `status` (`success`, `failed` or `skipped`), `message`, `duration_ms` and `sent`.
