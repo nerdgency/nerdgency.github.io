@@ -18,7 +18,12 @@ See the [changelog](./changelog.md).
 
 ## Next
 
-- **Create members from submissions**, such as a registration form that makes the account. Channel entries come first, in 1.3.
+Planned for 1.3:
+
+- **Create or update members from submissions**, such as a registration form that makes the account.
+- **A board for submissions**, with a column for each status. Assign submissions to people, and leave notes for each other.
+- **One question at a time**, a layout that shows a single question on the screen.
+- **Hand-offs**: one form filled in by several people, such as a parent finishing what their child started.
 
 ## Exploring
 
