@@ -44,6 +44,7 @@ These do the same as the [command-line commands](/docs/formidable/reference/comm
 | **Submissions and drafts** | List the latest submissions | `formidable:submissions` |
 | | Delete expired drafts | `formidable:drafts:prune` |
 | | Send draft reminders | `formidable:drafts:remind` |
+| | Number older submissions | `formidable:references:give` |
 | | Upgrade encrypted answers | `formidable:seal-encrypted` |
 | **Privacy** | Find one person's submissions | `formidable:person:find` |
 | | Export one person's submissions | `formidable:person:export` |
@@ -86,7 +87,7 @@ You need **Run commands**, and the permission for what the command does:
 | --- | --- |
 | List every form, Check captured forms, Check accessibility, Export a form, Import a form, Run queued workflows | Manage forms |
 | List the latest submissions | View submissions |
-| Recalculate, Delete expired drafts, Send draft reminders, Upgrade encrypted answers, Delete old submissions, Encrypt existing files | Manage submissions |
+| Recalculate, Delete expired drafts, Send draft reminders, Number older submissions, Upgrade encrypted answers, Delete old submissions, Encrypt existing files | Manage submissions |
 | Find, Export or Erase one person's submissions, Seal existing answers | Manage submissions and View encrypted answers |
 | Test connections | Manage connections |
 | Show where theme parts come from, Add missing fieldtypes, Re-encrypt under the current key | Manage registry |

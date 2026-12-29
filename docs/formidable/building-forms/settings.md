@@ -29,7 +29,7 @@ These can be set at every level. The tag parameter has the same name as the sett
 | --- | --- | --- |
 | `return` | Where visitors go after submitting | The page they submitted from |
 | `return_on_error` | Where they go if something needs fixing | The page they submitted from |
-| `success_message` | The message shown after a successful submission | "Thank you — your submission has been received." |
+| `success_message` | The message shown after a successful submission. It can include a [Reference Number](/docs/formidable/building-forms/fieldtypes#reference-number), as `{field:reference}`. | "Thank you — your submission has been received." |
 | `members_only`, `members_only_message` | Whether only members can submit, and what guests see | Open to everyone |
 | `theme` | The theme forms use | Default |
 | `email_theme` | The theme workflow emails use | Email |

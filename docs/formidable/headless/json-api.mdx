@@ -141,7 +141,7 @@ const response = await fetch(apiUrl + '&endpoint=forms/contact_us/submissions', 
 });
 ```
 
-If it works, you get `201 Created` with `data.submission` (`id` and `handle`) and `data.message`, the form's success message. Spam and duplicates get the same response without `submission`.
+If it works, you get `201 Created` with `data.submission` (`id` and `handle`) and `data.message`, the form's success message. If the form has a [Reference Number](/docs/formidable/building-forms/fieldtypes#reference-number), `data.references` has it by the field's handle. Spam and duplicates get the same response without `submission`.
 
 ### Forms that several people fill in {#hand-offs}
 

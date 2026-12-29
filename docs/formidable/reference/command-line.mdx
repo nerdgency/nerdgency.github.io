@@ -33,6 +33,7 @@ php system/ee/eecli.php formidable:forms
   'formidable:recalculate': 'Recalculates Computed answers on saved submissions: --form=handle, --all, --batch=200, --dry-run.',
   'formidable:drafts:prune': 'Deletes expired drafts and their files: --limit=500. A few are also deleted each time someone saves a draft. On a busy site, run this every day.',
   'formidable:drafts:remind': 'Runs the Draft Reminder workflows for drafts that are due one, once each: --limit=200. Run it from cron, every hour or every day.',
+  'formidable:references:give': 'Gives a Reference Number to submissions sent before the form had one, the oldest first: --form=handle, --dry-run. Any that has one keeps it.',
   'formidable:workflows:work': 'Runs the workflows in Formidable\'s queue and retries failed ones: --limit=50, --status (only counts what is waiting), --json. Run it from cron every minute when the queue is on.',
   'formidable:connections:test': 'Tests every connection that is switched on, for the Connections health check. Run it every day from cron.',
   'formidable:theme:copy': 'Copies parts of a theme into a template group: --theme, --group, --partials=a,b, --replace.',

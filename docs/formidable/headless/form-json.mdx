@@ -59,7 +59,7 @@ You can send it to `submit.url`, as described in [JSON API](/docs/formidable/hea
 
 Use `multipart/form-data` if `submit.multipart` is true.
 
-You'll get `{"success": true, "submission_id": …}` or `{"success": false, "errors": {"handle": "message", …}}`.
+You'll get `{"success": true, "submission_id": …}` (with `references` if the form gives a [Reference Number](/docs/formidable/building-forms/fieldtypes#reference-number)) or `{"success": false, "errors": {"handle": "message", …}}`.
 
 The CSRF token only works in the browser session that got the JSON. A site on another domain should submit through the JSON API with a key.
 

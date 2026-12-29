@@ -315,6 +315,40 @@ Formidable remembers the first page it sees in the visitor's session. It uses th
 
 Then add `include_js="no"` to your form tags, so the script isn't added twice. If you skip this, it only sees pages with a form on them.
 
+### Reference Number {#reference-number}
+
+Gives each submission a number people can quote, such as `APP-2026-0042`. Added in 1.3.
+
+Visitors don't see it on the form. It's given when the form is sent, and it never changes, even if the submission is edited. No two submissions get the same one.
+
+| Setting | What it does |
+| --- | --- |
+| **Next number** | What the next submission gets. |
+| **Starts with** | Letters or numbers to tell this form's references from others, such as `APP`. |
+| **Year** | Include the year it was sent, include it and start again each year, or leave it out. |
+| **Digits** | How many digits to fill with zeros. Four gives `0042`. |
+| **Start at** | The first number. You can raise it later, but lowering it does nothing. |
+
+**Show it to the visitor** by putting its handle in the form's **Success Message** or a workflow email:
+
+```text
+Thanks. Your reference is {field:reference}.
+```
+
+It's also in the submissions list, exports, the submissions tag and the [JSON API](/docs/formidable/headless/json-api). To see it first in the list, put it in the form's **Submission Name**.
+
+**To number only some submissions**, give the field a condition, such as *Kind is Business*.
+
+**Submissions you already have** don't get one by themselves. To number them, oldest first, run this once:
+
+```bash
+php system/ee/eecli.php formidable:references:give --form=applications
+```
+
+- A saved draft gets its number when it's sent. A form that's [handed on](/docs/formidable/submissions/hand-offs) gets it when the last person has finished.
+- Deleting a submission leaves a gap. If your accounting rules need numbers with no gaps, use something else for them.
+- The next number is easy to guess, so don't use one as a password or let people look up a submission by it alone.
+
 ### Signature {#signature}
 
 A box to sign with a mouse, trackpad or finger. You can set its size, pen width and colours, and whether signatures are saved in the submission or as files in an upload destination.

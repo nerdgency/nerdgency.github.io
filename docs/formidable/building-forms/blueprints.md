@@ -19,7 +19,7 @@ These are included:
 | --- | --- |
 | **Contact Us** | Name, email, subject and message, emailed to your team with a copy to the visitor |
 | **Newsletter Signup** | Email, first name and consent to be emailed |
-| **Support Request** | Topic, urgency, details and screenshots, with New, In progress and Resolved statuses and buttons to move a request along |
+| **Support Request** | A reference number, topic, urgency, details and screenshots, with New, In progress and Resolved statuses and buttons to move a request along |
 | **Quote Request** | Contact details, the services needed, budget and timeline |
 | **Appointment Request** | A preferred date and time with a second choice, and Confirm and Decline buttons |
 | **Event Registration** | Name, ticket type, guests, dietary and accessibility needs, with a confirmation email |
