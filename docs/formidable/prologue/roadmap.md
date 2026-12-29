@@ -18,9 +18,7 @@ See the [changelog](./changelog.md).
 
 ## Next
 
-Planned for 1.3:
-
-- **Hand-offs**: one form filled in by several people, such as a parent finishing what their child started.
+Version 1.3. The [changelog](./changelog.md#next-release) has what's ready so far.
 
 ## Exploring
 

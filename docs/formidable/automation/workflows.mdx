@@ -33,6 +33,8 @@ Choose **Add Workflow** on the form's **Workflows** tab.
 | **Submission Action** | Someone uses a [submission action](/docs/formidable/submissions/submission-actions#with-workflows). |
 | **Submission Assigned** | Someone is given the submission. |
 | **Mentioned in a Note** | A [note](/docs/formidable/submissions/managing-submissions#notes) mentions someone with @. |
+| **Handed Off** | Someone has finished their part, and it's the [next person's](/docs/formidable/submissions/hand-offs) turn. |
+| **Hand-off Reminder** | They haven't finished after the number of days you set. |
 | **Draft Saved** | A visitor [saves the form](/docs/formidable/submissions/save-and-resume) to finish later. |
 | **Draft Reminder** | A saved draft hasn't been finished after the number of days you set. |
 
@@ -180,7 +182,7 @@ To choose by an answer, add a workflow for each person with a condition, such as
 
 ## Email whoever is dealing with it {#tell-your-team}
 
-To tell people when they're given a submission, add a workflow with the event **Submission Assigned** and choose **Send an email**. Add a recipient of the type **Assigned or mentioned**, and pick **Whoever it's assigned to**.
+To tell people when they're given a submission, add a workflow with the event **Submission Assigned** and choose **Send an email**. Add a recipient of the type **Assigned, mentioned or handed to**, and pick **Whoever it's assigned to**.
 
 For notes, use the event **Mentioned in a Note** and pick **Whoever the note mentions**.
 

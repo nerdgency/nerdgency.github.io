@@ -143,6 +143,21 @@ const response = await fetch(apiUrl + '&endpoint=forms/contact_us/submissions', 
 
 If it works, you get `201 Created` with `data.submission` (`id` and `handle`) and `data.message`, the form's success message. Spam and duplicates get the same response without `submission`.
 
+### Forms that several people fill in {#hand-offs}
+
+If a form is [handed from one person to the next](/docs/formidable/submissions/hand-offs), `GET forms/{handle}` has only the first person's part, and that's all a submission can answer. The response's `waiting_for` says who's next.
+
+Use the `formidable_handoff` value from their link for the next part. It needs **Submit forms**:
+
+```text title="Requests"
+GET  …&endpoint=forms/camp/handoffs/{token}
+POST …&endpoint=forms/camp/handoffs/{token}
+```
+
+`GET` returns `for`, `expires_at`, `answers` with what they may see, and `form` with the [form JSON](/docs/formidable/headless/form-json) for their part. Send their answers with `POST`, as you would a new submission. A link that's been used or has expired gets a 404.
+
+A form that's only filled in through the API has no page to link to, so set **Page** on the hand-off.
+
 ## Turning it off {#switching-it-off}
 
 ```php title="system/user/config/config.php"

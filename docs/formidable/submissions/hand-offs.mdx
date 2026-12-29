@@ -1,0 +1,136 @@
+---
+title: Hand-offs
+description: Pass a form from one person to the next, such as a child to their guardian or an employee to their manager.
+keywords:
+  - formidable
+  - hand-off
+  - guardian consent
+  - approval
+  - multiple people
+---
+
+# Hand-offs
+
+One form can be filled in by several people, each with their own part:
+
+- a child registers for camp, and their guardian adds consent and medical details;
+- an employee asks for time off, and their manager adds a decision;
+- an applicant applies, and a referee writes the reference.
+
+When one person finishes, the next gets a link to their part. It's all one submission. Added in 1.3.
+
+## Set it up
+
+<Steps>
+  <Step title="Put each person's questions on their own page">
+
+A person can have more than one page.
+
+  </Step>
+  <Step title="Say who fills in the page">
+
+In the builder, choose the name of the page where the next person starts, and turn on **Someone else fills in from here**. They fill in that page and the ones after it, up to the next page that's handed on.
+
+  </Step>
+  <Step title="Choose who they are">
+
+| Setting | What it is |
+| --- | --- |
+| **Who they are** | What to call them, such as *Guardian*. |
+| **Send their link to** | The answer to an Email field on an earlier page, an address you type, a role or a member. |
+| **They have to log in** | Off by default. On, the link only works for the member it was sent to, someone with the role, or a member with the same email address. |
+| **Earlier answers they see** | All of them except encrypted ones, the ones you choose, or none. |
+| **Link expires after** | Days. Leave blank for no limit. |
+| **Remind them after** | Days. They're reminded once. |
+| **Message to the person before** | What they see when their part is done. |
+| **Page** | Where the link goes. Leave blank for the page the form was filled in on. |
+
+  </Step>
+  <Step title="Check the email">
+
+The first time you save a hand-off, Formidable adds a workflow called **Send the next person their link**. Change its words on the form's **Workflows** tab, or turn it off and send the link yourself.
+
+  </Step>
+</Steps>
+
+<Screenshot
+  img={require('@site/static/img/screenshots/formidable/hand-off.png')}
+  alt="A guardian's part of a camp registration: the camper's answers in a box, then the guardian's own questions"
+  caption="What the guardian sees"
+  captured="ExpressionEngine 7.5.27, demo data"
+/>
+
+The form has to store its submissions. If you use reminders, `formidable:drafts:remind` needs to run every day from [cron](/docs/formidable/submissions/save-and-resume), and it reminds people about drafts too.
+
+## What each person can do
+
+- They only see their own questions. They can't change an earlier answer, or answer someone else's.
+- [Conditions](/docs/formidable/building-forms/conditions) can use earlier answers, even ones the person can't see. If all of someone's pages are hidden, they're skipped. For example, only ask for a guardian if the camper is under 18.
+- The link works once. After that, or when you send a new one, it stops.
+- The first person can [save and continue later](/docs/formidable/submissions/save-and-resume). The others can't yet, so they need to finish in one go.
+
+:::warning A link isn't proof of who someone is
+The link goes to whoever can read that inbox. If a child types their own address for their guardian's, they get the link. When it matters, turn on **They have to log in**, or send it to a role or member you've chosen.
+:::
+
+## When it counts
+
+The submission isn't finished until the last person is done. Until then, it isn't counted, doesn't use up a place on a form with a limit, and isn't in your templates or the [JSON API](/docs/formidable/headless/json-api#hand-offs). If the form closes or fills up first, it can't be finished on the site.
+
+When everyone has finished, **Submission Created** workflows run with all the answers. To do something as soon as one part is done, such as telling the office, use the **Handed Off** event. The **Waiting for** condition says who's next.
+
+## In the control panel
+
+Submissions that aren't finished are in the form's list and on its [board](/docs/formidable/submissions/managing-submissions#board). **Waiting For** says who they're with. You can filter by it.
+
+Open one to see when they were asked, and their link. You can:
+
+- **Send a new link**, if theirs has expired or the address was wrong. Correct the address and save first.
+- **Finish without them**, if they've told you their answers or aren't needed. Fill in their answers and save first. Then the submission is finished, and its workflows run.
+
+Everything that happens is on the **Notes and activity** tab. Submissions nobody finishes are deleted with **Delete Submissions After**, if you've set it.
+
+## In the email
+
+| Variable | What it is |
+| --- | --- |
+| `{handoff_url}` | Their link. |
+| `{handoff_name}` | What you've called them, such as *Guardian*. |
+| `{handoff_due}` | The day the link stops working, if it does. |
+
+`{submission_answers}` has every answer so far, including ones you've chosen not to show them. Leave it out of their email if that matters.
+
+## In your own templates
+
+Themes show the earlier answers for you. With your own markup, `{form_fields}` puts them above the fields. To place them yourself:
+
+```ee title="templates/default_site/camp.group/index.html"
+{exp:formidable:form form_handle="camp"}
+    <form {form_attributes}>
+        {form_meta}
+        {if form_is_handed_off}
+            <h2>{form_stage_name}</h2>
+            <dl>
+                {earlier_answers}
+                    <dt>{answer_name}</dt>
+                    <dd>{if answer_image}<img src="{answer_image}" alt="">{if:else}{answer_value}{/if}</dd>
+                {/earlier_answers}
+            </dl>
+        {/if}
+        {form_fields}
+    </form>
+{/exp:formidable:form}
+```
+
+| Variable | What it is |
+| --- | --- |
+| `{form_is_handed_off}` | Whether this is someone's part from a link. |
+| `{form_stage}`, `{form_stage_name}` | Which part it is, from 1, and who it's for. |
+| `{form_earlier_answers}` | The theme's version of the answers. |
+| `{form_handed_off}` | After someone sends their part, whether it's now the next person's turn. `{form_success_message}` has your message to them. |
+
+If a link can't be used, the tag shows why instead of the form. You can place this yourself with `{if form_closed}`. `{form_closed_reason}` is `handoff`.
+
+:::caution
+Don't cache these forms. And if you show members their own submissions, a finished one includes everybody's answers.
+:::

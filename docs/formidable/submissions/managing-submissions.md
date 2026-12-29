@@ -199,6 +199,10 @@ To encrypt answers, turn on **Encrypt Stored Value** on a field's **Advanced** t
 - [`submission_handle=`](/docs/formidable/reference/tags/form#submission-handle) on the form tag lets visitors [edit their answers](/docs/formidable/submissions/front-end-editing).
 - The [JSON API](/docs/formidable/headless/json-api) can list, read and create submissions.
 
+## Waiting for someone else {#waiting}
+
+On a form with [hand-offs](/docs/formidable/submissions/hand-offs), a submission is listed as soon as the first person has done their part. **Waiting For** says who's next. See [When someone doesn't finish](/docs/formidable/submissions/hand-offs#in-the-control-panel).
+
 ## Reports
 
 A form's **Report** tab covers the last 7 days, 30 days, 12 weeks or 12 months:

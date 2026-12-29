@@ -106,5 +106,9 @@
   "one-at-a-time": {
     "capturedAt": "2026-12-28",
     "expressionEngine": "ExpressionEngine 7.5.27"
+  },
+  "hand-off": {
+    "capturedAt": "2026-12-28",
+    "expressionEngine": "ExpressionEngine 7.5.27"
   }
 }

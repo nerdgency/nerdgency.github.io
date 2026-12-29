@@ -57,6 +57,7 @@ const sidebars = {
       f('submissions/submission-actions'),
       f('submissions/front-end-editing'),
       f('submissions/save-and-resume'),
+      f('submissions/hand-offs'),
       f('submissions/spam-and-security'),
       f('submissions/sealed-forms'),
     ]),

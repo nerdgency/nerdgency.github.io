@@ -146,6 +146,14 @@ Shows only this page of a multi-page form, with one submit button, and saves it 
 
 </Param>
 
+<Param tag="form" name="part" example='part="page:2|field:consent"'>
+
+Shows only some of the form: `page:2`, `section:Contact` or `field:email`, or several separated by `|`. Pages and sections go by name or id, and pages by number too. Only those fields are checked and saved.
+
+With `submission_handle=`, it edits those answers and leaves the rest alone. Without it, the submission has only those answers. For a form that several people fill in, use [hand-offs](/docs/formidable/submissions/hand-offs) instead. Added in 1.3.
+
+</Param>
+
 ### Appearance
 
 <Param tag="form" name="theme" default="the form's, then the site's, then default" example='theme="bootstrap"'>
