@@ -26,7 +26,7 @@ To add a whole form to an entry, use the [Formidable Form](/docs/formidable/disp
 
 One line of text. **Maximum Length** sets the most characters allowed.
 
-| Setting (**Text** tab) | What it does |
+| Setting (under **Limits and Options**) | What it does |
 | --- | --- |
 | **Character Counter** | Shows how much of the Maximum Length has been used, such as "23 of 100 characters". You need to set a Maximum Length first. |
 | **Format** | Only accepts a Canadian postal code, a US ZIP code, a UK postcode or your own pattern. |
@@ -45,13 +45,13 @@ Several lines of text. It can have a **Character Counter**, as [Text](#text) doe
 
 An email address. New Email fields come with the `email` rule, which checks the address on the server. Turn on **Allow as Workflow Recipient** if a workflow should email this address.
 
-To catch typing mistakes, turn on **Ask for It Twice** on the **Confirmation** tab. The form isn't accepted if the two addresses differ. Only the first is saved.
+To catch typing mistakes, turn on **Ask for It Twice** under **Confirmation**. The form isn't accepted if the two addresses differ. Only the first is saved.
 
 ### Telephone {#tel}
 
 A phone number. Phones show their number pad for it. Any format is accepted unless you add a rule, such as `startsWith`.
 
-Turn on **International Numbers** on the **Phone Number** tab to add a list of countries:
+Turn on **International Numbers** under **Phone Number** to add a list of countries:
 
 - Visitors pick a country and type the number as they would at home, or type the full number starting with `+`.
 - The number is checked against that country's rules. This can't tell you whether anyone actually has the number.
@@ -81,7 +81,7 @@ A colour picker, saved as a hex value. Add the `hexColor` rule to check it.
 
 ### Checkbox {#checkbox}
 
-One tick box, such as "I agree to the terms". The **Checkbox** tab sets what's saved when it's ticked and when it isn't.
+One tick box, such as "I agree to the terms". **Checkbox** in its settings sets what's saved when it's ticked and when it isn't.
 
 ### Toggle {#toggle}
 
@@ -91,7 +91,7 @@ A [Checkbox](#checkbox) that looks like a switch. It has the same settings.
 
 A tick box beside a statement, such as "I agree to the [privacy policy](https://example.com/privacy)". It keeps a record of what the visitor agreed to.
 
-| Setting (**Consent** tab) | What it does |
+| Setting (under **Consent**) | What it does |
 | --- | --- |
 | **Statement** | What the visitor agrees to. You can use HTML, such as a link to your policy. If it's blank, the field's name is used. |
 | **Agreed value**, **Not agreed value** | What's saved when it's ticked or not. The defaults are `Agreed` and `Not agreed`. |
@@ -103,7 +103,7 @@ A Consent field is never ticked in advance. Turn on **Required** if visitors hav
 
 ### Name {#name}
 
-Boxes for first and last name. On the **Name** tab you can add **Title**, **Middle name** and **Suffix**, change the labels, and choose the **Required parts**. When the field is required, that's first and last name unless you change it.
+Boxes for first and last name. Under **Name** you can add **Title**, **Middle name** and **Suffix**, change the labels, and choose the **Required parts**. When the field is required, that's first and last name unless you change it.
 
 The answer is saved as one name, such as `Ada Lovelace`. The parts are saved too:
 
@@ -113,7 +113,7 @@ The answer is saved as one name, such as `Ada Lovelace`. The parts are saved too
 
 ### Address {#address}
 
-Boxes for **Street address**, **Address line 2**, **City**, **State / Province**, **Postal code** and **Country**. On the **Address** tab you can choose which to show, change the labels, and choose the **Required parts**. When the field is required, that's street, city and postal code unless you change it.
+Boxes for **Street address**, **Address line 2**, **City**, **State / Province**, **Postal code** and **Country**. Under **Address** you can choose which to show, change the labels, and choose the **Required parts**. When the field is required, that's street, city and postal code unless you change it.
 
 The answer is saved on one line, such as `1 Main St, Springfield, IL 62701, United States`. The parts work the same way as a Name's, such as `{field:HANDLE:city}` in an email.
 
@@ -135,7 +135,7 @@ The value is in the page's HTML, and anyone can edit it before submitting. Don't
 
 ### File {#file}
 
-A file upload. On the **File** tab, choose the ExpressionEngine **upload destination**, a subfolder if you want one, and whether to allow several files. Cloud storage works too, through an ExpressionEngine file adapter.
+A file upload. Under **File**, choose the ExpressionEngine **upload destination**, a subfolder if you want one, and whether to allow several files. Cloud storage works too, through an ExpressionEngine file adapter.
 
 - The upload destination decides which file types and sizes are allowed. Change them in **Files › Upload Directories**.
 - Uploads appear in ExpressionEngine's file manager like any other file.
@@ -161,7 +161,7 @@ A date and time, saved as `2026-10-12T14:30`.
 
 A start and an end date, such as for a booking or a leave request.
 
-| Setting (**Date Range** tab) | What it does |
+| Setting (under **Date Range**) | What it does |
 | --- | --- |
 | **Earliest Date**, **Latest Date** | The first and last days allowed. Use a date such as `2026-07-01`, `today`, or a time from today such as `+2 weeks` or `-3 days`. |
 | **Shortest**, **Longest** | How many days, counting the first and last. One night away is 2 days. |
@@ -187,7 +187,7 @@ A week of the year in ISO 8601 format, saved as `2026-W42`.
 
 ## Options
 
-Select, Multi-select, Checkboxes, Radio Buttons, Rating, Scale, Image Choice and Image Choices all have an **Options** tab where you set their choices.
+Select, Multi-select, Checkboxes, Radio Buttons, Rating, Scale, Image Choice and Image Choices all have an **Options** heading, where you set their choices.
 
 ### Select {#select}
 
@@ -207,7 +207,7 @@ A list where visitors pick one choice.
 
 ### Rating {#rating}
 
-Stars, from 1 to 5 unless you change the range on the **Options** tab. Conditions and filters treat the answer as a number, so you can look for *4 or more*.
+Stars, from 1 to 5 unless you change the range under **Options**. Conditions and filters treat the answer as a number, so you can look for *4 or more*.
 
 Change the colours with the `--formidable-rating-on` and `--formidable-rating-off` CSS properties. Keep a contrast of at least 3:1 against the background.
 
@@ -219,7 +219,7 @@ A row of numbered buttons, from 0 to 10 unless you change it. Use it for questio
 
 ### Image Choice {#image_choice}
 
-One choice from a set of picture cards. On the **Options** tab, type each choice's value and label, then use **Choose image** to pick or upload a picture. Pictures only work with **Manual** choices. A choice without a picture shows its label.
+One choice from a set of picture cards. Under **Options**, type each choice's value and label, then use **Choose image** to pick or upload a picture. Pictures only work with **Manual** choices. A choice without a picture shows its label.
 
 You can style the cards with these CSS properties: `--formidable-image-choice-accent` for the chosen card, `--formidable-control-line` for the edge of the others, and `--formidable-image-choice-size` for the width. In your own markup, `{image}` is the picture's address.
 
@@ -229,7 +229,7 @@ An Image Choice where visitors can pick more than one.
 
 ### Matrix {#matrix}
 
-Several statements answered on the same scale, such as "The staff were friendly" from *Strongly disagree* to *Strongly agree*. On the **Matrix** tab, type the **Statements** and **Choices**, one per line.
+Several statements answered on the same scale, such as "The staff were friendly" from *Strongly disagree* to *Strongly agree*. Under **Matrix**, type the **Statements** and **Choices**, one per line.
 
 Each answer is saved as `Statement: Choice`, such as `Staff: Agree; Room: Neutral`. A condition can look for *Matrix is any of "Room: Strongly disagree"*.
 
@@ -241,7 +241,7 @@ On a phone, the choices are stacked under each statement. A Matrix can't go in a
 
 Choices that visitors put in order. They can drag them or use the buttons beside each one. Without JavaScript, they get a dropdown for each position.
 
-On the **Options** tab, add choices from [any source](#where-choices-come-from). Set **How Many to Rank** to ask for only the top few, or leave it blank to rank them all.
+Under **Options**, add choices from [any source](#where-choices-come-from). Set **How Many to Rank** to ask for only the top few, or leave it blank to rank them all.
 
 Nothing is ranked until the visitor moves a choice or selects **Keep this order**. If the field is **Required**, they have to fill every position.
 
@@ -266,7 +266,7 @@ You can leave out choices you don't want. Manual, Recipients, built-in and numbe
 
 ### Choices that depend on another field
 
-One field's choices can depend on another field's answer, such as showing only the chosen country's states. Set **Depends On** on the second field's **Options** tab. Then:
+One field's choices can depend on another field's answer, such as showing only the chosen country's states. Set **Depends On** under the second field's **Options**. Then:
 
 - For **Manual** choices, use the **Parent** column to say which answer each choice belongs to. Separate several with commas. A choice with no parent always shows.
 - The **States & Provinces** built-in list already knows each state's country, by code (`CA`) and by name (`Canada`).
@@ -277,7 +277,7 @@ You can chain fields, such as region, then country, then state.
 
 ### Offering "Other" {#offering-other}
 
-Select, Checkboxes and Radio Buttons can have an **Other** choice with a box to write in. Turn on **Offer "Other"** on the **Options** tab. You can change what it's called.
+Select, Checkboxes and Radio Buttons can have an **Other** choice with a box to write in. Turn on **Offer "Other"** under **Options**. You can change what it's called.
 
 What the visitor writes is saved as their answer. Conditions can check what was written, but not whether Other was chosen.
 
@@ -386,7 +386,7 @@ A value calculated from other fields, such as a total or an age. See [Computed f
 
 ## At a glance
 
-This table shows how each fieldtype saves its answer. "Rules added to new fields" are on a new field's **Validation** tab, and you can remove them.
+This table shows how each fieldtype saves its answer. "Rules added to new fields" are on a new field's **Rules** tab, and you can remove them.
 
 <FieldtypeTable storage />
 

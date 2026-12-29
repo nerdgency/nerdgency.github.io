@@ -16,13 +16,13 @@ Fields that are hidden by [conditions](./conditions.md), or on a skipped page or
 
 ## Required fields
 
-Turn on **Required** on a field's **Validation** tab. To require it only sometimes, use **Require if** on the **Conditions** tab. For example, require *Phone* if *Contact me by* is *Phone*.
+Turn on **Required** on a field's **Rules** tab. To require it only sometimes, use **Require if** on the same tab. For example, require *Phone* if *Contact me by* is *Phone*.
 
 Required fields also get the HTML `required` attribute, so most browsers point them out before the form is sent.
 
 ## Rules
 
-Add rules on the same **Validation** tab. They're ExpressionEngine's own rules. Some take a value in brackets, such as `minLength[8]` or `enum[red|green|blue]`.
+Add rules on the same tab. They're ExpressionEngine's own rules. Some take a value in brackets, such as `minLength[8]` or `enum[red|green|blue]`.
 
 Some settings add a rule for you. A Text field's **Maximum Length** adds a `maxLength` rule, and new Email fields come with the `email` rule. These are the rules you can use:
 
@@ -68,7 +68,7 @@ Select, Multi-select, Checkboxes and Radio Buttons only accept the choices you o
 
 ## Unique answers {#unique}
 
-Use this for one entry per email address, or a ticket code that works once. On the field's **Validation** tab, turn on **Must Be Unique**. If someone gives an answer that's already in another submission of the form, they're asked to change it.
+Use this for one entry per email address, or a ticket code that works once. On the field's **Rules** tab, turn on **Must Be Unique**. If someone gives an answer that's already in another submission of the form, they're asked to change it.
 
 | Setting | What it does |
 | --- | --- |

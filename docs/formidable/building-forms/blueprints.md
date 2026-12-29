@@ -98,7 +98,7 @@ If something can't be matched, you'll see it listed before and after the form is
 - A workflow is **switched off** if it has no recipients or URL, or its connection or channel isn't there.
 - A workflow that makes entries or members is left out if you don't have the **Set up entry workflows** or **Set up member workflows** permission.
 - A submission action is switched off if any of its roles are missing.
-- A File field needs an upload destination before it will accept files. Choose one on its **File** tab.
+- A File field needs an upload destination before it will accept files. Choose one under **File** in its settings.
 - If a handle is already used, a number is added.
 
 Files exported from older versions of Formidable can still be imported.

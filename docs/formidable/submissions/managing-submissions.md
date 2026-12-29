@@ -194,7 +194,7 @@ Exports include encrypted answers if you have the **View encrypted answers** per
 
 ## Statuses
 
-Statuses track progress, such as "New", "In progress" and "Done". Each has a name, a handle and a colour. Set up the site's in **Configuration › Statuses**, or a form's own on its **Statuses** tab. You can reorder them.
+Statuses track progress, such as "New", "In progress" and "Done". Each has a name, a handle and a colour. Set up the site's in **Configuration › Forms › What's kept**, or a form's own on its **Statuses** tab. You can reorder them.
 
 In templates, filter with `status="new|read"` on `{exp:formidable:submissions}`. The JSON API has `status=` too.
 
@@ -226,7 +226,7 @@ A form's **Report** tab covers the last 7 days, 30 days, 12 weeks or 12 months:
 - **By status**, using the status each submission has now.
 - **Workflow runs** that succeeded, failed or were skipped. The [workflow log](/docs/formidable/automation/workflow-log) only keeps 30 days unless you change `formidable_workflow_log_days`, so longer periods may be incomplete. The tab tells you if so.
 - **Answers** to each field with choices:
-  - Select, Checkboxes, Radio Buttons and other fields with an **Options** tab show how many people picked each choice, and what share of the answers that is. When people can pick more than one, the shares add up to more than 100%. The 15 most picked are shown if there are more.
+  - Select, Checkboxes, Radio Buttons and other fields with **Options** show how many people picked each choice, and what share of the answers that is. When people can pick more than one, the shares add up to more than 100%. The 15 most picked are shown if there are more.
   - Rating and Scale also show the average.
   - [Matrix](/docs/formidable/building-forms/fieldtypes#matrix) fields show a table with a row for each statement.
   - [Ranking](/docs/formidable/building-forms/fieldtypes#ranking) fields show each choice's average position, how often it came first and how many people ranked it.
@@ -239,7 +239,7 @@ You need the **View submissions** [permission](/docs/formidable/control-panel/pe
 
 ## Deleting old submissions
 
-Set **Delete Submissions After (Days)** on a form's **General** tab, or for the whole site in **Configuration › Forms**. The form's setting is used first, and `0` keeps that form's submissions forever. Nothing is deleted unless you set this.
+Set **Delete Submissions After (Days)** under **What's kept** on a form's **Settings** tab, or for the whole site in **Configuration › Forms**. The form's setting is used first, and `0` keeps that form's submissions forever. Nothing is deleted unless you set this.
 
 Run this command every day from cron:
 

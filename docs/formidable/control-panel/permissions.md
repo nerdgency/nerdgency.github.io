@@ -43,7 +43,7 @@ When you update to 1.2, every role with **View submissions** or **Manage submiss
   img={require('@site/static/img/screenshots/formidable/permissions.png')}
   alt="The Permissions screen, with each of Formidable's permissions and the roles that hold it"
   caption="Formidable › Permissions"
-  captured="ExpressionEngine 7.5.26, demo data"
+  captured="ExpressionEngine 7.5.27, demo data"
 />
 
 ## What members see

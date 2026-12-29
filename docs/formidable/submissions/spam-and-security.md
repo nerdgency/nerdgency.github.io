@@ -17,10 +17,10 @@ Every form has spam protection and security checks from the start. This page exp
 
 | Protection | On by default | What it does | Settings |
 | --- | --- | --- | --- |
-| **Honeypot** | Yes | Adds a hidden text box. People can't see it, but bots fill it in and are refused. | **Enable honeypot** on the form or in **Configuration › Spam**. It's called `formidable_hp`. Rename it with `honeypot=`. |
+| **Honeypot** | Yes | Adds a hidden text box. People can't see it, but bots fill it in and are refused. | **Enable honeypot** on the form or in **Configuration › Forms › Spam protection**. It's called `formidable_hp`. Rename it with `honeypot=`. |
 | **JavaScript honeypot** | No | Adds a box that a script fills in. Bots that don't run JavaScript are refused. | **Enable JavaScript honeypot**. It's called `_formidable_js_ok`. Rename it with `honeypot_js=`. |
-| **Rate limit** | Yes, 5 per 60 seconds | Limits how many submissions one IP address can send. | **Configuration › Spam**, or `$config['formidable_rate_limit']` and `$config['formidable_rate_window']`. `0` turns it off. |
-| **Duplicate detection** | Yes, 30 seconds | Ignores the same answers sent again from the same IP address. The visitor still sees the success message. | **Configuration › Spam**, or `$config['formidable_duplicate_window']`. `0` turns it off. |
+| **Rate limit** | Yes, 5 per 60 seconds | Limits how many submissions one IP address can send. | **Configuration › Forms › Spam protection**, or `$config['formidable_rate_limit']` and `$config['formidable_rate_window']`. `0` turns it off. |
+| **Duplicate detection** | Yes, 30 seconds | Ignores the same answers sent again from the same IP address. The visitor still sees the success message. | **Configuration › Forms › Spam protection**, or `$config['formidable_duplicate_window']`. `0` turns it off. |
 | **CAPTCHA** | No | Adds a **Captcha** (ExpressionEngine's own), **Turnstile** or **hCaptcha** field. | Add the field to the form. Turnstile and hCaptcha need a [connection](/docs/formidable/automation/connections). |
 
 Keep the rate limit on. Without it, a form that emails visitors could be used to send spam.

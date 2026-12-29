@@ -15,7 +15,7 @@ If you lose it, the answers can't be recovered by you, your host or Nerdgency. K
 ## Setting it up
 
 1. Turn on [Encrypt Stored Value](/docs/formidable/building-forms/fields#encryption) for each field you want to seal.
-2. On the form's **General** tab, under **Sealing Key**, choose **Create a key pair**, then **Download private key**.
+2. On the form's **Settings** tab, open **What's kept**. Under **Sealing Key**, choose **Create a key pair**, then **Download private key**.
 3. Save the form.
 
 New submissions are now sealed. The private key is made in your browser and never sent to the site.

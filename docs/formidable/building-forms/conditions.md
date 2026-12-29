@@ -18,7 +18,7 @@ A condition is a rule based on other answers, such as "**Country** is any of Can
 
 ## Fields
 
-A field's **Conditions** tab has two parts:
+**When it's asked**, on a field's **Rules** tab, has two parts:
 
 - **Show if** or **Hide if** decides when the field appears. While it's hidden, its answer isn't checked and is saved as blank.
 - **Require if** makes the field required when its rules are met.

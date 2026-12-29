@@ -10,21 +10,19 @@ keywords:
 
 # Fields
 
-Click a field in the builder to edit it. Its settings are on these tabs, along with others that only some fieldtypes have.
+Click a field in the builder to edit it. Its settings are on three tabs:
 
 | Tab | Settings |
 | --- | --- |
-| **General** | Label, handle, instructions and default value. |
-| **Validation** | Whether it's required, the rules its answer must follow, and whether it must be unique. See [Validation](./validation.mdx). |
-| **Conditions** | When to show, hide or require it. See [Conditions](./conditions.md). |
-| **Advanced** | **Allow as Workflow Recipient**, **Encrypt Stored Value**, **Cast Storage To**, and the Field Library link. |
-| **Templating** | Classes and attributes for its label, input and other parts. See [Regions and attributes](/docs/formidable/displaying-forms/regions-and-attributes). |
+| **Field** | Label, handle, instructions and default value, then whatever its fieldtype adds, such as **Options** or **File**. |
+| **Rules** | Whether it's required, the rules its answer must follow and whether it must be unique (see [Validation](./validation.mdx)), then when to show, hide or require it (see [Conditions](./conditions.md)). |
+| **Advanced** | **Allow as Workflow Recipient**, **Encrypt Stored Value**, **Cast Storage To**, the Field Library link, and classes and attributes for its label, input and other parts. See [Regions and attributes](/docs/formidable/displaying-forms/regions-and-attributes). |
 
 <Screenshot
   img={require('@site/static/img/screenshots/formidable/field-editor.png')}
-  alt="The field editor's General tab for an Email Address field, with its handle, instructions, default value and Insert variable"
+  alt="The field editor's Field tab for an Email field, with its handle, instructions, default value and Insert variable, and its Confirmation settings"
   caption="Editing a field"
-  captured="ExpressionEngine 7.5.26, demo data"
+  captured="ExpressionEngine 7.5.27, demo data"
 />
 
 ## Handles
@@ -41,7 +39,7 @@ Formidable suggests a handle from the label. You can change it later without los
 
 ## Default values
 
-The **default value** is what the field holds when the form opens. For Select, Multi-select, Checkboxes and Radio Buttons, tick the default choices on the **Options** tab instead.
+The **default value** is what the field holds when the form opens. For Select, Multi-select, Checkboxes and Radio Buttons, tick the default choices under **Options** instead.
 
 You can use variables in a default value. **Insert variable** lists them:
 
@@ -64,7 +62,7 @@ You can turn this on at any time. The answers you already have are encrypted too
 
 ### Encrypted uploads
 
-For files, turn on **Encrypt Uploaded Files** on a File field's **File** tab. Files are encrypted before they reach the upload directory, so a copy of the folder or a link to the file is useless on its own.
+For files, turn on **Encrypt Uploaded Files** under **File** on a File field. Files are encrypted before they reach the upload directory, so a copy of the folder or a link to the file is useless on its own.
 
 - **Control panel:** open files from the submission's page. You need **View encrypted answers**, and each view goes in the [access log](/docs/formidable/submissions/spam-and-security#the-access-log).
 - **Templates:** a file's `{url}` works for an hour, for anyone who has it. Don't cache pages that show one. You can't resize encrypted images with `:resize`.

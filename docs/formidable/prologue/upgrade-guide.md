@@ -30,6 +30,7 @@ php system/ee/eecli.php formidable:sync-fieldtypes
 
 You don't need to change your templates. After updating, check this:
 
+- **Where settings are.** Nothing was removed, but some tabs were joined. On a form, General and Templating are now **Settings**. On a field, Validation and Conditions are now **Rules**, and Templating is under **Advanced**. In Configuration, all but Emails and API are under **Forms**. Use **Search settings** if you can't find one.
 - **HubSpot connections.** They keep using HubSpot's v3 API, which HubSpot stops supporting in September 2027. A health check reminds you. See [how to move them to the new API](/docs/formidable/automation/connections#hubspot).
 - **Dotdigital connections.** They keep using v2, which Dotdigital has deprecated. See [how to move them](/docs/formidable/automation/connections#dotdigital).
 - **Salesforce and Constant Contact connections.** They can now renew their own access, once you've filled in the new settings. Until you do, they work as before. See [Older Salesforce and Constant Contact connections](/docs/formidable/automation/connections#access-tokens).

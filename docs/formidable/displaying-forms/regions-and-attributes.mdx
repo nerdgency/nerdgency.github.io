@@ -32,9 +32,9 @@ You can set attributes in several places. They're applied in this order, and **l
 
 1. **Formidable itself:** what a form needs to work, such as a field's `id` and `name` and the form's `action`.
 2. **Fieldtype group**, then **fieldtype**, under **Registry**.
-3. **The site**, on **Configuration › Templating**.
-4. **The form**, on its **Templating** tab.
-5. **The field**, on its **Templating** tab.
+3. **The site**, on **Configuration › Forms**.
+4. **The form**, on its **Settings** tab.
+5. **The field**, on its **Advanced** tab.
 6. **The tag**, first with `REGION:attribute:NAME=` for every one, then `field:HANDLE:REGION:attribute:NAME=` for one field.
 
 ### Classes are added together {#class-appends-everything-else-replaces}
@@ -60,9 +60,9 @@ In the control panel, tick **Replace the classes from above**.
 
 If you don't set anything for a region, it keeps what was set before. The editor shows where each inherited value comes from.
 
-## In the control panel: Templating
+## In the control panel: Classes and attributes {#in-the-control-panel-templating}
 
-The **Templating** tab is in the same form everywhere: on fieldtypes, Configuration, forms and fields.
+**Classes and attributes** works the same way in Configuration, on forms and on fields. Fieldtypes have it on their **Templating** tab.
 
 - On the left is a map of the form. Click the part you want to change.
 - **Classes** lists them, with inherited ones first.

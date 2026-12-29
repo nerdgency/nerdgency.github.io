@@ -47,7 +47,7 @@ At the top of the page, Formidable checks its setup and tells you how to fix any
 | **Older connections** | No connection uses an API its service is retiring. | Open the connection and change its **API Version**, then send the form once to check. See [HubSpot](/docs/formidable/automation/connections#hubspot). |
 | **Access that runs out** | No connection uses a pasted access token that can't be renewed. | Set the connection up to renew itself. See [Older Salesforce and Constant Contact connections](/docs/formidable/automation/connections#access-tokens). |
 | **Secure connection** | The site uses `https://`. Local addresses such as `.test` are ignored. | **Settings › URL and Path Settings**. |
-| **Spam protection** | Every form guests can use has a honeypot or CAPTCHA, and the limit on repeat submissions is on. | The **Forms** screen, or **Configuration › Spam**. |
+| **Spam protection** | Every form guests can use has a honeypot or CAPTCHA, and the limit on repeat submissions is on. | The **Forms** screen, or **Configuration › Forms › Spam protection**. |
 | **Sensitive answers** | No unencrypted field has a name that suggests something private, such as a passport number, date of birth or medical detail. It only looks at the name, so it can miss some or get it wrong. | Turn on **Encrypt Stored Value** on the field's **Advanced** tab. |
 | **Encrypted answers in email** | No email includes an encrypted answer. | Link to the submission instead. |
 | **Upload types** | Every File field's upload directory limits which file types it accepts. | Change the upload directory's settings. |
@@ -61,7 +61,7 @@ You only see the checks that apply to your site. Problems also show on the [dash
 
 ## Finding a setting
 
-Type in **Search settings** to find settings on any tab. Clear the box or press Esc to go back.
+Type in **Search settings** to find settings on any tab. A form's **Settings** tab has the same search. Clear the box or press Esc to go back.
 
 ## Settings fixed in config.php
 

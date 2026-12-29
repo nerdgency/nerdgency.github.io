@@ -52,19 +52,24 @@ Visitors can't change settings made on the tag.
 
 **Formidable › Configuration** holds the settings for the whole site:
 
-| Group | What's there |
+| Tab | What's there |
 | --- | --- |
-| **Forms** | `return`, `return_on_error`, `success_message`, and members only and its message. |
-| **Templating** | The theme, whether forms show a page or [a question at a time](/docs/formidable/displaying-forms/one-question-at-a-time), the grid, where instructions go, and classes and attributes for every form. See [Regions and attributes](/docs/formidable/displaying-forms/regions-and-attributes). |
+| **Forms** | How every form works unless it says otherwise, under the same headings as a form's own **Settings** tab: what happens after it's sent, who can send it, save and finish later, what's kept and for how long, spam protection, the theme and layout, and [classes and attributes](/docs/formidable/displaying-forms/regions-and-attributes). |
 | **Emails** | The logo, colours and footer on every workflow email, and the email theme. See [Your logo and colours](/docs/formidable/automation/email-notifications#look). |
-| **Spam** | The honeypots, disabling the submit button, the limit per IP address and the time allowed between duplicates. |
 | **API** | Whether your own pages can use the JSON API without a key, and whether members can read their own submissions. See [JSON API](/docs/formidable/headless/json-api). |
-| **Submissions** | What's saved by default, and how submissions are named. |
-| **Statuses** | The statuses submissions can have. |
+
+<Screenshot
+  img={require('@site/static/img/screenshots/formidable/form-settings.png')}
+  alt="A form's Settings tab, with one heading open and the closed ones showing what's set under them"
+  caption="A form's Settings tab"
+  captured="ExpressionEngine 7.5.27, demo data"
+/>
+
+A closed heading shows what's set under it. On a form, a dot marks a setting that differs from the site's, and **Use the site's** changes it back.
 
 ## config.php
 
-Some settings go in `system/user/config/config.php`, and start with `formidable_`. You can also change `formidable_rate_limit`, `formidable_rate_window` and `formidable_duplicate_window` in **Configuration › Spam**. If you set them in both places, `config.php` is used.
+Some settings go in `system/user/config/config.php`, and start with `formidable_`. You can also change `formidable_rate_limit`, `formidable_rate_window` and `formidable_duplicate_window` in **Configuration › Forms › Spam protection**. If you set them in both places, `config.php` is used.
 
 ```php title="system/user/config/config.php"
 $config['formidable_rate_limit'] = 20;     // submissions per IP per window; 0 turns the limit off

@@ -35,7 +35,7 @@ A list is a set of choices that several forms can use. Change it here and every 
 
 ## Attributes
 
-These are the HTML attributes suggested on the **Templating** tab. See [Regions and attributes](/docs/formidable/displaying-forms/regions-and-attributes).
+These are the HTML attributes suggested under **Classes and attributes**. See [Regions and attributes](/docs/formidable/displaying-forms/regions-and-attributes).
 
 ## Themes
 
