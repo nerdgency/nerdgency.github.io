@@ -53,6 +53,7 @@ At the top of the page, Formidable checks its setup and tells you how to fix any
 | **Public uploads** | Forms with encrypted fields don't save uploads in a folder anyone can open. Cloud storage isn't checked. | Turn on [Encrypt Uploaded Files](/docs/formidable/building-forms/fields#encrypted-uploads), or use a folder outside the web root. |
 | **Keeping time** | No submission is more than two days past its [Delete Submissions After](/docs/formidable/submissions/managing-submissions#deleting-old-submissions) date. | **Utilities › Delete old submissions**, or run it every day from cron. |
 | **Sealing keys** | Forms with a [Sealing Key](/docs/formidable/submissions/sealed-forms) are sealing their answers. | Turn on **Encrypt Stored Value** for the fields to seal, or add the key again. |
+| **Accessibility** | No form has something in it that would stop someone from using it. | The form's [Accessibility](/docs/formidable/building-forms/accessibility-check) view in the builder. |
 | **Stored credentials** | Connection details and submission activity are [protected against tampering](/docs/formidable/submissions/spam-and-security#built-in-to-every-form). | **Utilities › Upgrade encrypted answers**. |
 
 You only see the checks that apply to your site. Problems also show on the [dashboard](./dashboard.md).

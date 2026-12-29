@@ -41,6 +41,7 @@ const sidebars = {
       f('building-forms/multi-page-forms'),
       f('building-forms/repeating-sections'),
       f('building-forms/computed-fields'),
+      f('building-forms/accessibility-check'),
       f('building-forms/settings'),
       f('building-forms/blueprints'),
     ]),

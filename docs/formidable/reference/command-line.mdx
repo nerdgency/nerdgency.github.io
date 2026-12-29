@@ -20,6 +20,7 @@ php system/ee/eecli.php formidable:forms
   'formidable:forms': 'Lists your forms. Add --json for scripts.',
   'formidable:submissions': 'Lists submissions: --form=handle, --limit=20, --json.',
   'formidable:capture-status': 'Shows which captured forms have changed: --form=handle, --json. See the capture tag.',
+  'formidable:accessibility': 'Lists what would make your forms hard to use for some people, and how to fix it: --form=handle, --json. It fails if it finds a problem.',
   'formidable:seal-encrypted': 'Updates encrypted data saved by older versions to the newer, signed format: --form=handle (skips connections), --dry-run. This is optional. Older data still works, and is updated the next time it is saved.',
   'formidable:sync-fieldtypes': 'Adds any missing fieldtypes and reports problems with existing ones: --dry-run. Also runs after every update.',
   'formidable:person:find': 'Lists the submissions and drafts a member sent, or that have an address in an email field, and why each one matched: --email=address, --member=id, --json.',

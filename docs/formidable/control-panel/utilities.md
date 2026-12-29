@@ -37,6 +37,7 @@ These do the same as the [command-line commands](/docs/formidable/reference/comm
 | --- | --- | --- |
 | **Forms** | List every form | `formidable:forms` |
 | | Check captured forms for changes | `formidable:capture-status` |
+| | Check accessibility | `formidable:accessibility` |
 | | Recalculate computed answers | `formidable:recalculate` |
 | | Export a form | `formidable:form:export` |
 | | Import a form | `formidable:form:import` |
@@ -83,7 +84,7 @@ You need **Run commands**, and the permission for what the command does:
 
 | Commands | You also need |
 | --- | --- |
-| List every form, Check captured forms, Export a form, Import a form, Run queued workflows | Manage forms |
+| List every form, Check captured forms, Check accessibility, Export a form, Import a form, Run queued workflows | Manage forms |
 | List the latest submissions | View submissions |
 | Recalculate, Delete expired drafts, Send draft reminders, Upgrade encrypted answers, Delete old submissions, Encrypt existing files | Manage submissions |
 | Find, Export or Erase one person's submissions, Seal existing answers | Manage submissions and View encrypted answers |
