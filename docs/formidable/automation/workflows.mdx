@@ -148,16 +148,18 @@ Sends the submission to a mailing list or CRM, using a saved [connection](/docs/
 | Setting | What it is |
 | --- | --- |
 | **Connection** | Which saved connection to use. |
-| **Target** | The list, audience or object to add to, if the service needs one. |
-| **Mapping** | Which form field fills in which of the service's fields. |
+| **Where It Goes** | The list, audience or kind of record to add to. Pick it from the menu, or type its ID. |
+| **Field Mapping** | Which form field fills in which of the service's fields. |
 
-You can use `email`, `name`, `first_name`, `last_name`, `phone` and `company` with any service. Formidable translates them to the service's own names. For a custom field, use the service's name for it.
+You can use `email`, `name`, `first_name`, `last_name`, `phone` and `company` with any service. Formidable translates them to the service's own names. For anything else, choose **Other** and start typing. The service's own fields are suggested, and you're told which ones it needs and nothing fills yet. HubSpot doesn't say which it needs, so check the [workflow log](/docs/formidable/automation/workflow-log) after the first run.
+
+The menus are kept for ten minutes. If you've just added a list, choose **Look again**. If the service can't be reached, you can still type the ID and the field names.
 
 ### Previewing a connection
 
 The **Preview** tab shows the service, the target and each value, with the field it comes from. Nothing is sent. The service may use different names, such as `FNAME` for `first_name` in Mailchimp. The [workflow log](/docs/formidable/automation/workflow-log) shows the exact request after a real run.
 
-You'll see a warning if the connection is missing or switched off, nothing is mapped, a mapped field is no longer on the form, a needed email address is missing, or you're sending encrypted answers.
+You'll see a warning if the connection is missing or switched off, nothing is mapped, a mapped field is no longer on the form, a needed email address is missing, a field the service needs isn't mapped, or you're sending encrypted answers.
 
 ## Create or update an entry
 

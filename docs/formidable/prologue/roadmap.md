@@ -20,7 +20,7 @@ See the [changelog](./changelog.md).
 
 Version 1.3. The [changelog](./changelog.md#next-release) lists what's built so far. Still to come:
 
-- **More connections**, and choosing your lists and fields from a menu.
+- **More connections**: Brevo, ActiveCampaign, Slack and Microsoft Teams.
 
 ## Exploring
 

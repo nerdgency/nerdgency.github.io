@@ -83,6 +83,32 @@ class ExampleCrm extends Connection implements PushProviderInterface, TestablePr
 - **`requestJson()`** sends and reads JSON, and waits up to 8 seconds. If the request fails or the status is 400 or higher, it throws an exception. The run then shows as **Failed** in the workflow log, with the service's error message if there is one.
 - **The workflow log** shows what was sent and the response, using `lastExchange()`. Headers aren't saved, because they contain your keys.
 
+## Menus for lists and fields {#menus}
+
+Implement these if your service can say what lists and fields it has. Without them, a workflow asks for an ID and the field names, which works too. Added in 1.3.
+
+```php
+use Nerdgency\Formidable\Library\Interfaces\ListsFieldsInterface;
+use Nerdgency\Formidable\Library\Interfaces\ListsTargetsInterface;
+
+/** What send() takes as its target => its name. */
+public function targets(mixed $connection): array
+{
+    return array_column($this->requestJson('GET', self::API . '/lists', [], $this->auth($connection))['body'], 'name', 'id');
+}
+
+/** `from` says which of the common keys fill it too. */
+public function fields(mixed $connection, string $target): array
+{
+    return [
+        ['key' => 'FIRST', 'label' => 'First name', 'required' => true, 'from' => ['first_name', 'name']],
+        ['key' => 'TOWN', 'label' => 'Town'],
+    ];
+}
+```
+
+The answers are kept for ten minutes. If you throw a `RuntimeException`, its message is shown and the ID can be typed.
+
 ## Access tokens that run out {#access-tokens}
 
 If the service's tokens run out, add the `Nerdgency\Formidable\App\Connections\RenewsAccess` trait. It keeps the token encrypted, and gets a new one when the old one has run out or is refused. Send with `authorisedJson($connection, $method, $url, $body)` instead of `requestJson()`, and write four methods:
