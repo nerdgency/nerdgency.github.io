@@ -140,6 +140,7 @@ Use a form's **General** tab to control when it's open and who can use it:
 | **Accept submissions from** | The form shows a message until this date and time. You can put the date in the message with `{form_opens_at}`. |
 | **Accept submissions until** | The form closes at this date and time. Dates set before 1.2.0 had no time, and close the form at the start of that day. |
 | **Maximum submissions** | The form closes once it has this many submissions. |
+| **One submission per member** | A signed-in member can send the form once. After that they see a message, or what they sent if you turn on **Let Them Change It**. Guests aren't limited, so use it with **Members only**. |
 | **Members only** | Guests see a message instead of the form. This follows the site setting unless you change it here. |
 
 Dates use the site's time zone. Each setting has its own message. To place it yourself in a template, use `{if form_closed}`. See [the form tag](/docs/formidable/reference/tags/form#closed-forms).

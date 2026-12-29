@@ -66,6 +66,28 @@ You can add more ExpressionEngine rules under **Registry › Validation Rules**.
 
 Select, Multi-select, Checkboxes and Radio Buttons only accept the choices you offer. This applies to choices typed on the field, built-in lists and **Recipients**.
 
+## Unique answers {#unique}
+
+Use this for one entry per email address, or a ticket code that works once. On the field's **Validation** tab, turn on **Must Be Unique**. If someone gives an answer that's already in another submission of the form, they're asked to change it.
+
+| Setting | What it does |
+| --- | --- |
+| **Message** | What they see beside the field. |
+| **Capitals Matter** | Treats `ABC12` and `abc12` as different. Email addresses always ignore capitals. |
+| **Only Compare With** | Counts only submissions with these statuses. For example, one *open* request per address. |
+| **Don't Say So** | Thanks them as usual, but doesn't keep the submission or run its workflows. |
+
+- Saved drafts don't count, and changing a submission doesn't clash with itself.
+- It works on fields that hold one short answer, such as Text, Email, Number, Select or Date. It isn't available in repeating sections.
+- It works on encrypted fields, but not on the encrypted fields of a [sealed form](/docs/formidable/submissions/sealed-forms), because your site can't read those answers.
+- Answers you already have count too.
+
+:::note Who can find out
+The message tells anyone who tries an address that it's been used. If that would give something away, such as on a support group's form, turn on **Don't Say So**.
+:::
+
+To limit members instead, see [One submission per member](./forms.mdx#limits-and-access).
+
 ## Changing rules for one render
 
 Use `field:HANDLE:rules=` on the tag to change a field's rules in one place. The rules are added to the field's saved ones. To replace them, start the value with `=`:

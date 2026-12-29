@@ -45,7 +45,7 @@ A form's JSON describes its pages, fields, choices, rules and conditions, how it
 - `computed` has a Computed field's formula, so you can show the result. Any value you send is ignored.
 - `extra` is there if the field has a second input, such as "Other", a confirmation or a phone number's country. It has the input's `name`, `label` and any `options`. For "Other", `choice` is the value that means Other was chosen.
 
-If a guest gets a members-only form, `open` is false and `closed_message` is filled in.
+If a guest gets a members-only form, or a member has already sent one they can only send once, `open` is false and `closed_message` is filled in.
 
 ## Submitting it
 
