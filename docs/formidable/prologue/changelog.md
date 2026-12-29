@@ -62,6 +62,9 @@ To update, replace the two Formidable folders and choose **Update** on the **Add
 - **Error messages in repeating sections** now name the field and the row, such as "Date (row 2)", instead of `date[1]`.
 - **Settings on a field's own page.** Settings that only apply to one choice, such as those on a Computed field's **Computation** tab, were all shown until you changed something.
 - **The Report tab's tables** no longer run past the edge on narrower screens.
+- **The JSON API on older ExpressionEngine 7.5 releases.** If an answer wasn't valid, it replied with a 500 error page instead of saying what was wrong. Its replies could also be kept by a cache. ExpressionEngine 7.5.16 and later weren't affected.
+- **The access log** linked to submissions that had since been deleted. It now says they're deleted.
+- Creating an attribute in the Registry showed a PHP warning on sites that display them.
 
 ## 1.2.2 — 28 December 2026
 
