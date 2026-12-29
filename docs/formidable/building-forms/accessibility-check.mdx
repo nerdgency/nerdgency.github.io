@@ -17,12 +17,28 @@ Choose **Accessibility** beside **Builder** and **Overview**. The number beside 
 
 <Screenshot
   img={require('@site/static/img/screenshots/formidable/accessibility-check.png')}
-  alt="The Accessibility view of a form, listing a picture with no description, two fields called Phone, and a signature field, each with a reason, a fix and an Ignore button"
+  alt="The Accessibility view of a form, listing a picture with no description, a heading with a button to change it to h3, and a signature field, each with buttons to edit, show and ignore it"
   caption="Builder › Accessibility"
   captured="ExpressionEngine 7.5.27, demo data"
 />
 
-Each one says what it found, why it matters and how to fix it. Choose its name to open the field, section or page, or the crosshairs to see it in the builder. The list updates when you save a change.
+Each one says what it found, why it matters and how to fix it. Next to it are buttons to:
+
+- **edit** the field, section or page without leaving the list (the pencil, or its name);
+- **show** it in the builder (the crosshairs);
+- **ignore** it.
+
+The list updates when you save a change.
+
+Three have a button that fixes them for you, because there's only one right answer:
+
+| It finds | The button |
+| --- | --- |
+| A field a browser can't fill in | Adds `autocomplete` with the right value. Only use it if the field asks for the visitor's own details. |
+| A placeholder that repeats the label | Removes the placeholder. |
+| A heading that skips a level | Changes the section's heading to the next level down. |
+
+On a field linked to the [Field Library](/docs/formidable/building-forms/fields#the-field-library), it changes that form's copy only.
 
 In the builder, fields, sections and pages with a problem or a warning have a mark in their corner.
 
