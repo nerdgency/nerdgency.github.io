@@ -33,10 +33,14 @@ These are included:
 | **Expense Claim** | A row for each expense, a total that adds itself up, and receipts, with buttons for Approve, Mark as paid and Send back |
 | **Accessibility Feedback** | What got in someone's way and how they'd like a reply. Only the first question is required. |
 | **Privacy Request** | Someone asks to see, correct or delete their information. Their name and the details are encrypted. |
+| **Contest Entry** | One entry for each email address, a short answer, your rules to agree to, and a button to pick the winner |
+| **Client Intake** | Three pages for a new client: who they are, what they need, and a [review](/docs/formidable/building-forms/fieldtypes#review) of their answers. The private ones are encrypted, and submissions are kept for two years once [deleting old ones](/docs/formidable/submissions/managing-submissions#deleting-old-submissions) is set up. |
 
 Emails to your team are switched off until you choose who gets them. Emails to the visitor work straight away.
 
-Three need something from you first. Submit an Event needs you to choose a channel on its **Make the entry** workflow. The Waiver comes with sample terms, so replace them with your own. The Expense Claim's **Receipts** field needs an upload destination, and its total uses a `$` sign that you can change on the field's **Computation** tab.
+Phone fields ask for the country too, starting with the United States. To start with another, change **Starting Country** on the field's **Phone Number** tab.
+
+Four need something from you first. Submit an Event needs you to choose a channel on its **Make the entry** workflow. The Waiver comes with sample terms, so replace them with your own. The Expense Claim's **Receipts** field needs an upload destination, and its total uses a `$` sign that you can change on the field's **Computation** tab. Contest Entry comes with sample rules to replace, and needs the day it closes, which you set with **Accept submissions until** in the form's [limits](/docs/formidable/building-forms/forms#limits-and-access).
 
 You can also save your own forms as blueprints. If you run several sites from one install, they can all use them.
 
