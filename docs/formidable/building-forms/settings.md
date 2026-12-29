@@ -55,7 +55,7 @@ Visitors can't change settings made on the tag.
 | Group | What's there |
 | --- | --- |
 | **Forms** | `return`, `return_on_error`, `success_message`, members only and its message, and the email theme. |
-| **Templating** | The theme, the grid, where instructions go, and classes and attributes for every form. See [Regions and attributes](/docs/formidable/displaying-forms/regions-and-attributes). |
+| **Templating** | The theme, whether forms show a page or [a question at a time](/docs/formidable/displaying-forms/one-question-at-a-time), the grid, where instructions go, and classes and attributes for every form. See [Regions and attributes](/docs/formidable/displaying-forms/regions-and-attributes). |
 | **Spam** | The honeypots, disabling the submit button, the limit per IP address and the time allowed between duplicates. |
 | **API** | Whether your own pages can use the JSON API without a key, and whether members can read their own submissions. See [JSON API](/docs/formidable/headless/json-api). |
 | **Submissions** | What's saved by default, and how submissions are named. |

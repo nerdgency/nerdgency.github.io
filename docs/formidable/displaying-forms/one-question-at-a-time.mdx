@@ -1,0 +1,79 @@
+---
+title: One question at a time
+description: Show a form a question at a time, with a progress bar, a welcome screen and keyboard shortcuts.
+keywords:
+  - formidable
+  - one question at a time
+  - survey
+  - display
+---
+
+# One question at a time
+
+Any form can fill the screen with one question and move on when the visitor presses Enter or chooses **Next**. It suits surveys, short applications and phones. Added in 1.3.
+
+<Screenshot
+  img={require('@site/static/img/screenshots/formidable/one-at-a-time.png')}
+  alt="A form showing one question, What kind of event is it, with a letter beside each choice, a progress bar and Previous and Next buttons"
+  caption="One question at a time, with the Bootstrap theme"
+  captured="ExpressionEngine 7.5.27, demo data"
+/>
+
+## Turn it on
+
+| Where | How |
+| --- | --- |
+| One form | Its **Templating** tab, **Layout** |
+| Every form | **Configuration › Templating**, **Layout** |
+| One tag | `display="one-at-a-time"` |
+
+The tag comes first, then the form, then the site. So the same form can be a normal form on one page and a question at a time on another:
+
+```ee title="templates/default_site/survey.group/index.html"
+{exp:formidable:form form_handle="survey" display="one-at-a-time"}
+```
+
+It uses the form's theme, so the questions and buttons look like your other forms. People without JavaScript get the normal form.
+
+## Add a welcome screen
+
+On the form's **Templating** tab, fill in **Welcome heading**, **Welcome text** or both. Say what the form is for and how long it takes. **Start button** changes the button's text.
+
+People coming back to a saved draft skip this screen.
+
+## What goes on each screen
+
+- Each field has its own screen, with its page and section headings above it.
+- [Repeating sections](/docs/formidable/building-forms/repeating-sections) are on one screen.
+- An HTML field is shown with the question after it. So are totals and automatic CAPTCHAs.
+- Questions hidden by [conditions](/docs/formidable/building-forms/conditions) are skipped, and aren't in the count.
+
+To keep a group of fields together, such as an address, put them in their own section. Then open the section's settings in the builder and turn on **Keep on one screen**.
+
+## Moving through the form
+
+- **Enter** goes to the next question. In a Textarea it's **Ctrl + Enter**, or **Cmd + Enter** on a Mac.
+- **A letter** picks a choice in Radio Buttons and Checkboxes. The letters are only shown to people using a mouse and keyboard.
+- **Next** checks the answer first. The server checks everything again when the form is sent. If something's wrong, the form opens on that question.
+- **On a multi-page form**, the theme's list of pages still works.
+
+Choosing an answer doesn't move on by itself. That can be confusing for people who use a screen reader or keyboard.
+
+If the form has [save and continue later](/docs/formidable/submissions/save-and-resume), a saved draft opens on the first question that hasn't been answered.
+
+## Change how it looks
+
+Set these in your own CSS:
+
+```css title="assets/css/forms.css"
+#survey {
+  --formidable-steps-height: 80vh; /* the least height, normally 60vh */
+  --formidable-steps-width: 36rem; /* the width, normally 40rem */
+  --formidable-steps-size: 2rem;   /* the question's text, normally 1.5rem */
+  --formidable-steps-bar: #2563eb; /* the progress bar, normally the text colour */
+}
+```
+
+To change the welcome screen's HTML, copy the theme's `_welcome` [part](/docs/formidable/displaying-forms/themes) into your own theme.
+
+With your own markup between the tags, use `{form_attributes}` on your `<form>`. Without it, the whole form may show for a moment as the page loads. The thank-you message replaces the form only if you use a theme's markup. In your own, put the form in `{if form_success}{if:else}…{/if}`.

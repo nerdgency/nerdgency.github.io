@@ -40,7 +40,7 @@ A form's JSON describes its pages, fields, choices, rules and conditions, how it
 - `options` is a list of `{value, label}` pairs, or `null` if the field has no choices. Email addresses in a **Recipients** field are never included.
 - `rules` is a list of `{name, value}` pairs.
 - `attributes` has the attributes you've added, without `id`, `name` and `value`.
-- `templating` has the theme, grid width, where instructions go, and the attributes for each part. `templating.columns` is a field's width on the grid.
+- `templating` has the theme, `display` (`pages` or `one-at-a-time`), grid width, where instructions go, and the attributes for each part. `templating.columns` is a field's width on the grid.
 - `depends_on` is there if a field's choices depend on another field. Each option then has a `parent` list. Only offer options whose `parent` includes the other field's answer, and those with no `parent`.
 - `computed` has a Computed field's formula, so you can show the result. Any value you send is ignored.
 - `extra` is there if the field has a second input, such as "Other", a confirmation or a phone number's country. It has the input's `name`, `label` and any `options`. For "Other", `choice` is the value that means Other was chosen.

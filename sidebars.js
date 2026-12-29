@@ -47,6 +47,7 @@ const sidebars = {
     section('Displaying forms', [
       f('displaying-forms/rendering'),
       f('displaying-forms/themes'),
+      f('displaying-forms/one-question-at-a-time'),
       f('displaying-forms/regions-and-attributes'),
       f('displaying-forms/capturing-forms'),
       f('displaying-forms/forms-in-entries'),

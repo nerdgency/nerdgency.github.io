@@ -20,7 +20,6 @@ See the [changelog](./changelog.md).
 
 Planned for 1.3:
 
-- **One question at a time**, a layout that shows a single question on the screen.
 - **Hand-offs**: one form filled in by several people, such as a parent finishing what their child started.
 
 ## Exploring
