@@ -67,6 +67,7 @@ To update, replace the two Formidable folders and choose **Update** on the **Add
 - **Names in the delete box (security).** The "are you sure?" box for a field, workflow or submission action showed its name as HTML, so a script in a name would run for whoever opened the box. Names are now shown as plain text.
 - **Workflow emails.** `{field:phone}` was printed as it is when the submission was sent before you added the field. It's blank now.
 - **Drafts.** Sorting, searching or paging a form's drafts took you back to its finished submissions.
+- **Hard to read in the light theme:** the green result of a recent workflow run, the number beside **Recent runs**, and the green number on the dashboard.
 - **Connections with a saved key** showed text like `connection.hubspot.access_token_desc` under the key box. The help text is back.
 - **HubSpot refusals.** If HubSpot refused a contact but answered as if all was well, the workflow log said it succeeded. It now says it failed, and why.
 - **Error messages in repeating sections** now name the field and the row, such as "Date (row 2)", instead of `date[1]`.
