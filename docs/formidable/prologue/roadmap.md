@@ -20,7 +20,6 @@ See the [changelog](./changelog.md).
 
 Version 1.3. The [changelog](./changelog.md#next-release) lists what's built so far. Still to come:
 
-- **Adding a submission yourself**, for answers taken by phone or on paper.
 - **More connections**, and choosing your lists and fields from a menu.
 
 ## Exploring

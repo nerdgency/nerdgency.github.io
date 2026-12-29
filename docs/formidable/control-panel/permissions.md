@@ -19,7 +19,7 @@ Super Admins can do everything in Formidable. Other roles can't do anything unti
 | --- | --- |
 | **Manage forms** | Create and edit forms, fields, statuses and workflows. To delete a form that has submissions, you also need **Manage submissions**. |
 | **View submissions** | Read submissions. |
-| **Manage submissions** | Edit, delete and export submissions. |
+| **Manage submissions** | Add, edit, delete and export submissions. |
 | **Manage registry** | Edit fieldtypes, rules, lists, attributes, themes and the site's configuration. |
 | **Manage connections** | Create and edit connections to other services. |
 | **View workflow log** | Read the workflow log, including the answers in it. To run a workflow again, you also need **Manage forms**. |

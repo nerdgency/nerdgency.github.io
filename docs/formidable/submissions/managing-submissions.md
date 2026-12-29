@@ -28,6 +28,20 @@ The list never shows encrypted answers.
   captured="ExpressionEngine 7.5.26, demo data"
 />
 
+## Adding one yourself {#adding}
+
+For answers you got another way, such as by phone or on paper, choose **Add a Submission** above the list. Added in 1.3.
+
+You fill in the form as a visitor would, with its pages and conditions, and the answers are checked the same way.
+
+- **Run Workflows?** is on, so the form does what it always does, such as emailing the person a copy. Turn it off to save the submission quietly.
+- **It works after the form has closed**, or is full. It still counts towards the maximum.
+- **Nobody is recorded as having sent it.** The **Notes and activity** tab says who added it.
+- **CAPTCHAs are left out.** So are defaults about whoever is signed in, such as their email address.
+- **For a form that's [handed on](/docs/formidable/submissions/hand-offs)**, you fill in everyone's part at once.
+
+You need the **Manage submissions** permission. The button isn't there for a form that doesn't [save its answers](#storage-choices).
+
 ## One submission
 
 Open a submission to read its answers, edit them or change its status. The fields are laid out as they are on the form.
