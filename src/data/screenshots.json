@@ -90,5 +90,9 @@
   "builder-selection": {
     "capturedAt": "2026-12-28",
     "expressionEngine": "ExpressionEngine 7.5.27"
+  },
+  "member-workflow": {
+    "capturedAt": "2026-12-28",
+    "expressionEngine": "ExpressionEngine 7.5.27"
   }
 }

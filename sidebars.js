@@ -63,6 +63,7 @@ const sidebars = {
       f('automation/workflows'),
       f('automation/email-notifications'),
       f('automation/channel-entries'),
+      f('automation/members'),
       f('automation/connections'),
       f('automation/workflow-log'),
     ]),

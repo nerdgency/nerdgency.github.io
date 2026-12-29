@@ -1,0 +1,105 @@
+---
+title: Create or update members
+description: Make a member from a submission, or let members update their own details with a form.
+keywords:
+  - formidable
+  - members
+  - registration form
+  - profile form
+  - workflows
+---
+
+# Create or update members
+
+A [workflow](/docs/formidable/automation/workflows) can turn a submission into a member. Use it for a registration form, or for an application that makes the account once you approve it. It can also change the member who sent the form, so they can update their own details.
+
+Added in 1.3.
+
+## Setting it up
+
+You need the **Set up member workflows** and **Manage forms** [permissions](/docs/formidable/control-panel/permissions).
+
+1. On the form's **Workflows** tab, choose **Add Workflow**.
+2. Set **Action** to **Create or update a member**.
+3. Choose the role, and which field has the email address.
+4. Check it on the **Preview** tab, then save.
+
+<Screenshot
+  img={require('@site/static/img/screenshots/formidable/member-workflow.png')}
+  alt="The workflow’s settings: what to do, the role, when they can sign in, the email, and what fills each part of the member"
+  caption="The settings for a registration form"
+  captured="ExpressionEngine 7.5.27, demo data"
+/>
+
+| Setting | What it is |
+| --- | --- |
+| **What to do** | Make a new member, update the member who sent it, or update them and make one for a guest. |
+| **Role of a new member** | The role they get. Visitors can't choose it. |
+| **When a new member can sign in** | Your site's own setting, or one just for this workflow. See [Signing in](#signing-in). |
+| **If the submission has already made a member** | Change that member, or leave them alone. |
+| **Role when it changes a member** | A new role, or keep the one they have. |
+| **Email them a link to choose a password** | See [Passwords](#passwords). |
+| **What goes in the member** | What fills each part. Pick an answer, or **Your own text**, which can include answers. |
+
+If you don't choose a username, it's their email address. If you don't choose a screen name, it's the part of the address before the @.
+
+You can fill text, number, date, choice and toggle member fields. File, Relationship and Grid fields can't be filled.
+
+## Passwords {#passwords}
+
+Don't put a Password field on the form for this. Formidable emails each new member a link, and they choose a password on that page. The link works for a week, and only until they've used it.
+
+To change the email, write a **Subject** and **Message** on the workflow, or change the **new-member** template in your [email theme](/docs/formidable/automation/email-notifications). You can use:
+
+| Variable | What it is |
+| --- | --- |
+| `{password_url}` | Their link. Without it, they can't choose a password. |
+| `{member_name}` | Their screen name |
+| `{member_username}` | Their username |
+| `{site_name}` | Your site's name |
+| `{field:HANDLE}` | An answer |
+
+If the email couldn't be sent, or someone lost it, choose **Run again** in the [workflow log](/docs/formidable/automation/workflow-log). It sends a new link and doesn't make a second member.
+
+## Signing in {#signing-in}
+
+| When a new member can sign in | What happens |
+| --- | --- |
+| **Straight away** | They have their role as soon as the form is sent. |
+| **After using the link in their email** | They're Pending until they choose a password. |
+| **After someone approves them** | They're Pending until you approve them under **Members**. They can choose a password before that. |
+
+This works even if **Allow registrations** is off in ExpressionEngine, because you decided who gets an account when you set up the workflow.
+
+## Approve applications first {#approve}
+
+To make the account only once you've said yes:
+
+1. Add an Approve [action](/docs/formidable/submissions/submission-actions) to the form.
+2. Set the workflow's **Event** to **Submission Action**, with the condition *Submission action is Approve*.
+3. Set **When a new member can sign in** to **Straight away**.
+
+Nothing happens until someone presses Approve. Then the member is made and gets their email.
+
+## Let members update their details {#update}
+
+Set **What to do** to **Update the member who sent it**, and choose what fills each field. Set the form to members only, or a guest's submission does nothing.
+
+To fill in their name or email address for them, give the field a [default value](/docs/formidable/building-forms/fields#default-values) such as `{logged_in_screen_name}`.
+
+A workflow never changes a member's email address or username. Use ExpressionEngine's own member settings for those.
+
+## Keeping it safe
+
+- Only a Super Admin can choose a role that can use the control panel. Nobody can choose a locked role.
+- If there's already a member with the email address, nothing happens to them. Anybody can type somebody else's address.
+- A Super Admin's role is never changed, and neither is a banned member's.
+- [Encrypted answers](/docs/formidable/submissions/spam-and-security) are saved on the member as plain text. The preview warns you if you use one.
+
+:::caution Use a CAPTCHA
+Every new member gets an email. Add a [CAPTCHA](/docs/formidable/submissions/spam-and-security) and a rate limit, so nobody can use the form to email strangers.
+:::
+
+:::caution Deleting a submission doesn't delete its member
+The member stays if you delete the submission or erase someone's data. Delete them under **Members** too, if you need to.
+:::

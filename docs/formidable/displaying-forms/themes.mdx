@@ -179,6 +179,7 @@ Workflow emails use an email theme. The included **Email** theme has these parts
 | `_layout` | The HTML around every email. The message goes at `{email_content}`. |
 | `_submission` | A message that lists every answer with `{submission_answers}`. |
 | `_draft`, `_draft-reminder` | The messages for [save and resume](/docs/formidable/submissions/save-and-resume). |
+| `_new-member` | The message to a member [a workflow has made](/docs/formidable/automation/members#passwords). |
 
 Each workflow uses one of these messages or its own text, with or without the layout. To change them, copy the Email theme into a template group and choose it as the **email theme** in Configuration or on a form. You can add your own messages as hidden templates in that group, such as `_welcome`.
 
