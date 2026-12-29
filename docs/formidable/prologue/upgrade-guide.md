@@ -31,6 +31,7 @@ php system/ee/eecli.php formidable:sync-fieldtypes
 You don't need to change your templates. After updating, check this:
 
 - **HubSpot connections.** They keep using HubSpot's v3 API, which HubSpot stops supporting in September 2027. A health check reminds you. See [how to move them to the new API](/docs/formidable/automation/connections#hubspot).
+- **Salesforce and Constant Contact connections.** They can now renew their own access, once you've filled in the new settings. Until you do, they work as before. See [Older Salesforce and Constant Contact connections](/docs/formidable/automation/connections#access-tokens).
 - **Workflows that run after a submission action.** Conditions on the submission's status, such as "status is Approved", didn't work after an action like Approve. They do now, so those workflows will start running.
 
 - **Fields linked to the Field Library.** They stopped following the library once you'd saved them on a form. The update reconnects every setting that still matches the library, and from then on library changes reach your forms again. A setting that no longer matches is left as it is, because it might be yours. To follow the library again, open the field, tick the setting under **Linked to Library** on its **Advanced** tab, and save.

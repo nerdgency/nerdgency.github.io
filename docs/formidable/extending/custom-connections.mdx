@@ -83,6 +83,21 @@ class ExampleCrm extends Connection implements PushProviderInterface, TestablePr
 - **`requestJson()`** sends and reads JSON, and waits up to 8 seconds. If the request fails or the status is 400 or higher, it throws an exception. The run then shows as **Failed** in the workflow log, with the service's error message if there is one.
 - **The workflow log** shows what was sent and the response, using `lastExchange()`. Headers aren't saved, because they contain your keys.
 
+## Access tokens that run out {#access-tokens}
+
+If the service's tokens run out, add the `Nerdgency\Formidable\App\Connections\RenewsAccess` trait. It keeps the token encrypted, and gets a new one when the old one has run out or is refused. Send with `authorisedJson($connection, $method, $url, $body)` instead of `requestJson()`, and write four methods:
+
+| Method | What it returns |
+| --- | --- |
+| `canRenew($connection)` | Whether the settings needed to get a token are filled in. |
+| `requestAccess($connection)` | The service's answer, with `access_token` and, if it has them, `expires_in` and `refresh_token`. Ask with `tokenRequest($url, $fields, $headers)`, which keeps secrets out of the workflow log. |
+| `accessSettings()` | The settings a token belongs to, such as `['client_id', 'client_secret']`. If one changes, Formidable asks for a new token. |
+| `missingAccess($connection)` | The error to show when nothing is filled in. |
+
+If the owner has to approve access on the service's own site, implement `AuthorisesConnectionInterface` as well. The connection's settings then have a **Connect** button.
+
+`Salesforce.php` and `ConstantContact.php`, in the add-on's `App/Connections/Providers` folder, are examples of each.
+
 ## Register it
 
 ```php title="system/user/config/config.php"
