@@ -33,7 +33,7 @@ Leave **From** blank to use the site's webmaster address. Set **Reply-to** to `{
 New enquiry from {field:first_name} {field:last_name}
 ```
 
-Choose the **Submission** message, which lists every answer, and leave **Use the email layout** on.
+Choose the **Submission** message, which lists every answer, or [design one](#design). Leave **Use the email layout** on.
 
   </Step>
   <Step title="Preview it">
@@ -75,9 +75,53 @@ Add a **Form Field** recipient to the workflow and choose this field.
 
 The addresses are never on the page or in the [form's JSON](/docs/formidable/headless/form-json), and visitors can't add their own.
 
-## Change how the email looks {#customise-the-email}
+## Your logo and colours {#look}
 
-The messages and layout come from the [email theme](/docs/formidable/displaying-forms/themes#email-themes). To change them, copy the **Email** theme into a template group and choose it as the **email theme** in Configuration or on the form. To add your own messages, create hidden templates in that group, such as `_welcome.html`:
+**Configuration › Emails** has settings that change every workflow email at once:
+
+| Setting | What it does |
+| --- | --- |
+| **Logo** | Shown at the top. Use a PNG or JPEG, because many email apps don't show SVGs. |
+| **Logo Width** | How wide to show it, in pixels. It's 160 if you leave it blank. |
+| **Main Colour** | For buttons, links and the line under the logo. |
+| **Background Colour** | Behind the message. |
+| **Footer** | Your address, for example, or why someone got the email. |
+
+A sample email under the settings changes as you do. Leave them all blank, and emails look as they did before Formidable 1.3.
+
+## Design an email {#design}
+
+You can build a message out of blocks, with no HTML.
+
+1. In the workflow, set **Message** to **Designed here**.
+2. Pick a starting point, such as **Thanking the visitor**, or start from nothing.
+3. Open a block to change it. Drag it by its handle to move it, or use its **⋯** menu.
+4. Choose **Add a block** for another.
+
+The email is shown with sample answers as you work.
+
+| Block | What it's for |
+| --- | --- |
+| **Heading** | A line of large text. |
+| **Text** | Paragraphs, with bold, italic, links and lists. |
+| **Answers** | Every answer, or only the ones you tick. |
+| **Button** | A link to the submission, a saved draft, the next person's part of the form, or any address. |
+| **Image** | A picture from the file manager. Describe it for anyone who can't see it. |
+| **Line**, **Space** | Room between things. |
+
+Choose **Insert an answer** in a heading or text to put someone's answer in it.
+
+:::tip
+Send links to the submission only to your team, because opening it needs a control panel login. For an email to the visitor, use the Answers block.
+:::
+
+To carry on by hand, choose **More › Turn into HTML**. Your blocks are kept, and you can go back to them by setting **Message** to **Designed here** again.
+
+When you move a form to another site, its images stay behind, and the workflow is switched off until you choose new ones.
+
+## Use an email theme {#customise-the-email}
+
+For full control of the HTML, change the templates. The messages and layout come from the [email theme](/docs/formidable/displaying-forms/themes#email-themes). To change them, copy the **Email** theme into a template group and choose it as the **email theme** in Configuration or on the form. To add your own messages, create hidden templates in that group, such as `_welcome.html`:
 
 ```ee title="system/user/templates/default_site/forms_email.group/_welcome.html"
 <p>Hi {field:first_name},</p>

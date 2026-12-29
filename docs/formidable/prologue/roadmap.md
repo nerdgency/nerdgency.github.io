@@ -29,7 +29,6 @@ We may or may not build these.
 
 ## Not planned
 
-- **A visual email designer.** Emails are templates in an email theme.
 - **Embedding forms on sites that don't use ExpressionEngine.** Formidable needs ExpressionEngine's template engine.
 - **Payments.** A dedicated add-on is a better fit. [Custom workflow actions](/docs/formidable/extending/custom-workflow-actions) let the two work together.
 

@@ -183,15 +183,21 @@ Workflow emails use an email theme. The included **Email** theme has these parts
 | `_draft`, `_draft-reminder` | The messages for [save and resume](/docs/formidable/submissions/save-and-resume). |
 | `_new-member` | The message to a member [a workflow has made](/docs/formidable/automation/members#passwords). |
 
-Each workflow uses one of these messages or its own text, with or without the layout. To change them, copy the Email theme into a template group and choose it as the **email theme** in Configuration or on a form. You can add your own messages as hidden templates in that group, such as `_welcome`.
+Each workflow uses one of these messages, one [designed from blocks](/docs/formidable/automation/email-notifications#design) or its own HTML, with or without the layout. To change them, copy the Email theme into a template group and choose it as the **email theme** in Configuration or on a form. You can add your own messages as hidden templates in that group, such as `_welcome`.
 
 | Variable | What it shows |
 | --- | --- |
 | `{field:HANDLE}` | One answer |
 | `{submission_answers}` | Every answer, as a table. CAPTCHAs, HTML blocks and passwords are left out |
+| `{submission_answers:name,email}` | Only those answers. Use the fields' handles |
 | `{form_name}`, `{form_handle}` | The form |
 | `{submission_id}`, `{status}` | The submission |
 | `{email_content}` | In `_layout`, the message |
+| `{email_header}` | In `_layout`, the logo and the line under it |
+| `{email_footer}` | In `_layout`, the footer |
+| `{email_background}`, `{email_color}`, `{email_logo}` | The background colour, the main colour, and the logo's address |
+
+The last three rows come from [Configuration › Emails](/docs/formidable/automation/email-notifications#look). If you copied `_layout` before Formidable 1.3, add them to your copy, or delete it to use the new one.
 
 ### Previewing an email theme
 
