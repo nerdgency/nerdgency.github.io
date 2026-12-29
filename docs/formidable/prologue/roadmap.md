@@ -18,9 +18,7 @@ See the [changelog](./changelog.md).
 
 ## Next
 
-Version 1.3. The [changelog](./changelog.md#next-release) lists what's built so far. Still to come:
-
-- **More connections**: Brevo, ActiveCampaign, Slack and Microsoft Teams.
+Version 1.3. The [changelog](./changelog.md#next-release) lists what's in it. Everything planned is built, and we're testing it.
 
 ## Exploring
 

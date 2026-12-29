@@ -275,6 +275,8 @@ public function formidable_connection_payload(
 
 `$preview` was added in 1.2.0. It's `true` for a [preview](/docs/formidable/automation/workflows#previewing-a-connection), when nothing is sent.
 
+For Slack, Teams and other services that post a message, `$payload` is `['message' => '…']`. Return an empty message to post nothing.
+
 ### `formidable_entry_data`
 
 **Filter.** The entry a [workflow](/docs/formidable/automation/channel-entries) is about to save. Use it to fill fields the workflow can't, such as a Grid. `$data` has `title`, `url_title` and `status`, and `field_id_N` for each custom field. `$entry` is the entry being changed, or `null` for a new one. If `$preview` is `true`, nothing will be saved. Added in 1.3.

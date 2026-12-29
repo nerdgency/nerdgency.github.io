@@ -143,7 +143,7 @@ You'll see a warning if the URL is missing, doesn't start with `http://` or `htt
 
 ## Send to a connection
 
-Sends the submission to a mailing list or CRM, using a saved [connection](/docs/formidable/automation/connections).
+Sends the submission to a mailing list or CRM, or posts a message in Slack or Teams, using a saved [connection](/docs/formidable/automation/connections).
 
 | Setting | What it is |
 | --- | --- |
@@ -155,9 +155,17 @@ You can use `email`, `name`, `first_name`, `last_name`, `phone` and `company` wi
 
 The menus are kept for ten minutes. If you've just added a list, choose **Look again**. If the service can't be reached, you can still type the ID and the field names.
 
+### Posting in Slack or Teams {#chat}
+
+These have a **Message** instead of a list and a field mapping. It can use the same variables as an email: `{field:HANDLE}`, `{form_name}`, `{submission_id}`, `{status}`, `{submission_cp_url}` for a link to the submission, and `{submission_answers}` for every answer, one on each line.
+
+Leave it blank to post the form's name, every answer and the link.
+
+The message is plain text. An answer can't add formatting, mention the whole channel or hide where a link goes. Think about who is in the channel before you send answers there, and use only `{submission_cp_url}` for anything private.
+
 ### Previewing a connection
 
-The **Preview** tab shows the service, the target and each value, with the field it comes from. Nothing is sent. The service may use different names, such as `FNAME` for `first_name` in Mailchimp. The [workflow log](/docs/formidable/automation/workflow-log) shows the exact request after a real run.
+The **Preview** tab shows the service, the target and each value, with the field it comes from. For Slack and Teams, it shows the message. Nothing is sent. The service may use different names, such as `FNAME` for `first_name` in Mailchimp. The [workflow log](/docs/formidable/automation/workflow-log) shows the exact request after a real run.
 
 You'll see a warning if the connection is missing or switched off, nothing is mapped, a mapped field is no longer on the form, a needed email address is missing, a field the service needs isn't mapped, or you're sending encrypted answers.
 

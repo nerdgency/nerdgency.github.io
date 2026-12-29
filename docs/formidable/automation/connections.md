@@ -1,6 +1,6 @@
 ---
 title: Connections
-description: Save the login details for other services, such as mailing lists, CRMs and CAPTCHAs.
+description: Save the login details for other services, such as mailing lists, CRMs, Slack, Teams and CAPTCHAs.
 keywords:
   - formidable
   - connections
@@ -8,6 +8,10 @@ keywords:
   - hubspot
   - salesforce
   - constant contact
+  - brevo
+  - activecampaign
+  - slack
+  - microsoft teams
 ---
 
 # Connections
@@ -25,6 +29,10 @@ A **connection** holds the login details for another service. Set it up once on 
 | HubSpot | Workflows | A Service Key, API version. See [HubSpot](#hubspot). |
 | Salesforce | Workflows | Instance URL, consumer key, consumer secret; optional API version. See [Salesforce](#salesforce). |
 | Mailjet | Workflows | API key, secret key; optional force subscribe |
+| Brevo | Workflows | API key. See [Brevo](#brevo). |
+| ActiveCampaign | Workflows | API URL and API key. See [ActiveCampaign](#activecampaign). |
+| Slack | Workflows | A webhook address. See [Slack](#slack). |
+| Microsoft Teams | Workflows | A webhook address. See [Microsoft Teams](#teams). |
 | Turnstile | The Turnstile fieldtype | Site key and secret key |
 | hCaptcha | The hCaptcha fieldtype | Site key and secret key |
 
@@ -34,7 +42,7 @@ You can **test** a connection from the Connections screen before you use it.
 
 ## Using a connection
 
-- **In a workflow:** choose **Send to a connection**, then pick the connection, the list or audience, and which form fields to send. See [Workflows](/docs/formidable/automation/workflows#send-to-a-connection).
+- **In a workflow:** choose **Send to a connection**, then pick the connection, the list or audience, and which form fields to send. Slack and Teams have a message to write instead. See [Workflows](/docs/formidable/automation/workflows#send-to-a-connection).
 - **In a CAPTCHA field:** choose the connection in the Turnstile or hCaptcha field's settings. Different forms can use different ones.
 
 ## HubSpot {#hubspot}
@@ -62,6 +70,48 @@ Connections made before Formidable 1.3 stay on v2, which Dotdigital has deprecat
 ## Campaign Monitor {#campaign-monitor}
 
 Someone who has unsubscribed is put back on the list only if they sent the form after they unsubscribed. If they left later, or it can't tell, the workflow is skipped and the [workflow log](/docs/formidable/automation/workflow-log) says why. This matters when a workflow runs late, such as after an Approve action or when you choose **Run again**.
+
+## Brevo {#brevo}
+
+In Brevo, open **Settings › SMTP & API › API Keys** and create a key. If your account only accepts known IP addresses, add your server's there too, or Brevo refuses the request.
+
+- The list is optional. Without one, the contact is saved and isn't on any list. To use several, type their IDs with commas between them.
+- Anything other than a name, email or phone number goes into a contact attribute, which has to exist in Brevo already.
+- Brevo only takes phone numbers with their country code. Turn on **International Numbers** on the Telephone field.
+- Someone who has unsubscribed in Brevo stays unsubscribed.
+
+## ActiveCampaign {#activecampaign}
+
+In ActiveCampaign, open **Settings › Developer** and copy the **URL** and **Key** into the connection.
+
+- The list is optional here too.
+- Custom fields are sent by ID, so pick them from the menu in the workflow's field mapping.
+- Someone who has left the list is put back only if they sent the form after they left. Otherwise the contact is updated and the [workflow log](/docs/formidable/automation/workflow-log) says why they weren't added.
+- Adding someone to a list takes three requests, one after another. If your form feels slow to send, turn on the [background queue](/docs/formidable/automation/workflow-log#the-workflow-queue).
+
+## Slack {#slack}
+
+1. Go to [api.slack.com/apps](https://api.slack.com/apps) and create an app for your workspace.
+2. Open **Incoming Webhooks** and switch it on.
+3. Choose **Add New Webhook to Workspace**, and pick the channel.
+4. Copy the address into the connection's **Webhook Address**, save, and test it. The test doesn't post anything.
+
+Each address posts in one channel. For another channel, add another webhook and make a connection for it.
+
+## Microsoft Teams {#teams}
+
+1. In Teams, open the menu beside the channel and choose **Workflows**.
+2. Pick the template that posts to a channel when a webhook request is received, and follow its steps.
+3. Copy the address it gives you into the connection's **Webhook Address**, and save.
+4. Send the form once. Teams can't be tested without posting.
+
+Teams accepts a message before it posts it, so the workflow log can say it worked when nothing appears. If that happens, look at the workflow's run history in Teams.
+
+Addresses from the older Office 365 connectors don't work, because Microsoft has turned those off.
+
+:::caution
+Anyone who has a Slack or Teams webhook address can post with it. Formidable keeps it encrypted and leaves it out of the workflow log. If it gets out, delete the webhook and make a new one.
+:::
 
 ## Salesforce {#salesforce}
 

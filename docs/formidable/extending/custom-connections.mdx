@@ -10,7 +10,7 @@ keywords:
 
 # Custom connections
 
-A connection provider is a PHP class that talks to one service. Formidable includes Mailchimp, Campaign Monitor, Constant Contact, Dotdigital, HubSpot, Salesforce, Mailjet, Turnstile and hCaptcha. Your add-on can add others.
+A connection provider is a PHP class that talks to one service. Formidable includes Mailchimp, Campaign Monitor, Constant Contact, Dotdigital, HubSpot, Salesforce, Mailjet, Brevo, ActiveCampaign, Slack, Microsoft Teams, Turnstile and hCaptcha. Your add-on can add others.
 
 ## Write the provider
 
@@ -108,6 +108,23 @@ public function fields(mixed $connection, string $target): array
 ```
 
 The answers are kept for ten minutes. If you throw a `RuntimeException`, its message is shown and the ID can be typed.
+
+## Post a message instead {#messages}
+
+For a service where people read messages, such as a chat app, implement `SendsMessageInterface` instead of `PushProviderInterface`. The workflow then has a message box, in place of a list and a field mapping. Added in 1.3.
+
+```php
+use Nerdgency\Formidable\Library\Interfaces\SendsMessageInterface;
+
+public function sendMessage(mixed $connection, string $message): void
+{
+    $this->requestJson('POST', $this->requireSetting($connection, 'webhook_url'), ['text' => $message]);
+}
+```
+
+`$message` is plain text with its variables already filled in. It includes visitors' answers, so escape anything your service reads as formatting or a mention.
+
+If the address itself is a secret, extend `Nerdgency\Formidable\App\Connections\ChatConnection`. It has the setting, and keeps the address out of the workflow log. `Slack.php` is a short example.
 
 ## Access tokens that run out {#access-tokens}
 
