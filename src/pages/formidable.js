@@ -2,7 +2,9 @@ import React from 'react';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import {Eyebrow, Section, CodeWindow, FormPreview, FeatureGrid, Feature} from '@site/src/components/Marketing';
+import {ComparisonNotes, ComparisonTable} from '@site/src/components/Marketing/Comparison';
 import {icons} from '@site/src/components/Marketing/icons';
+import {counts} from '@site/src/data/comparison';
 import {store} from '@site/src/data/store';
 import styles from './formidable.module.css';
 
@@ -41,7 +43,7 @@ const layers = [
   },
 ];
 
-const providers = ['Mailchimp', 'HubSpot', 'Salesforce', 'Campaign Monitor', 'Constant Contact', 'Dotdigital', 'Mailjet', 'Webhooks'];
+const providers = ['Mailchimp', 'HubSpot', 'Salesforce', 'Campaign Monitor', 'Constant Contact', 'Dotdigital', 'Mailjet', 'Brevo', 'ActiveCampaign', 'Slack', 'Microsoft Teams', 'Webhooks'];
 
 export default function Formidable() {
   return (
@@ -70,7 +72,7 @@ export default function Formidable() {
           <p className={styles.reqs}>
             <span>ExpressionEngine 7.5+</span>
             <span>PHP 8.2+</span>
-            <span>Version 1.2</span>
+            <span>Version 1.3</span>
           </p>
           <p className={styles.store}>
             Sold and downloaded through the <a href={store.formidable.url}>ExpressionEngine add-on store</a>.
@@ -170,7 +172,7 @@ export default function Formidable() {
       <Section
         eyebrow="For developers"
         title="Headless when you need it. Extensible always."
-        lede="A JSON API with the same validation as a posted form, 20 extension hooks, your own fieldtypes and providers, and every command runnable from cron or the control panel.">
+        lede={`A JSON API with the same validation as a posted form, ${counts.hooks} extension hooks, your own fieldtypes and providers, and every command runnable from cron or the control panel.`}>
         <div className={styles.dev}>
           <CodeWindow title="ext.my_addon.php" language="php">{`public function formidable_workflow_email(array $message, $workflow): array
 {
@@ -189,10 +191,20 @@ export default function Formidable() {
               Teach workflows a new service in one PHP class.
             </Feature>
             <Feature icon={icons.queue} title="Commands and queues" to="/docs/formidable/reference/command-line">
-              Background workflows with retries, and 22 commands.
+              Background workflows with retries, and {counts.commands} commands.
             </Feature>
           </FeatureGrid>
         </div>
+      </Section>
+
+      <Section
+        id="compare"
+        tone="raised"
+        eyebrow="Compared"
+        title="Formidable, Freeform and Forms."
+        lede="All three are form add-ons you can buy for ExpressionEngine 7. Here's what each one does, including what Formidable doesn't.">
+        <ComparisonTable />
+        <ComparisonNotes />
       </Section>
 
       <section className={styles.cta}>
