@@ -187,8 +187,9 @@ Each workflow uses one of these messages, one [designed from blocks](/docs/formi
 
 | Variable | What it shows |
 | --- | --- |
-| `{field:HANDLE}` | One answer |
-| `{submission_answers}` | Every answer, as a table. CAPTCHAs, HTML blocks and passwords are left out |
+| `{field:HANDLE}` | One answer, as it's saved |
+| `{field:HANDLE:label}` | One answer, as the visitor saw it, such as a choice's label |
+| `{submission_answers}` | Every answer, as a table, with choices by their labels. CAPTCHAs, HTML blocks and passwords are left out |
 | `{submission_answers:name,email}` | Only those answers. Use the fields' handles |
 | `{form_name}`, `{form_handle}` | The form |
 | `{submission_id}`, `{status}` | The submission |

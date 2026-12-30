@@ -109,7 +109,7 @@ The email is shown with sample answers as you work.
 | **Image** | A picture from the file manager. Describe it for anyone who can't see it. |
 | **Line**, **Space** | Room between things. |
 
-Choose **Insert an answer** in a heading or text to put someone's answer in it.
+Choose **Insert an answer** in a heading or text to put someone's answer in it. A field with choices is listed twice: once for what the visitor saw, and once for the saved value.
 
 :::tip
 Send links to the submission only to your team, because opening it needs a control panel login. For an email to the visitor, use the Answers block.
@@ -118,6 +118,21 @@ Send links to the submission only to your team, because opening it needs a contr
 To carry on by hand, choose **More › Turn into HTML**. Your blocks are kept, and you can go back to them by setting **Message** to **Designed here** again.
 
 When you move a form to another site, its images stay behind, and the workflow is switched off until you choose new ones.
+
+## Answers in a message {#answers}
+
+These work in subjects, messages, email themes, and messages to Slack and Teams.
+
+| Variable | What it shows | Example |
+| --- | --- | --- |
+| `{submission_answers}` | Every answer, in the form's order | A table |
+| `{submission_answers:name,email}` | Only those answers | A table |
+| `{field:size}` | One answer, as it's saved | `l` |
+| `{field:size:label}` | One answer, as the visitor saw it | Large |
+
+For a [Computed](/docs/formidable/building-forms/fieldtypes#computed) field, `:label` adds the format, such as `$12.00` for `12.00`. For a File field, it's the file's name.
+
+`{submission_answers}` always shows what the visitor saw. Each repeating section is a table of its own, under the section's name. CAPTCHAs, HTML blocks and passwords are left out.
 
 ## Use an email theme {#customise-the-email}
 

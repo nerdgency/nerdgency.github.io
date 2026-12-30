@@ -35,6 +35,7 @@ You don't need to change your templates. If you're coming from 1.2.2 or earlier,
 - **Dotdigital connections.** They keep using v2, which Dotdigital has deprecated. See [how to move them](/docs/formidable/automation/connections#dotdigital).
 - **Salesforce and Constant Contact connections.** They can now renew their own access, once you've filled in the new settings. Until you do, they work as before. See [Older Salesforce and Constant Contact connections](/docs/formidable/automation/connections#access-tokens).
 - **Edits are recorded.** Formidable now keeps what an answer was when someone changes it. If your privacy policy or retention rules need it off, set `$config['formidable_answer_history'] = 'n'` before you update. See [What an answer used to be](/docs/formidable/submissions/managing-submissions#history).
+- **Choices in emails.** `{submission_answers}` now shows a choice's label, such as "Large", where it showed the saved value, such as `l`. If something reads those emails and needs the saved value, use `{field:size}` for that answer. It hasn't changed.
 - **Theme parts you've copied.** Formidable's email and signature parts now take their words from the language files, so the Themes page says it has changed them. Your copies still work. Update them only if you want to translate those words.
 
 ### Settings with new names {#new-names}
