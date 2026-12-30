@@ -26,6 +26,15 @@ You can also add new fieldtypes on their own, from the command line or [Utilitie
 php system/ee/eecli.php formidable:sync-fieldtypes
 ```
 
+## From 1.2.2 to 1.2.3
+
+This release fixes a security problem in the control panel, so update when you can. You don't need to change your templates. After updating, check these:
+
+- **Workflows that run after a submission action.** Conditions on the submission's status, such as "status is Approved", didn't work after an action like Approve. They do now, so those workflows will start running.
+- **Fields linked to the Field Library.** They stopped following the library once you'd saved them on a form. The update reconnects every setting that still matches the library, and from then on library changes reach your forms again. A setting that no longer matches is left as it is, because it might be yours. To follow the library again, open the field, tick the setting under **Linked to Library** on its **Advanced** tab, and save.
+- **Campaign Monitor.** People who unsubscribed now stay off your list unless they send the form again afterwards.
+- **Forms you already have** keep the success message, return pages and other settings they were given when they were made. To make one follow the site, clear the setting, or choose **Inherit** or **Site default**.
+
 ## From 1.2.1 to 1.2.2
 
 You don't need to change your templates.
