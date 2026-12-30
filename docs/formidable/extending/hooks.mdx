@@ -209,6 +209,22 @@ public function formidable_submission_sent_back($form, $submission, $stage, stri
 public function formidable_note_added($form, $submission, string $note, array $mentioned): void
 ```
 
+### `formidable_message_sent`
+
+**Notification.** Your team has sent a [message](/docs/formidable/submissions/messages) to whoever sent a submission. Added in 1.3.
+
+```php title="system/user/addons/my_addon/ext.my_addon.php"
+public function formidable_message_sent($form, $submission, string $message): void
+```
+
+### `formidable_reply_received`
+
+**Notification.** Whoever sent a submission has replied. It's called before the reply changes the submission's status. Added in 1.3.
+
+```php title="system/user/addons/my_addon/ext.my_addon.php"
+public function formidable_reply_received($form, $submission, string $message): void
+```
+
 ## Workflows
 
 ### `formidable_workflow_should_run`

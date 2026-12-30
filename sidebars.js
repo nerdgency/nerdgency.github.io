@@ -55,6 +55,7 @@ const sidebars = {
     ]),
     section('Submissions', [
       f('submissions/managing-submissions'),
+      f('submissions/messages'),
       f('submissions/submission-actions'),
       f('submissions/front-end-editing'),
       f('submissions/save-and-resume'),
@@ -89,6 +90,7 @@ const sidebars = {
           f('reference/tags/form'),
           f('reference/tags/submissions'),
           f('reference/tags/drafts'),
+          f('reference/tags/messages'),
           f('reference/tags/capture'),
           f('reference/tags/api-url'),
         ],

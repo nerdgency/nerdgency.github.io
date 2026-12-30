@@ -1,0 +1,107 @@
+---
+title: Messages
+description: Write to whoever sent a submission, and let them reply on your site, like a support ticket.
+keywords:
+  - formidable
+  - messages
+  - replies
+  - support tickets
+  - help desk
+---
+
+# Messages
+
+Write to whoever sent a submission from its page in the control panel, and let them reply on your site. Use it for support requests, applications, or anything where you need to ask one more question. Added in 1.3.
+
+It's off until you turn it on for a form. [Notes](/docs/formidable/submissions/managing-submissions#notes) for your team stay private either way.
+
+<Screenshot
+  img={require('@site/static/img/screenshots/formidable/messages-page.png')}
+  alt="A page headed Expense Claim, with a message from Sarah Chen asking for a hotel total, a reply underneath it, and a box to write another"
+  caption="The conversation, as whoever sent the form sees it"
+  captured="ExpressionEngine 7.5.27, demo data"
+/>
+
+## Set it up
+
+<Steps>
+  <Step title="Make a page for the messages">
+
+One page works for every form. It only needs one tag:
+
+```ee title="templates/default_site/support.group/messages.html"
+{exp:formidable:messages}
+```
+
+  </Step>
+  <Step title="Turn it on for a form">
+
+On the form's **Settings** tab, open **Messages with whoever sends it** and turn on **Send messages**. Type the page's address under **Page**, such as `support/messages`.
+
+  </Step>
+  <Step title="Check the emails">
+
+The first time you turn it on, Formidable adds two workflows. **Email a message to whoever sent the form** sends them each message with their link. **Tell your team about a reply** goes to whoever the submission is assigned to. If that's nobody, it goes to whoever wrote to them last, and if nobody has, to the site's webmaster address. Change either one on the **Workflows** tab.
+
+  </Step>
+</Steps>
+
+| Setting | What it does |
+| --- | --- |
+| **Page** | The page with the messages tag. The link in each email opens it. |
+| **Email it to** | Which Email field has their address. It only shows if the form has more than one. If the answer is blank and a member sent the form, their account's address is used. |
+| **Show who wrote it** | Off, messages are from your site's name. On, they have the name of whoever on your team wrote them. |
+| **Let them reply** | On by default. |
+| **When they reply, move it to** | A status, such as *Open*. Workflows for a status change run too. |
+| **Don't take replies when it's** | Statuses such as *Resolved*. They can still read the messages. |
+| **Link stops working after** | Days since the last message. Leave blank for no limit. |
+
+## Write to them
+
+On the submission's **Notes and activity** tab, choose **Message to whoever sent it**, then write and choose **Send message**. The box says which address it's emailed to. It goes back to notes afterwards, so you don't send the next one by mistake.
+
+To send them a note you've already written, choose **Send to them** beside it.
+
+<Screenshot
+  img={require('@site/static/img/screenshots/formidable/submission-messages.png')}
+  alt="The Notes and activity tab, set to write a message to whoever sent it. Above the box it says they've replied and nobody has answered. Below are the messages, and notes that only the team can see."
+  caption="Messages and notes on a submission"
+  captured="ExpressionEngine 7.5.27, demo data"
+/>
+
+You need the **Manage submissions** permission. You can delete your own messages, which takes them off the page but can't unsend the email. Only Super Admins can delete a reply.
+
+## When they reply
+
+- **New replies**, above the list and the [board](/docs/formidable/submissions/managing-submissions#board), shows submissions waiting for an answer. The card says so too.
+- Sending a message counts as answering. If a reply doesn't need one, choose **No answer needed**.
+- You can show **Messages** as a column, and filter by it.
+
+## Who can see the messages
+
+- **Anyone with the link** from the email. It opens the messages and nothing else, not their answers.
+- **The member who sent the form**, when they're signed in and the tag says which submission. See [`{exp:formidable:messages}`](/docs/formidable/reference/tags/messages#members).
+
+Nobody else sees anything. Messages are encrypted in the database, and deleted with the submission. `formidable:person:export` includes them.
+
+:::note Replies are on your site, not by email
+If someone answers the email itself, it goes to its **Reply-to** address and isn't added to the submission. The email asks them to use the link.
+:::
+
+## Let them write first
+
+Put `{messages_url}` in the form's confirmation email, and they have somewhere to ask a question or add something:
+
+```text title="Message"
+Thanks, we've got your request. Need to add something? {messages_url}
+```
+
+## In the emails {#in-the-emails}
+
+| Variable | Where | What it is |
+| --- | --- | --- |
+| `{message}` | The two events below | What was written. |
+| `{message_by}` | The two events below | Who wrote it: the name they see, or the address of whoever sent the form. |
+| `{messages_url}` | Any of the form's emails | Their link. Don't put it in an email to your team, because whoever opens it can reply as them. |
+
+The events are **Message sent** and **Reply received**. For who gets the email, add a recipient of the type **People on the submission**, and pick **Whoever sent it** or **Whoever it's assigned to, or last wrote to them**.

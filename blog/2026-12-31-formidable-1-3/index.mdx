@@ -1,7 +1,7 @@
 ---
 slug: formidable-1-3
 title: "Formidable 1.3: for everything that happens after Submit"
-description: Formidable 1.3 turns submissions into channel entries and members, passes a form from one person to the next, and adds a board, notes, one question at a time, an accessibility check and an email designer.
+description: Formidable 1.3 turns submissions into channel entries and members, passes a form from one person to the next, and adds a board, messages, one question at a time, an accessibility check and an email designer.
 authors: [nerdgency]
 tags: [formidable, release]
 keywords:
@@ -19,7 +19,7 @@ image: /img/blog/formidable-1-3-social.png
 
 Collecting answers is the easy part. Then somebody has to check them, chase the missing phone number, copy the details into a channel entry and tell the right person. Most of Formidable 1.3 is about that work.
 
-Submissions can become channel entries and members. A form can pass from one person to the next, and go back if something's wrong. Your team gets a board, assignments and notes. On the form itself, you can ask one question at a time, and the builder tells you what would make it hard to use for some people.
+Submissions can become channel entries and members. A form can pass from one person to the next, and go back if something's wrong. Your team gets a board, assignments and notes, and can write to whoever sent a form. On the form itself, you can ask one question at a time, and the builder tells you what would make it hard to use for some people.
 
 It's a free update for anyone on 1.x, and your templates don't need to change. Here are the big ones, with a list of everything else at the end.
 
@@ -79,14 +79,14 @@ The submission keeps its status and its reference number while you wait, and the
 
 A list is fine for ten submissions. For a hundred, with three people sharing the work, you need more.
 
-- **The board** has a column for each status. Drag a card to move it along, or use its menu if you'd rather not drag.
+- **The board** has a column for each status. Drag a card to move it along, or use its menu if you'd rather not drag. Click one to open the submission beside the board, and make the board fill the screen when it gets busy.
 - **Assign** a submission to someone, yourself or with a workflow that shares them out between everyone in a role. Then filter by **Assigned to me**.
 - **Notes** are for your team. Type @ to mention someone and they get an email. Whoever sent the form never sees them.
 - **Tags** group submissions in ways a status can't, such as *featured* or *call back*. You can use them in your templates too.
 
 <Screenshot
   img={require('@site/static/img/screenshots/formidable/submissions-board.png')}
-  alt="A form's submissions on a board, with a column of cards for each status"
+  alt="Expense claims on a board that fills the screen, with a column of cards for each status. One card says New reply."
   caption="The board"
   captured="ExpressionEngine 7.5.27, demo data"
 />
@@ -94,6 +94,25 @@ A list is fine for ten submissions. For a hundred, with three people sharing the
 And when somebody asks "didn't this say something else last week?", you can look. Each answer now keeps a [history](/docs/formidable/submissions/managing-submissions#history) of what it was, who changed it and when. If the form itself has changed since, the submission links to the form as it looked on the day.
 
 You can also [print a submission](/docs/formidable/submissions/managing-submissions#print) or save it as a PDF, and [type one in yourself](/docs/formidable/submissions/managing-submissions#adding) when someone phones instead. See [Managing submissions](/docs/formidable/submissions/managing-submissions).
+
+### Ask them a question
+
+Sometimes the answer isn't in the form. Turn on **messages** and you can write to whoever sent a submission from the same box you leave notes in. They get an email with a link, read it on your site and reply there. Their reply lands on the submission, the card on the board says **New reply**, and whoever's dealing with it gets an email.
+
+<Screenshot
+  img={require('@site/static/img/screenshots/formidable/messages-page.png')}
+  alt="A page headed Expense Claim, with a message from Sarah Chen asking for a hotel total, a reply underneath it, and a box to write another"
+  caption="The same conversation, as whoever sent the form sees it"
+  captured="ExpressionEngine 7.5.27, demo data"
+/>
+
+It's off until a form turns it on, and it needs one tag on one page:
+
+```ee
+{exp:formidable:messages}
+```
+
+Have a reply move the submission back to *Open*, stop taking them once it's *Resolved*, and you have a small help desk. Notes for your team are never shown. See [Messages](/docs/formidable/submissions/messages).
 
 ## One question at a time
 
@@ -182,7 +201,7 @@ And when just one field needs different markup, you no longer have to change its
 
 ## What else is in 1.3
 
-- **[Reference Number](/docs/formidable/building-forms/fieldtypes#reference-number)** gives each submission a number to quote, such as `APP-2026-0042`.
+- **[Reference Number](/docs/formidable/building-forms/fieldtypes#reference-number)** gives each submission a number to quote, such as `APP-2026-0042`. You type the pattern, and it can start again each year, month or day.
 - **[Review](/docs/formidable/building-forms/fieldtypes#review)** shows people everything they've answered before they send it.
 - **[Unique answers](/docs/formidable/building-forms/validation#unique)** stop the same email address entering twice, and a form can take [one submission per member](/docs/formidable/building-forms/forms#limits-and-access).
 - **Nine more [blueprints](/docs/formidable/building-forms/blueprints)**, including Expense Claim, Waiver, Time-off Request and Contest Entry.

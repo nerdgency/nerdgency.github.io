@@ -335,17 +335,34 @@ Then add `include_js="no"` to your form tags, so the script isn't added twice. I
 
 ### Reference Number {#reference-number}
 
-Gives each submission a number people can quote, such as `APP-2026-0042`. Added in 1.3.
+Gives each submission a number people can quote, such as `APP-2026-0042` or `KQ-1207`. Added in 1.3.
 
 Visitors don't see it on the form. It's given when the form is sent, and it never changes, even if the submission is edited. No two submissions get the same one.
 
 | Setting | What it does |
 | --- | --- |
-| **Next number** | What the next submission gets. |
-| **Starts with** | Letters or numbers to tell this form's references from others, such as `APP`. |
-| **Year** | Include the year it was sent, include it and start again each year, or leave it out. |
-| **Digits** | How many digits to fill with zeros. Four gives `0042`. |
+| **Next number** | What the next submission gets. It changes as you type a pattern. |
+| **Pattern** | How it's written. See below. |
+| **Start again** | Never, or each year, month or day. The pattern needs the dates that tell them apart, or two could be the same. |
 | **Start at** | The first number. You can raise it later, but lowering it does nothing. |
+
+**In a pattern**, type anything you like, with these where you want them:
+
+| Type | To get | Example |
+| --- | --- | --- |
+| `#` | A digit of the number. Shorter numbers get zeros in front, and longer ones aren't cut. | `####` gives `0042` |
+| `@` | A random letter, never a vowel, so it can't spell a word | `@@` gives `KQ` |
+| `%Y` `%y` `%m` `%M` `%F` `%d` `%D` `%l` `%H` `%i` | When the form was sent, with ExpressionEngine's [date codes](https://docs.expressionengine.com/latest/templates/date-variable-formatting.html) | `%Y-%m` gives `2026-12` |
+| `\#` `\@` `\%` | The mark itself | `\##` gives `#7` |
+
+| Pattern | Reference |
+| --- | --- |
+| `APP-%Y-####` | `APP-2026-0042` |
+| `INV-%y%m-###` | `INV-2612-007` |
+| `@@@-####` | `KQT-0042` |
+| `##-##` | `00-42` |
+
+It needs at least one `#`, because the number is what makes each one different. Other date codes, such as `%n`, can be one digit or two, so they aren't allowed.
 
 **Show it to the visitor** by putting its handle in the form's **Success message** or a workflow email:
 
@@ -365,7 +382,7 @@ php system/ee/eecli.php formidable:references:give --form=applications
 
 - A saved draft gets its number when it's sent. A form that's [handed on](/docs/formidable/submissions/hand-offs) gets it when the last person has finished.
 - Deleting a submission leaves a gap. If your accounting rules need numbers with no gaps, use something else for them.
-- The next number is easy to guess, so don't use one as a password or let people look up a submission by it alone.
+- The next number is easy to guess, even with letters in it, so don't use one as a password or let people look up a submission by it alone.
 
 ### Signature {#signature}
 

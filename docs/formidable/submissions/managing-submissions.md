@@ -106,7 +106,7 @@ Leave a note for your team on the **Notes and activity** tab. Type `@` to mentio
   captured="ExpressionEngine 7.5.27, demo data"
 />
 
-- Whoever sent the form never sees notes. They aren't in templates, exports, the API or the printed page.
+- Whoever sent the form never sees notes. They aren't in templates, exports, the API or the printed page. To write to them, turn on [messages](/docs/formidable/submissions/messages).
 - They're encrypted, and deleted with the submission.
 - You can delete your own notes but not edit them. Super Admins can delete anyone's.
 
@@ -116,17 +116,27 @@ Choose **Board** above the list to see submissions as cards, in a column for eac
 
 <Screenshot
   img={require('@site/static/img/screenshots/formidable/submissions-board.png')}
-  alt="A board of expense claims with columns for Submitted, Approved, Paid and Sent back"
-  caption="Expense claims on the board"
+  alt="A board of expense claims filling the screen, with columns for Submitted, Approved, Paid and Sent back. One card says New reply."
+  caption="Expense claims on the board, full screen"
   captured="ExpressionEngine 7.5.27, demo data"
 />
 
+- **Click a card** to open the submission beside the board, with everything its page has. When you save, use a submission action or leave a note, the card changes too. To open it in a tab instead, hold Command or Ctrl as you click.
 - **Drag a card** to another column to change its status. You can also do it from the card's **…** menu, which can assign it and run [submission actions](/docs/formidable/submissions/submission-actions) too.
 - **Filters and saved views** work as they do in the list.
 - **Cards show answers** from the columns you've chosen, up to four.
 - **Moving a card runs workflows**, just like changing the status on the submission's page. Turn off **Run workflows** above the board to tidy up without emailing anyone.
 
-Formidable remembers whether you last used the list or the board. You need **Manage submissions** to move cards, assign them or leave notes. With only **View submissions**, you can look.
+The button beside **Export** makes the board fill the screen. Press Escape to go back.
+
+<Screenshot
+  img={require('@site/static/img/screenshots/formidable/submissions-board-open.png')}
+  alt="An expense claim open in a panel beside the board, with buttons to approve it, mark it as paid or send it back, and its name, status and who it's assigned to"
+  caption="A submission open beside the board"
+  captured="ExpressionEngine 7.5.27, demo data"
+/>
+
+Formidable remembers whether you last used the list or the board, for each form. You need **Manage submissions** to move cards, assign them or leave notes. With only **View submissions**, you can look.
 
 ## What an answer used to be {#history}
 

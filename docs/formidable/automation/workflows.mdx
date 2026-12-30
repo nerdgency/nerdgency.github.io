@@ -36,6 +36,8 @@ Choose **Add workflow** on the form's **Workflows** tab.
 | **Handed off** | Someone has finished their part, and it's the [next person's](/docs/formidable/submissions/hand-offs) turn. |
 | **Hand-off reminder** | They haven't finished after the number of days you set. |
 | **Sent back** | A submission action [sent it back](/docs/formidable/submissions/hand-offs#send-back) to someone for changes. |
+| **Message sent** | Your team writes to whoever sent the form. See [Messages](/docs/formidable/submissions/messages). |
+| **Reply received** | They reply. |
 | **Draft saved** | A visitor [saves the form](/docs/formidable/submissions/save-and-resume) to finish later. |
 | **Draft reminder** | A saved draft hasn't been finished after the number of days you set. |
 
@@ -193,7 +195,7 @@ To choose by an answer, add a workflow for each person with a condition, such as
 
 ## Email whoever is dealing with it {#tell-your-team}
 
-To tell people when they're given a submission, add a workflow with the event **Submission assigned** and choose **Send an email**. Add a recipient of the type **Assigned, mentioned or handed to**, and pick **Whoever it's assigned to**.
+To tell people when they're given a submission, add a workflow with the event **Submission assigned** and choose **Send an email**. Add a recipient of the type **People on the submission**, and pick **Whoever it's assigned to**.
 
 For notes, use the event **Mentioned in a note** and pick **Whoever the note mentions**.
 
@@ -204,6 +206,7 @@ These work in the subject and the message:
 | `{assigned_to}`, `{assigned_by}` | Who has it, and who gave it to them. |
 | `{note}`, `{note_by}` | The note, and who wrote it. |
 | `{submission_cp_url}` | A link to the submission in the control panel. |
+| `{message}`, `{message_by}`, `{messages_url}` | For [messages](/docs/formidable/submissions/messages#in-the-emails) with whoever sent the form. |
 
 ```text title="Message"
 {assigned_by} has given you a submission from {form_name}.

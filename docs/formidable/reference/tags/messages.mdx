@@ -1,0 +1,114 @@
+---
+title: "{exp:formidable:messages}"
+sidebar_label: "{exp:formidable:messages}"
+description: Shows the messages between your team and whoever sent a submission, with a box to reply.
+formidable_tag: messages
+keywords:
+  - formidable
+  - messages
+  - replies
+  - support tickets
+---
+
+# `{exp:formidable:messages}`
+
+Shows the [messages](/docs/formidable/submissions/messages) between your team and whoever sent a submission, with a box to reply. The form has to have messages turned on. Added in 1.3.
+
+```ee title="templates/default_site/support.group/messages.html"
+{exp:formidable:messages}
+```
+
+It shows them to whoever opens the page from the link in their email. You don't need any parameters for that.
+
+## For signed-in members {#members}
+
+On an account page, say which submission. It only shows a member their own, whatever the template says:
+
+```ee title="templates/default_site/account.group/request.html"
+{exp:formidable:messages submission_id="{segment_3}"}
+    {if no_results}<p>We couldn't find that request.</p>{/if}
+{/exp:formidable:messages}
+```
+
+Or link to each one from a list, with `{messages_url}` in the [submissions tag](/docs/formidable/reference/tags/submissions#variables):
+
+```ee title="templates/default_site/account.group/index.html"
+{exp:formidable:submissions form_handle="support_request" member_id="{logged_in_member_id}"}
+    <a href="{messages_url}">{name}</a> ({status})
+{/exp:formidable:submissions}
+```
+
+## Parameters
+
+<Param tag="messages" name="submission_id" example='submission_id="{segment_3}"'>
+
+The signed-in member's own submission, by id.
+
+</Param>
+
+<Param tag="messages" name="submission_handle" example='submission_handle="{segment_3}"'>
+
+The same, by its handle.
+
+</Param>
+
+<Param tag="messages" name="theme" example='theme="bootstrap"'>
+
+The theme to use. It's the form's own if you leave this out.
+
+</Param>
+
+<Param tag="messages" name="include_css" default="yes" example='include_css="no"'>
+
+Set to `no` to leave out Formidable's CSS.
+
+</Param>
+
+## Your own HTML
+
+On its own, the tag uses the theme's `_messages` part. For your own HTML, use it as a pair:
+
+```ee
+{exp:formidable:messages}
+    <h1>{submission_name}</h1>
+    {messages}
+        <article class="{if message_is_reply}mine{if:else}theirs{/if}">
+            <h2>{message_by}, {message_at format="%j %F"}</h2>
+            <p>{message}</p>
+        </article>
+    {/messages}
+    {if reply_sent}<p role="status">Thanks, we've got your reply.</p>{/if}
+    {reply_form}
+        <form {reply_attributes}>
+            {reply_hidden}
+            <label for="reply">Your reply</label>
+            {if reply_error}<p role="alert">{reply_error}</p>{/if}
+            <textarea id="reply" name="formidable_reply" required>{reply_text}</textarea>
+            <button>Send</button>
+        </form>
+    {/reply_form}
+    {if no_results}<p>There's nothing to see here.</p>{/if}
+{/exp:formidable:messages}
+```
+
+| Variable | What it is |
+| --- | --- |
+| `{messages}…{/messages}` | Each message, oldest first |
+| `{message}` | What it says, safe to print, with its line breaks |
+| `{message_by}` | *You*, your site's name, or whoever on your team wrote it |
+| `{message_at}` | When. You can add `format=`. |
+| `{message_is_reply}` | Whether it's from whoever sent the submission |
+| `{message_count}`, `{message_id}` | Its place in the list, and its id |
+| `{total_messages}` | How many there are |
+| `{submission_name}`, `{submission_status}` | The submission's name and status. The themes leave these out, in case your team has changed them to something that isn't for the visitor. |
+| `{form_name}`, `{form_handle}` | The form |
+| `{can_reply}` | Whether they can reply now |
+| `{reply_form}…{/reply_form}` | Only there when they can |
+| `{reply_attributes}`, `{reply_hidden}` | The form's address, and the hidden fields it needs. Use both. |
+| `{reply_text}`, `{reply_error}` | What they typed and what was wrong, when a reply is turned away |
+| `{reply_sent}` | Whether they've just sent one |
+| `{reply_max}` | The longest a message can be |
+
+The text box has to be called `formidable_reply`.
+
+The page is sent with headers that stop browsers and search engines keeping it. If you use a static page cache or a CDN, leave this page out of it.
