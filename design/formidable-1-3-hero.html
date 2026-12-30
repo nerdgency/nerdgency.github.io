@@ -1,0 +1,269 @@
+<!doctype html>
+<!--
+  Formidable 1.3 hero banner, and its social card. design/render-hero.mjs
+  renders this page twice:
+    static/img/blog/formidable-1-3-hero.png    1600x640 at 2x (3200x1280)
+    static/img/blog/formidable-1-3-social.png  #social: 1600x840 at 0.75x (1200x630)
+  Edit here, then re-render both.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Formidable 1.3</title>
+<style>
+	:root {
+		--navy: #0b1120;
+		--navy-2: #111a2e;
+		--card: #172238;
+		--line: #2a3a57;
+		--text: #e7ecf5;
+		--muted: #8b98b1;
+		--amber: #faaf40;
+		--blue: #5b8def;
+		--green: #34c38f;
+	}
+	* { box-sizing: border-box; margin: 0; }
+	html, body { width: 1600px; height: 640px; }
+	/* The social card: 1200x630's shape, the same design taller. The cards
+	   move down to the middle, and two more fill the top and bottom. */
+	html.social, html.social body { height: 840px; }
+	html.social .bg { transform: translateY(100px); }
+	.social-only { display: none; }
+	html.social .social-only { display: block; }
+	html.social .name { font-size: 104px; }
+	html.social .shield { width: 250px; height: 250px; }
+	body {
+		position: relative;
+		overflow: hidden;
+		font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+		color: var(--text);
+		background:
+			radial-gradient(900px 520px at 22% 50%, rgba(250, 175, 64, 0.10), transparent 70%),
+			radial-gradient(800px 600px at 85% 20%, rgba(91, 141, 239, 0.12), transparent 70%),
+			linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+	}
+	/* A faint grid, like a form builder's canvas. */
+	body::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background-image:
+			linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+			linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+		background-size: 40px 40px;
+		mask-image: linear-gradient(90deg, transparent 0%, #000 45%, #000 100%);
+	}
+	body::after {
+		content: "";
+		position: absolute;
+		left: 0; right: 0; bottom: 0;
+		height: 12px;
+		background: var(--amber);
+		z-index: 4;
+	}
+
+	/* ---------------- The components, scattered behind ---------------- */
+	.bg { position: absolute; inset: 0; }
+	.c {
+		position: absolute;
+		padding: 16px 18px;
+		background: rgba(23, 34, 56, 0.82);
+		border: 1px solid var(--line);
+		border-radius: 14px;
+		box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+		font-size: 14px;
+		color: var(--text);
+	}
+	.far { opacity: 0.38; filter: blur(1.2px); }
+	.mid { opacity: 0.62; }
+	.near { opacity: 0.9; }
+	.lbl { font-size: 12px; color: var(--muted); margin-bottom: 8px; letter-spacing: 0.01em; }
+	.req { color: var(--amber); }
+	.input {
+		height: 38px; border: 1px solid #3a4c6e; border-radius: 8px; background: #0f182a;
+		display: flex; align-items: center; padding: 0 12px; color: #c9d3e6;
+	}
+	.input.focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(91,141,239,0.25); }
+	.caret { width: 1.5px; height: 18px; background: var(--blue); margin-left: 2px; }
+	.row { display: flex; align-items: center; gap: 10px; }
+	.opt { display: flex; align-items: center; gap: 10px; margin: 7px 0; color: #c9d3e6; }
+	.box { width: 18px; height: 18px; border: 2px solid #4b5f84; border-radius: 5px; display: grid; place-items: center; }
+	.box.on { background: var(--amber); border-color: var(--amber); }
+	.box.on::after { content: ""; width: 5px; height: 9px; border: solid var(--navy); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-1px, -1px); }
+	.radio { width: 18px; height: 18px; border: 2px solid #4b5f84; border-radius: 50%; display: grid; place-items: center; }
+	.radio.on { border-color: var(--blue); }
+	.radio.on::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+	.stars { font-size: 30px; letter-spacing: 4px; color: #4b5f84; line-height: 1; }
+	.stars b { color: var(--amber); font-weight: normal; }
+	.scale { display: flex; gap: 6px; }
+	.scale span { width: 32px; height: 32px; border: 1px solid #4b5f84; border-radius: 7px; display: grid; place-items: center; font-weight: 600; font-size: 13px; color: #c9d3e6; }
+	.scale span.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+	.toggle { width: 46px; height: 26px; border-radius: 999px; background: var(--green); position: relative; }
+	.toggle::after { content: ""; position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
+	.btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 20px; border-radius: 9px; background: var(--amber); color: var(--navy); font-weight: 700; font-size: 15px; }
+	.btn.ghost { background: transparent; border: 1px solid #4b5f84; color: #c9d3e6; font-weight: 600; }
+	.drop { border: 2px dashed #3f5378; border-radius: 10px; padding: 18px; text-align: center; color: var(--muted); font-size: 13px; }
+	.drop .arrow { font-size: 24px; color: var(--blue); display: block; margin-bottom: 4px; }
+	.cal { display: grid; grid-template-columns: repeat(7, 26px); gap: 4px; font-size: 11px; color: #9fb0cd; text-align: center; }
+	.cal span { height: 24px; line-height: 24px; border-radius: 6px; }
+	.cal .on { background: var(--amber); color: var(--navy); font-weight: 700; }
+	.cal .h { color: var(--muted); font-weight: 600; }
+	table.matrix { border-collapse: collapse; font-size: 12px; color: #c9d3e6; }
+	table.matrix th { font-weight: 500; color: var(--muted); padding: 4px 8px; text-align: center; }
+	table.matrix td { padding: 6px 8px; text-align: center; border-top: 1px solid var(--line); }
+	table.matrix td:first-child { text-align: left; white-space: nowrap; }
+	.dot { display: inline-block; width: 13px; height: 13px; border-radius: 50%; border: 2px solid #4b5f84; vertical-align: middle; }
+	.dot.on { border-color: var(--blue); background: radial-gradient(circle, var(--blue) 45%, transparent 50%); }
+	.steps { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); }
+	.steps i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 700; border: 2px solid #4b5f84; color: #9fb0cd; }
+	.steps i.done { background: var(--green); border-color: var(--green); color: var(--navy); }
+	.steps i.cur { border-color: var(--amber); color: var(--amber); }
+	.steps hr { width: 34px; border: 0; border-top: 2px solid #3a4c6e; }
+	.cards { display: flex; gap: 10px; }
+	.card { width: 92px; border: 2px solid #3a4c6e; border-radius: 10px; overflow: hidden; font-size: 11px; text-align: center; color: #c9d3e6; }
+	.card .pic { height: 58px; }
+	.card.on { border-color: var(--blue); }
+	.card div:last-child { padding: 6px; }
+	.chip { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+	.wf { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+	.wf .node { padding: 8px 12px; border-radius: 9px; border: 1px solid #3a4c6e; background: #0f182a; }
+	.wf .arr { color: var(--muted); }
+
+	/* ---------------- The title ---------------- */
+	.hero {
+		position: absolute;
+		left: 110px; top: 50%;
+		transform: translateY(-50%);
+		display: flex; align-items: center; gap: 40px;
+		z-index: 2;
+	}
+	.shield { width: 210px; height: 210px; filter: drop-shadow(0 24px 40px rgba(0,0,0,0.45)); }
+	.name { font-size: 98px; font-weight: 800; letter-spacing: -0.035em; line-height: 0.95; }
+	.ver {
+		display: inline-flex; align-items: center;
+		margin-left: 18px; padding: 6px 20px 8px;
+		border-radius: 18px;
+		background: var(--amber); color: var(--navy);
+		font-size: 54px; font-weight: 800; letter-spacing: -0.02em;
+		vertical-align: 13px;
+		box-shadow: 0 12px 30px rgba(250, 175, 64, 0.35);
+	}
+	.tag { margin-top: 18px; font-size: 30px; color: #b9c4d8; font-weight: 500; letter-spacing: -0.005em; }
+	.tag b { color: var(--text); font-weight: 600; }
+	.scrim {
+		position: absolute; inset: 0; z-index: 1;
+		/* Darkest behind the title, so the cards above and below still show. */
+		background:
+			radial-gradient(760px 250px at 36% 50%, rgba(11,17,32,0.97) 0%, rgba(11,17,32,0.9) 55%, rgba(11,17,32,0) 100%),
+			linear-gradient(90deg, rgba(11,17,32,0.96) 0%, rgba(11,17,32,0.7) 30%, rgba(11,17,32,0) 56%);
+	}
+	.nerd { position: absolute; right: 40px; bottom: 30px; height: 60px; z-index: 3; }
+	/* A clear corner for the logo, so nothing behind competes with it. */
+	.corner { position: absolute; right: 0; bottom: 0; width: 360px; height: 150px; z-index: 2;
+		background: radial-gradient(ellipse at 100% 100%, rgba(11,17,32,0.95) 0%, rgba(11,17,32,0.85) 45%, rgba(11,17,32,0) 75%); }
+
+	/* ---------------- New in 1.3 ---------------- */
+	.c .title { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 10px; }
+	.c svg.ico { width: 16px; height: 16px; flex: none; }
+	.cipher { font-family: ui-monospace, "SF Mono", Menlo, "DejaVu Sans Mono", monospace; font-size: 12px; color: #7f91b3; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; }
+	.secure { border-color: rgba(250, 175, 64, 0.55); }
+	.kv { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 13px; }
+	.kv:first-of-type { border-top: 0; }
+	.kv em { font-style: normal; color: var(--muted); font-size: 12px; }
+	.rank { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; margin-top: 6px; border: 1px solid #3a4c6e; border-radius: 8px; background: #0f182a; color: #c9d3e6; }
+	.rank b { width: 20px; height: 20px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 11px; display: grid; place-items: center; }
+	.rank i { font-style: normal; color: #5f7298; letter-spacing: -2px; }
+	.bars { display: flex; align-items: flex-end; gap: 7px; height: 66px; }
+	.bars span { width: 18px; border-radius: 4px 4px 0 0; background: var(--blue); }
+	.chip.green { background: rgba(52,195,143,0.18); color: var(--green); }
+	.chip.amber { background: rgba(250,175,64,0.18); color: var(--amber); }
+	.chip.blue { background: rgba(91,141,239,0.2); color: #9dbbf7; }
+	.who { width: 30px; height: 30px; flex: none; border-radius: 50%; background: var(--blue); color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+	.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+	.board p { height: 30px; line-height: 28px; padding: 0 9px; font-size: 12px; color: #c9d3e6; margin-bottom: 8px; border: 1px solid #3a4c6e; border-left: 4px solid var(--blue); border-radius: 7px; background: #0f182a; }
+	.board p.held { border-left-color: var(--amber); transform: rotate(-4deg) translate(10px, -3px); box-shadow: 0 10px 20px rgba(0,0,0,0.4); }
+	.board p.done { border-left-color: var(--green); }
+	.name .ver { background: var(--amber); }
+</style>
+</head>
+<body>
+	<script>if (location.hash === '#social') document.documentElement.classList.add('social');</script>
+	<div class="bg">
+		<!-- the social card's extra rows, above and below -->
+		<div class="c mid social-only" style="left: 790px; top: -84px; width: 300px; transform: rotate(3deg);">
+			<div class="lbl">Your request number</div>
+			<div class="input">APP-2026-0042</div>
+		</div>
+		<div class="c mid social-only" style="left: 1170px; top: -78px; width: 330px; transform: rotate(-2deg);">
+			<div class="wf"><span class="who">MC</span><span>Assigned to Marc</span><span class="chip blue" style="margin-left: auto;">In review</span></div>
+		</div>
+		<div class="c mid social-only" style="left: 800px; top: 640px; width: 350px; transform: rotate(-2deg);">
+			<div class="wf"><span class="node">New submission</span><span class="arr">→</span><span class="node">Post in Slack</span></div>
+		</div>
+
+		<!-- further back -->
+		<div class="c mid" style="left: 575px; top: 40px; width: 320px; transform: rotate(-3deg);">
+			<div class="lbl">Question 3 of 8</div>
+			<div style="font-size: 17px; font-weight: 600; margin-bottom: 10px;">Thanks, Ann. What's your email?</div>
+			<div class="input focus">ann@<span class="caret"></span></div>
+		</div>
+		<div class="c mid" style="left: 940px; top: 26px; width: 400px; transform: rotate(1.5deg);">
+			<div class="board">
+				<div><div class="lbl">New</div><p>Priya S.</p><p>Tom W.</p></div>
+				<div><div class="lbl">In review</div><p>Marc C.</p><p class="held">Ann B.</p></div>
+				<div><div class="lbl">Approved</div><p class="done">Sofia R.</p></div>
+			</div>
+		</div>
+		<div class="c mid" style="left: 1385px; top: 34px; width: 250px; transform: rotate(-3deg);">
+			<div class="title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#faaf40" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7 9.5h10M12 9.5v4M12 13.5l-2.5 4.5M12 13.5l2.5 4.5"/><circle cx="12" cy="6.4" r="0.6"/></svg> Accessibility</div>
+			<div class="kv"><span>A picture has no description</span></div>
+			<div class="kv"><span>Two fields called Phone</span></div>
+		</div>
+		<div class="c mid" style="left: 560px; top: 482px; width: 320px; transform: rotate(3deg);">
+			<div class="lbl">Notes for your team</div>
+			<div class="wf"><span class="who">SC</span><span><b style="color:#9dbbf7; font-weight: 600;">@Marc</b> can you call them back?</span></div>
+		</div>
+		<div class="c mid" style="left: 1432px; top: 238px; width: 230px; transform: rotate(4deg);">
+			<div class="lbl">Phone was</div>
+			<div style="text-decoration: line-through; color: var(--muted);">416 555 0123</div>
+			<div style="margin-top: 6px;">647 555 0199</div>
+		</div>
+
+		<!-- where a submission goes next, in front -->
+		<div class="c near secure" style="left: 1064px; top: 190px; width: 356px; transform: rotate(-2deg);">
+			<div class="title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#faaf40" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="3"/><circle cx="18" cy="7" r="3"/><path d="M2 20v-2a4 4 0 0 1 4-4M22 20v-2a4 4 0 0 0-4-4M9 18h6M13 16l2 2-2 2"/></svg> Summer camp</div>
+			<div class="kv"><span>Camper</span><span class="chip green">Done</span></div>
+			<div class="kv"><span>Guardian</span><span class="chip amber">Link sent</span></div>
+			<div class="kv"><span>Camp director</span><em>Next</em></div>
+		</div>
+		<div class="c near secure" style="left: 1090px; top: 384px; width: 336px; transform: rotate(2.5deg);">
+			<div class="row" style="justify-content: space-between;"><span class="btn" style="height: 34px; padding: 0 16px; font-size: 13px;">Approve</span><span class="btn ghost" style="height: 34px; padding: 0 14px; font-size: 13px;">Send back</span><span class="btn ghost" style="height: 34px; padding: 0 14px; font-size: 13px;">Decline</span></div>
+		</div>
+		<div class="c near" style="left: 950px; top: 478px; width: 390px; transform: rotate(-2deg);">
+			<div class="title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#faaf40" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h7M9 17h5"/></svg> New entry in Events</div>
+			<div class="kv"><span>Open day at the workshop</span><span class="chip green">Open</span></div>
+			<div class="kv"><span>Sessions</span><em>3 rows</em></div>
+		</div>
+	</div>
+
+	<div class="scrim"></div>
+
+	<div class="hero">
+		<svg class="shield" viewBox="0 0 200 200" aria-hidden="true">
+			<path d="M100,14 C124,14 146,22 168,38 L168,96 C168,146 138,178 100,194 C62,178 32,146 32,96 L32,38 C54,22 76,14 100,14 Z" fill="#FAAF40" stroke="#374654" stroke-width="6"/>
+			<rect x="55" y="60" width="74" height="13" rx="6.5" fill="#FFFFFF"/>
+			<rect x="55" y="85" width="54" height="13" rx="6.5" fill="#FFFFFF"/>
+			<rect x="55" y="110" width="38" height="13" rx="6.5" fill="#FFFFFF"/>
+			<circle cx="146" cy="136" r="31" fill="#FFFFFF" stroke="#374654" stroke-width="6"/>
+			<path d="M131,136 H160 M148,123 L161,136 L148,149" fill="none" stroke="#FAAF40" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+		</svg>
+		<div>
+			<div class="name">Formidable<span class="ver">1.3</span></div>
+			<div class="tag">For everything that happens <b>after Submit</b></div>
+		</div>
+	</div>
+
+	<div class="corner"></div>
+	<img class="nerd" src="white-logo.png" alt="Nerdgency">
+</body>
+</html>

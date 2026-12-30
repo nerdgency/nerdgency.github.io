@@ -65,12 +65,43 @@ Only answers that fit a field are offered.
 | File | An upload. It's copied to the field's own upload directory. |
 | Relationships | A field that uses **Channel Entries** for its choices |
 | Categories | An answer with the same name as a category |
+| Grid | A [repeating section](/docs/formidable/building-forms/repeating-sections). See [Grid fields](#grid). |
+| A field from another add-on | An answer or your own text. See [Fields from other add-ons](#other-add-ons). |
 
-Grid, Fluid and fields from other add-ons can't be filled this way. You can fill them from your own add-on with [`formidable_entry_data`](/docs/formidable/extending/hooks#formidable_entry_data).
+Fluid, File Grid, Member and Notes fields can't be filled this way. You can fill them from your own add-on with [`formidable_entry_data`](/docs/formidable/extending/hooks#formidable_entry_data).
 
 If an answer doesn't fit, such as a choice the channel doesn't have, it's left out and the rest of the entry is still made. The [workflow log](/docs/formidable/automation/workflow-log) lists what was left out and why.
 
 If ExpressionEngine refuses the entry, usually because a required field is empty, the run fails with its message. Fix the workflow, then choose **Run again** in the log.
+
+### Grid fields {#grid}
+
+A repeating section can fill a Grid, one row for each row the visitor added. Think of the items on an expense claim, or the sessions at an event.
+
+1. Next to the Grid, choose the repeating section.
+2. Its columns appear underneath. Any with the same name as one of the section's fields are already matched.
+3. Fill the rest with the section's fields, other answers or your own text. In your own text, `{field:item}` is that row's item.
+
+<Screenshot
+  img={require('@site/static/img/screenshots/formidable/channel-entry-grid.png')}
+  alt="A Grid field called Expenses filled from the form's Expenses section, with its Date, Description and Amount columns matched to the section's fields"
+  caption="A Grid filled from a repeating section"
+  captured="ExpressionEngine 7.5.27, demo data"
+/>
+
+File columns can't be filled, since a repeating section can't have uploads.
+
+If the workflow changes the entry later, columns you haven't filled in stay with their row. So an editor can add notes to a row, and they'll still be there after the visitor corrects a typo.
+
+### Fields from other add-ons {#other-add-ons}
+
+Choose an answer, then how to send it:
+
+- **Words**: what the visitor saw, such as "Dark blue".
+- **The saved value**, such as `navy`. If there are several, they have a `|` between them.
+- **A list of saved values**, for fields that hold several.
+
+Every add-on saves its fields its own way, so check the workflow's **Preview** tab. It says if the field refuses the answer.
 
 ## When a workflow runs again {#updates}
 

@@ -81,7 +81,23 @@ These checks find common mistakes. They can't check your site's colours or style
 | Help text longer than about 300 characters | |
 | A Multi-select menu. Checkboxes are easier. | |
 
-Hidden fields aren't checked, and neither are [captured forms](/docs/formidable/displaying-forms/capturing-forms), since their markup is in your template.
+Hidden fields aren't checked.
+
+## Captured forms {#captured-forms}
+
+A [captured form's](/docs/formidable/displaying-forms/capturing-forms) HTML is in your template, so that's what's checked. It happens when a Super Admin views the page, and again whenever the template has changed. The results are on the form's **Builder** tab, under its fields. Fix them in the template, then view the page again.
+
+It looks for the same missing labels, pictures and vague links as above, and for mistakes that are only possible in HTML you've written yourself:
+
+| It finds | How serious | WCAG |
+| --- | --- | --- |
+| Two fields with the same `id`, so both labels lead to the first | Problem | [1.3.1](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships) |
+| A button with no text, such as one with only an icon | Problem | [4.1.2](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value) |
+| Radio buttons or checkboxes without a `<fieldset>` and `<legend>` to say what they answer | Warning | [1.3.1](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships) |
+| A `tabindex` above 0, which makes the Tab key jump about | Warning | [2.4.3](https://www.w3.org/WAI/WCAG22/Understanding/focus-order) |
+| Error messages that aren't linked to their fields with `aria-describedby` | Suggestion | [1.3.1](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships) |
+
+A tag with `sync="off"` is never checked.
 
 ## Ignore something
 

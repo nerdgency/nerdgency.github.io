@@ -55,11 +55,22 @@ To keep a group of fields together, such as an address, put them in their own se
 - **Enter** goes to the next question. In a Textarea it's **Ctrl + Enter**, or **Cmd + Enter** on a Mac.
 - **A letter** picks a choice in Radio Buttons and Checkboxes. The letters are only shown to people using a mouse and keyboard.
 - **Next** checks the answer first. The server checks everything again when the form is sent. If something's wrong, the form opens on that question.
+- **The browser's Back button** goes back a question, instead of leaving the page.
 - **On a multi-page form**, the theme's list of pages still works.
 
 Choosing an answer doesn't move on by itself. That can be confusing for people who use a screen reader or keyboard.
 
 If the form has [save and continue later](/docs/formidable/submissions/save-and-resume), a saved draft opens on the first question that hasn't been answered.
+
+## Use earlier answers in a question {#earlier-answers}
+
+"Thanks, Ann. What's your email?" reads better than "Email". In a field's **Question** setting, write:
+
+```text
+Thanks, {field:first_name}. What's your email?
+```
+
+See [Questions](/docs/formidable/building-forms/fields#questions).
 
 ## Change how it looks
 

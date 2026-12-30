@@ -193,6 +193,14 @@ public function formidable_submission_assigned($form, $submission, int $memberId
 public function formidable_submission_handed_off($form, $submission, $stage, string $url): void
 ```
 
+### `formidable_submission_sent_back`
+
+**Notification.** A submission action has [sent a finished submission back](/docs/formidable/submissions/hand-offs#send-back) to someone for changes. `$url` is their link, and `$note` is what they're asked to change. Added in 1.3.
+
+```php title="system/user/addons/my_addon/ext.my_addon.php"
+public function formidable_submission_sent_back($form, $submission, $stage, string $url, string $note): void
+```
+
 ### `formidable_note_added`
 
 **Notification.** Someone has left a note on a submission. `$mentioned` lists the member IDs it mentions. Added in 1.3.

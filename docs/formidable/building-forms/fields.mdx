@@ -37,6 +37,20 @@ field:email_address:rules="required|email"
 
 Formidable suggests a handle from the label. You can change it later without losing any answers, but you'll need to update templates that use the old one.
 
+## Questions {#questions}
+
+A field's label is what you call it, in the control panel, emails and exports. If you want visitors to read something longer, put it in **Question** on the **Field** tab. Added in 1.3.
+
+A question can include an earlier answer:
+
+| Write | To show |
+| --- | --- |
+| `{field:first_name}` | The answer to `first_name`, as it's typed |
+| `{field:name:first}` | One part of a Name, Address or Date Range |
+| `{field:first_name\|there}` | The answer, or "there" until there is one |
+
+It works in instructions, HTML and Consent fields, and in the names and descriptions of pages and sections too. The visitor's browser fills it in, so nobody's answers are kept in a cached page. It needs JavaScript. Without it, people see the words after the `|`.
+
 ## Default values
 
 The **default value** is what the field holds when the form opens. For Select, Multi-select, Checkboxes and Radio Buttons, tick the default choices under **Options** instead.

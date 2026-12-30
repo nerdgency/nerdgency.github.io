@@ -67,7 +67,7 @@ The form has to store its submissions. If you use reminders, `formidable:drafts:
 - They only see their own questions. They can't change an earlier answer, or answer someone else's.
 - [Conditions](/docs/formidable/building-forms/conditions) can use earlier answers, even ones the person can't see. If all of someone's pages are hidden, they're skipped. For example, only ask for a guardian if the camper is under 18.
 - The link works once. After that, or when you send a new one, it stops.
-- The first person can [save and continue later](/docs/formidable/submissions/save-and-resume). The others can't yet, so they need to finish in one go.
+- If the form has [save and continue later](/docs/formidable/submissions/save-and-resume), everyone can use it. The next person comes back with the link they already have.
 
 :::warning A link isn't proof of who someone is
 The link goes to whoever can read that inbox. If a child types their own address for their guardian's, they get the link. When it matters, turn on **They have to log in**, or send it to a role or member you've chosen.
@@ -90,6 +90,27 @@ Open one to see when they were asked, and their link. You can:
 
 Everything that happens is on the **Notes and activity** tab. Submissions nobody finishes are deleted with **Delete submissions after**, if you've set it.
 
+## Send it back {#send-back}
+
+When something's wrong in a finished submission, send it back to the person who can fix it. Add a [submission action](/docs/formidable/submissions/submission-actions), such as **Needs changes**, and on its **What it does** tab choose who under **Send it back to**. It works on ordinary forms too, where there's only whoever sent it.
+
+They're emailed a link to their part, with your note above it and their answers filled in. When they send it, their changes are saved as an edit.
+
+<Screenshot
+  img={require('@site/static/img/screenshots/formidable/sent-back.png')}
+  alt="A guardian's part of a camp registration, with a notice above it: This needs a change before it's done. Please add a number we can call during the day."
+  caption="What they see when it comes back"
+  captured="ExpressionEngine 7.5.27, demo data"
+/>
+
+- **The submission stays finished.** It keeps its status, its reference number and its place in every list. To show that it's waiting, have the action change its status.
+- **Ask for a note** on the action's **What it asks** tab, or they won't know what to change.
+- **Then ask everyone after them again** gives each later person a new link too. Use it when someone has already agreed to an answer that's about to change.
+- **"Submission updated" workflows run** when they've finished. To email them something else at the start, change the **Ask them to change it** workflow, which Formidable adds for you.
+- **Whoever sent the form** is emailed at the first Email field on their pages, or at their account's address if they were logged in. If there isn't one, copy the link from the submission's page.
+
+The submission's page says who it's with. **Stop waiting** there ends the link and changes nothing else.
+
 ## In the email
 
 | Variable | What it is |
@@ -97,6 +118,7 @@ Everything that happens is on the **Notes and activity** tab. Submissions nobody
 | `{handoff_url}` | Their link. |
 | `{handoff_name}` | What you've called them, such as *Guardian*. |
 | `{handoff_due}` | The day the link stops working, if it does. |
+| `{handoff_note}` | What needs changing, when it's been [sent back](#send-back). |
 
 `{submission_answers}` has every answer so far, including ones you've chosen not to show them. Leave it out of their email if that matters.
 
@@ -127,6 +149,9 @@ Themes show the earlier answers for you. With your own markup, `{form_fields}` p
 | `{form_is_handed_off}` | Whether this is someone's part from a link. |
 | `{form_stage}`, `{form_stage_name}` | Which part it is, from 1, and who it's for. |
 | `{form_earlier_answers}` | The theme's version of the answers. |
+| `{form_is_sent_back}` | Whether it's been [sent back](#send-back) for changes. |
+| `{form_sent_back_note}` | What needs changing. |
+| `{form_sent_back_notice}` | The theme's version of that. It's put above the fields if you don't place it. |
 | `{form_handed_off}` | After someone sends their part, whether it's now the next person's turn. `{form_success_message}` has your message to them. |
 
 If a link can't be used, the tag shows why instead of the form. You can place this yourself with `{if form_closed}`. `{form_closed_reason}` is `handoff`.

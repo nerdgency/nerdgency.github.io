@@ -25,7 +25,15 @@ Every form has spam protection and security checks from the start. This page exp
 
 Keep the rate limit on. Without it, a form that emails visitors could be used to send spam.
 
-Bots see the same response as everyone else. The **Forms** screen shows how much spam each form has caught in the **Spam** column. To keep your own record, use the [`formidable_spam_caught`](/docs/formidable/extending/hooks) hook. Formidable doesn't save the IP addresses.
+### When it catches something {#caught}
+
+Bots see the usual thank-you, so they don't learn anything. Now and then a honeypot catches a person, such as someone whose browser filled in the hidden box, and they'd never know. If that matters more, set **When a honeypot catches something** to **A message, with their answers still there**. It's under **Spam protection**, for the site or one form. They can try again, or you can tell them another way to reach you. Added in 1.3.
+
+### Honeypot names that change {#rotating-names}
+
+A bot that has seen your form before may have learned to leave `formidable_hp` alone. **Change the honeypots' names every day** gives them a new name each day, such as `topic_4f9a1c`. It's on for new installs from 1.3. If you're updating, turn it on in **Configuration › Forms › Spam protection**, unless a script on your site uses the old names. Cached pages still work.
+
+The **Forms** screen shows how much spam each form has caught in the **Spam** column. To keep your own record, use the [`formidable_spam_caught`](/docs/formidable/extending/hooks) hook. Formidable doesn't save the IP addresses.
 
 ## What's built in {#built-in-to-every-form}
 

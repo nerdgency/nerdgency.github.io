@@ -102,6 +102,18 @@ Open the theme's card on **Formidable › Themes** and choose **Delete theme…*
 
 If you delete the template group in ExpressionEngine instead, the theme is shown as **Missing**. Forms that used it switch to the theme it was copied from. Choose **Remove from Formidable** on its card to clear it.
 
+## Ready-made classes {#class-sets}
+
+If your site already uses Bootstrap or Tailwind, you can keep the Default theme's HTML, or your own, and have Formidable add the classes. Set **Ready-made classes** under **Look and layout**, for the site or one form, or use the tag:
+
+```ee
+{exp:formidable:form form_handle="contact_us" class_set="bootstrap"}
+```
+
+Your own classes are added after them. With your own HTML, they're in the [attribute variables](/docs/formidable/displaying-forms/regions-and-attributes), such as `{label_attributes}`. The Bootstrap and Tailwind themes have these classes already, so it does nothing there. Added in 1.3.
+
+For Tailwind, your build has to see the class names. Add the Tailwind theme's folder to it, as in [Tailwind and other build tools](#tailwind-and-other-build-tools).
+
 ## The parts of a theme
 
 | Part | Renders | Main variables |
@@ -117,6 +129,7 @@ If you delete the template group in ExpressionEngine instead, the theme is shown
 | `_errors` | The error summary after a failed submission | `{form_error_count}` `{form_errors}…{/form_errors}` |
 | `_success` | The success notice | `{form_success_message}` |
 | `_earlier` | The answers so far, for whoever a form is [handed to](/docs/formidable/submissions/hand-offs) | `{earlier_heading}` `{earlier_answers}…{/earlier_answers}` with `{answer_name}` and `{answer_value}` |
+| `_sent-back` | Why a submission was [sent back](/docs/formidable/submissions/hand-offs#send-back), above the form | `{sent_back_heading}` `{sent_back_note}` `{sent_back_attributes}` |
 | `_welcome` | The first screen of a form shown [one question at a time](/docs/formidable/displaying-forms/one-question-at-a-time) | `{welcome_heading}` `{welcome_text}` `{welcome_button}` `{welcome_button_attributes}` |
 | `_progress` | The step indicator on a multi-page form | `{form_pages}…{/form_pages}` |
 
@@ -136,6 +149,17 @@ control:  _control-<fieldtype> →  _control-group-<group> →  _control
 ```
 
 For example, a Textarea uses `_field` and `_control-textarea`. A Select uses `_field` and `_control-group-options`. A Checkbox has its own shell, `_field-checkbox`.
+
+#### One field only {#one-field}
+
+To change a single field, name the part after its handle:
+
+| Part | Changes |
+| --- | --- |
+| `_field-for-email`, `_control-for-email` | The field `email`, on every form with this theme |
+| `_field-for-contact_us--email`, `_control-for-contact_us--email` | The field `email` on the form `contact_us` |
+
+These are used before any of the others. On a theme's page in **Formidable › Themes**, **Change one field** makes one for you, starting with what that field uses now. Added in 1.3.
 
 Your own `_control` doesn't replace Default's `_control-textarea`, because the more specific name is used first. To change textareas, copy `_control-textarea`.
 

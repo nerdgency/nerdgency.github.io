@@ -1,0 +1,205 @@
+---
+slug: formidable-1-3
+title: "Formidable 1.3: for everything that happens after Submit"
+description: Formidable 1.3 turns submissions into channel entries and members, passes a form from one person to the next, and adds a board, notes, one question at a time, an accessibility check and an email designer.
+authors: [nerdgency]
+tags: [formidable, release]
+keywords:
+  - formidable
+  - expressionengine forms
+  - front-end channel entries
+  - multi-person forms
+  - conversational forms
+  - accessible forms
+  - submission workflow
+image: /img/blog/formidable-1-3-social.png
+---
+
+![Formidable 1.3: for everything that happens after Submit](/img/blog/formidable-1-3-hero.png)
+
+Collecting answers is the easy part. Then somebody has to check them, chase the missing phone number, copy the details into a channel entry and tell the right person. Most of Formidable 1.3 is about that work.
+
+Submissions can become channel entries and members. A form can pass from one person to the next, and go back if something's wrong. Your team gets a board, assignments and notes. On the form itself, you can ask one question at a time, and the builder tells you what would make it hard to use for some people.
+
+It's a free update for anyone on 1.x, and your templates don't need to change. Here are the big ones, with a list of everything else at the end.
+
+{/* truncate */}
+
+## Turn submissions into channel entries
+
+People send you events, job posts and testimonials through a form, and you retype them into a channel. You can stop doing that.
+
+There's a new workflow action called **Create or update an entry**. Choose a channel, a status and an author, then choose which answer fills each field. Dates, files, categories and relationships all work, and only answers that fit a field are offered.
+
+Say you run a community events calendar:
+
+1. Create a form from the **Submit an Event** blueprint.
+2. Open its **Make the entry** workflow, choose your Events channel and match up the fields.
+3. Switch it on.
+
+An event comes in and nothing is published. You read it and press **Approve**, and the entry appears in your channel. If the organiser's details change later and the workflow runs again, it updates the same entry instead of making a second one.
+
+A Grid field can be filled too. Point it at one of the form's repeating sections and each row becomes a row in the Grid. If an editor adds a note to one of those rows, the note stays with it, even when the submission changes.
+
+<Screenshot
+  img={require('@site/static/img/screenshots/formidable/channel-entry-grid.png')}
+  alt="A workflow's settings, with a Grid field called Expenses filled from the form's Expenses section, and its Date, Description and Amount columns matched to the section's fields"
+  caption="A Grid filled from a repeating section"
+  captured="ExpressionEngine 7.5.27, demo data"
+/>
+
+Visitors can't choose the channel, status or author, and any HTML or template tags they type show up as plain text. See [Create channel entries](/docs/formidable/automation/channel-entries).
+
+### Members, too
+
+**Create or update a member** does the same for accounts. Use it for a registration form, a membership application you approve first, or a page where members change their own details. The form never asks for a password. New members are emailed a link to choose one. See [Create or update members](/docs/formidable/automation/members).
+
+## Forms more than one person fills in
+
+A child signs up for camp, but their guardian has to give consent. An employee asks for time off, but their manager decides. Until now that meant two forms, and someone matching them up.
+
+In 1.3 it's one form. Put each person's questions on their own page, turn on **Someone else fills in from here**, and say who. When the camper finishes, the guardian gets an email with a link. They see the camper's answers, or only the ones you choose, and fill in their own part. They can't change anyone else's. When the last person is done, you have one submission with everything in it.
+
+You can skip people as well. If the form only needs a guardian when the camper is under 18, put a condition on the page and older campers go straight through.
+
+### Send it back when something's wrong
+
+The phone number goes to voicemail, or the receipt is for the wrong month. Add a **Needs changes** action to the form, choose who it goes back to, and write what's wrong. They get a link to their part with your note at the top and their answers already filled in.
+
+<Screenshot
+  img={require('@site/static/img/screenshots/formidable/sent-back.png')}
+  alt="A guardian's part of a camp registration. A notice at the top says it needs a change, and asks for a number that can be called during the day. Their earlier answers are filled in below."
+  caption="What a guardian sees when their part comes back"
+  captured="ExpressionEngine 7.5.27, demo data"
+/>
+
+The submission keeps its status and its reference number while you wait, and their change is recorded as an edit. This works on ordinary forms too, not only shared ones. See [Hand-offs](/docs/formidable/submissions/hand-offs).
+
+## Somewhere to work through submissions
+
+A list is fine for ten submissions. For a hundred, with three people sharing the work, you need more.
+
+- **The board** has a column for each status. Drag a card to move it along, or use its menu if you'd rather not drag.
+- **Assign** a submission to someone, yourself or with a workflow that shares them out between everyone in a role. Then filter by **Assigned to me**.
+- **Notes** are for your team. Type @ to mention someone and they get an email. Whoever sent the form never sees them.
+- **Tags** group submissions in ways a status can't, such as *featured* or *call back*. You can use them in your templates too.
+
+<Screenshot
+  img={require('@site/static/img/screenshots/formidable/submissions-board.png')}
+  alt="A form's submissions on a board, with a column of cards for each status"
+  caption="The board"
+  captured="ExpressionEngine 7.5.27, demo data"
+/>
+
+And when somebody asks "didn't this say something else last week?", you can look. Each answer now keeps a [history](/docs/formidable/submissions/managing-submissions#history) of what it was, who changed it and when. If the form itself has changed since, the submission links to the form as it looked on the day.
+
+You can also [print a submission](/docs/formidable/submissions/managing-submissions#print) or save it as a PDF, and [type one in yourself](/docs/formidable/submissions/managing-submissions#adding) when someone phones instead. See [Managing submissions](/docs/formidable/submissions/managing-submissions).
+
+## One question at a time
+
+Some forms work better as a conversation. Set a form's **Layout** to one question at a time and it fills the screen with one question, a progress bar and a Next button. Press Enter to go on. The browser's Back button goes back a question, not off the page.
+
+It's a setting, not a different kind of form, so you can use it for one tag and leave the others alone:
+
+```ee
+{exp:formidable:form form_handle="survey" display="one-at-a-time"}
+```
+
+Questions can use earlier answers as well. Give the Email field this in its new **Question** setting:
+
+```text
+Thanks, {field:first_name|there}. What's your email?
+```
+
+<Screenshot
+  img={require('@site/static/img/screenshots/formidable/question.png')}
+  alt="Question 2 of 5, which asks: Thanks, Ann. What's your email? There are Previous and Next buttons below."
+  caption="A question that uses the last answer"
+  captured="ExpressionEngine 7.5.27, demo data"
+/>
+
+"Thanks, there" is what people see if they haven't given a name. It works in ordinary forms too, and your emails and exports still call the field "Email". See [One question at a time](/docs/formidable/displaying-forms/one-question-at-a-time) and [Questions](/docs/formidable/building-forms/fields#questions).
+
+## An accessibility check in the builder
+
+Formidable's own HTML has always been built for screen readers and keyboards. But a picture with no description, or two fields both called "Phone", can still make a form hard to use, and those are easy to miss.
+
+The builder now has an **Accessibility** view that lists them. Each one says what it is, why it matters and how to fix it, with a link to the WCAG criterion. A few have a button that fixes them for you. If something is there on purpose, ignore it.
+
+<Screenshot
+  img={require('@site/static/img/screenshots/formidable/accessibility-check.png')}
+  alt="The Accessibility view of a form, listing a picture with no description, a heading that skips a level and two fields called Phone"
+  caption="Builder › Accessibility"
+  captured="ExpressionEngine 7.5.27, demo data"
+/>
+
+If you use the [capture tag](/docs/formidable/displaying-forms/capturing-forms) with HTML you've written yourself, your template is checked too. It finds things like radio buttons with no `<legend>`, or a button that's only an icon.
+
+`formidable:accessibility` does the same from the command line, and fails if it finds a problem, so you can run it before a site goes live. It can't judge your colours, and it's no replacement for trying the form with a keyboard and a screen reader. See [Accessibility check](/docs/formidable/building-forms/accessibility-check).
+
+## Emails you'd want to send
+
+You can now design a workflow's email without writing HTML. Start from one of four ready-made emails, or from nothing. Add headings, text, answers, buttons and images, drag them into order, and see the result underneath as you go.
+
+<Screenshot
+  img={require('@site/static/img/screenshots/formidable/email-designer.png')}
+  alt="The email designer, with Heading, Text and Answers blocks in a list, and the finished email with a logo below them"
+  caption="Designing a thank-you email"
+  captured="ExpressionEngine 7.5.27, demo data"
+/>
+
+Set your logo, colours and footer once in **Configuration › Emails**, and every email uses them.
+
+Answers read better too. `{submission_answers}` shows "Large" where it used to show `l`, totals have their dollar sign, and a repeating section is one tidy table. See [Email notifications](/docs/formidable/automation/email-notifications).
+
+## Connections that stay connected
+
+- **Slack and Microsoft Teams.** Post new submissions in a channel, with the answers and a link.
+- **Brevo and ActiveCampaign** join the list of services you can add people to.
+- **No more pasting IDs.** Choose your list or audience from a menu, and see the service's own fields as you match them up.
+- **HubSpot and Dotdigital** use their current APIs on new connections. Your existing ones keep working as they are until you move them.
+- **Salesforce and Constant Contact** used to stop within hours, when the token you'd pasted ran out. They now renew it themselves, once you've filled in the new settings.
+
+See [Connections](/docs/formidable/automation/connections).
+
+## An easier control panel
+
+Every settings screen has been reorganised. Settings are under plain headings that fold away, there's a search, and anything that's different from the rest of the site is marked, with a link to change it back. Labels and error messages have been rewritten in everyday words, and all of them can be [translated](/docs/formidable/control-panel/translating).
+
+In the builder, tick several fields to [change them together](/docs/formidable/building-forms/forms#changing-several-fields), or go [full screen](/docs/formidable/building-forms/forms#full-screen) when the form gets long.
+
+A few settings have moved or have new names. The upgrade guide [lists them all](/docs/formidable/prologue/upgrade-guide#new-names).
+
+## For your templates
+
+If your site already has Bootstrap or Tailwind, Formidable can add the right classes to its Default theme, or to your own HTML:
+
+```ee
+{exp:formidable:form form_handle="contact_us" class_set="bootstrap"}
+```
+
+And when just one field needs different markup, you no longer have to change its whole fieldtype. Copy a theme into a template group, name a part after the field, such as `_field-for-email`, and only that field uses it. The Themes screen makes the part for you. See [Themes](/docs/formidable/displaying-forms/themes#class-sets).
+
+## What else is in 1.3
+
+- **[Reference Number](/docs/formidable/building-forms/fieldtypes#reference-number)** gives each submission a number to quote, such as `APP-2026-0042`.
+- **[Review](/docs/formidable/building-forms/fieldtypes#review)** shows people everything they've answered before they send it.
+- **[Unique answers](/docs/formidable/building-forms/validation#unique)** stop the same email address entering twice, and a form can take [one submission per member](/docs/formidable/building-forms/forms#limits-and-access).
+- **Nine more [blueprints](/docs/formidable/building-forms/blueprints)**, including Expense Claim, Waiver, Time-off Request and Contest Entry.
+- **[Text fields](/docs/formidable/building-forms/fieldtypes#text)** can check postal codes, or a pattern of your own, and show a character count.
+- **The [Report](/docs/formidable/submissions/managing-submissions#reports) tab** shows how many people picked each choice.
+- **[Honeypots](/docs/formidable/submissions/spam-and-security#caught)** can show a message to anyone they catch by mistake, and change their names every day.
+- **[Show part of a form](/docs/formidable/reference/tags/form#part)** with `part=`, and leave out Formidable's CSS with `include_css="no"`.
+- **For developers**, there are [new hooks](/docs/formidable/extending/hooks), and your add-on can bring its own [workflow actions](/docs/formidable/extending/custom-workflow-actions).
+
+There are several fixes as well. The [changelog](/docs/formidable/prologue/changelog#next-release) has the full list.
+
+## Updating
+
+You need ExpressionEngine 7.5 or later and PHP 8.2 or later. Back up your database, replace the two Formidable folders, then choose **Update** on the **Add-Ons** screen.
+
+Two things to know before you do. Formidable now keeps what an answer was before someone changed it, so check that against your privacy policy. You can turn it off. And `{submission_answers}` now shows labels, which matters if another system reads those emails. The [upgrade guide](/docs/formidable/prologue/upgrade-guide#from-12-to-13) covers both, and what to check afterwards.
+
+If you don't have Formidable yet, it's in the [ExpressionEngine add-on store](https://expressionengine.com/add-ons/formidable).
+
+Found a problem, or got an idea for the next one? [Tell us on GitHub](https://github.com/nerdgency/ee-addon-issues/issues).
