@@ -54,13 +54,13 @@ To move a form to another install, export it as a file and import it there. You 
 
 ## Saving a form as a blueprint
 
-Open the form and choose **Save as blueprint** at the top. Give it a name, a handle and a description. You can then use, download or delete it from the Blueprints screen. You can't delete the included ones.
+Open the form and choose **Save as blueprint** in the menu beside **Save**. Give it a name, a handle and a description. You can then use, download or delete it from the Blueprints screen. You can't delete the included ones.
 
 The blueprint won't change if you edit the form later. To update it, save the form as a new blueprint with a different name. Deleting a blueprint doesn't affect forms made from it.
 
 ## Moving a form to another site
 
-1. On the form's page, choose **Export** to download a `.formidable.json` file.
+1. On the form's page, open the menu beside **Save** and choose **Export** to download a `.formidable.json` file.
 2. On the other site, choose **New › Import a form** on the Forms screen. Upload the file or paste its contents, and choose **Check it**.
 3. Look over what will and won't be copied, then choose **Make the form**.
 

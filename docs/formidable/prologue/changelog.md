@@ -61,6 +61,7 @@ To update, replace the two Formidable folders and choose **Update** on the **Add
 - **A clearer settings layout.** Configuration, a form's settings and every flyout now look and work the same way. Settings are under plain headings that open and close, and a closed one shows what's set. Help is one sentence, with the rest behind **More**. A form's General and Templating tabs are now one **Settings** tab, with a search. A field has three tabs instead of up to six: **Field**, **Rules** and **Advanced**. A setting that differs from the site's is marked, and **Use the site's** changes it back. Settings that depend on another only show when it's on. See [Settings](/docs/formidable/building-forms/settings).
 - **Use Formidable in any language.** Everything it says can now be translated with ExpressionEngine language files: the control panel, buttons and errors on forms, emails, countries and other lists, and blueprints. Your files go in `system/user/language`, so updates don't touch them. You can also change only the lines you want to word differently. See [Translating Formidable](/docs/formidable/control-panel/translating).
 - **Plainer wording.** Labels, help and error messages have been rewritten in everyday words. Some settings have new names, listed in the [upgrade guide](./upgrade-guide.md#new-names).
+- **A tidier form builder.** Duplicate, Export and Save as blueprint are in a menu beside **Save**, and a new **Submissions** button goes to the form's submissions. Saving a blueprint no longer takes you away from the form. Statuses, workflows and actions are laid out the same way, with room to read them. See [Forms](/docs/formidable/building-forms/forms).
 - **Blueprints and Themes are lists**, so more fit on the screen. Blueprints are in alphabetical order.
 - **Connection menus are grouped** by kind of service, in alphabetical order. A new connection no longer starts on the first service in the list.
 - **For developers:** your add-on can bring its own [workflow actions](/docs/formidable/extending/custom-workflow-actions). New [hooks](/docs/formidable/extending/hooks#formidable_entry_data) let you change an entry or member before it's saved and act on it after: `formidable_entry_data`, `formidable_entry_saved`, `formidable_member_data` and `formidable_member_saved`. Three more tell you when a submission is [assigned](/docs/formidable/extending/hooks#formidable_submission_assigned) or [handed on](/docs/formidable/extending/hooks#formidable_submission_handed_off), or someone leaves a [note](/docs/formidable/extending/hooks#formidable_note_added).
@@ -73,6 +74,9 @@ To update, replace the two Formidable folders and choose **Update** on the **Add
 - **Error messages in repeating sections** now name the field and the row, such as "Date (row 2)", instead of `date[1]`.
 - **Settings on a field's own page.** Settings that only apply to one choice, such as those on a Computed field's **Computation** tab, were all shown until you changed something.
 - **The Report tab's tables** no longer run past the edge on narrower screens.
+- **Saving a form** didn't say that your changes were saved.
+- **Missing messages.** Some never appeared, such as the ones for saving a blueprint or deleting a theme.
+- **Saving with the keyboard.** With a flyout open, Command+S or Ctrl+S saved the page behind it and lost what you'd typed. It now saves the flyout.
 
 ## 1.2.3 — 30 December 2026
 
