@@ -18,7 +18,7 @@ A **connection** holds the login details for another service. Set it up once on 
 | Service | Used by | What you need |
 | --- | --- | --- |
 | Mailchimp | Workflows | API key; optional double opt-in |
-| Campaign Monitor | Workflows | API key; consent to track |
+| Campaign Monitor | Workflows | API key; consent to track. See [Campaign Monitor](#campaign-monitor). |
 | Constant Contact | Workflows | Access token |
 | Dotdigital | Workflows | API user, API password, region |
 | HubSpot | Workflows | Access token |
@@ -35,6 +35,10 @@ You can **test** a connection from the Connections screen before you use it.
 
 - **In a workflow:** choose **Send to a connection**, then pick the connection, the list or audience, and which form fields to send. See [Workflows](/docs/formidable/automation/workflows#send-to-a-connection).
 - **In a CAPTCHA field:** choose the connection in the Turnstile or hCaptcha field's settings. Different forms can use different ones.
+
+## Campaign Monitor {#campaign-monitor}
+
+Someone who has unsubscribed is put back on the list only if they sent the form after they unsubscribed. If they left later, or it can't tell, the workflow is skipped and the [workflow log](/docs/formidable/automation/workflow-log) says why. This matters when a workflow runs late, such as after an Approve action or when you choose **Run again**.
 
 ## When a service fails {#when-a-provider-fails}
 

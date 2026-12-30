@@ -16,6 +16,31 @@ Every release and every change a site might notice, newest first. Formidable fol
 - **Minor releases** (1.x.0) add things without breaking anything.
 - **Nothing breaking** ships before 2.0.0, so any 1.x update is a matter of copying the files and running ExpressionEngine's update. See the [upgrade guide](./upgrade-guide.md).
 
+## 1.2.3 — 30 December 2026
+
+This release fixes a security problem in the control panel's delete box, along with workflows that run after a submission action, Field Library links and ten other bugs.
+
+To update, replace the two Formidable folders and choose **Update** on the **Add-Ons** screen. The update tidies the settings of fields linked to the Field Library. You don't need to change your templates. The [upgrade guide](./upgrade-guide.md#from-122-to-123) lists what to check afterwards.
+
+### Security {#security-in-123}
+
+- **Names in the delete box.** The "are you sure?" box for a field, workflow or submission action showed its name as HTML, so a script in a name would run for whoever opened the box. Only people who can edit forms can set these names. They're now shown as plain text.
+
+### Fixed {#fixed-in-123}
+
+- **Workflows after a submission action.** After an action such as Approve moved a submission, workflows couldn't see its new status. `{status}` was blank in emails, and conditions such as "status is Approved" never matched. They work now, so workflows with those conditions will start running.
+- **Field Library links.** Once you saved a linked field on a form, it stopped following the library, and **Revert** did nothing. Both work now. The update also reconnects settings that still match the library. If a field shows changes you didn't make, tick them under **Linked to Library** and save.
+- **Campaign Monitor and people who unsubscribed.** Every submission put them back on the list, even an old one run again from the log. Now they're put back only if they sent the form after they unsubscribed. Otherwise the run is skipped, and the log says why. See [Connections](/docs/formidable/automation/connections#campaign-monitor).
+- **New forms follow the site.** A new form was given copies of the site's success message, return pages, members only, save and resume, theme and grid, so later changes in Configuration didn't reach it. They now start blank. Forms you already have keep what they were given.
+- **Lists of submissions on a page.** With `{exp:formidable:submissions}` or the [JSON API](/docs/formidable/headless/json-api), submissions with the same status, name or time could show on two pages, or on none. Each now shows once.
+- **Workflow emails.** `{field:phone}` was printed as it is when the submission was sent before you added the field. It's blank now.
+- **The JSON API on ExpressionEngine 7.5 releases before 7.5.16.** When an answer wasn't valid, it replied with a 500 error page instead of saying what was wrong. Its replies could also be kept by a cache.
+- **Drafts.** Sorting, searching or paging a form's drafts took you back to its finished submissions.
+- **Connections with a saved key** showed text like `connection.hubspot.access_token_desc` under the key box. The help text is back.
+- **The access log** linked to submissions that had since been deleted. It now says they're deleted.
+- **Faint text in the light theme.** "Succeeded" on recent runs, the number beside **Recent runs**, and the green number on the dashboard were hard to read.
+- Creating an attribute in the Registry showed a PHP warning on sites that display them.
+
 ## 1.2.2 — 28 December 2026
 
 This release makes forms and the control panel faster. It also fixes workflow emails, submission filters and the built-in workflow queue.
