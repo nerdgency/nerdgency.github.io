@@ -28,14 +28,12 @@ php system/ee/eecli.php formidable:sync-fieldtypes
 
 ## From 1.2 to 1.3
 
-You don't need to change your templates. After updating, check this:
+You don't need to change your templates. If you're coming from 1.2.2 or earlier, read [From 1.2.2 to 1.2.3](#from-122-to-123) too. After updating, check this:
 
 - **Where settings are.** Nothing was removed, but some tabs were joined. On a form, General and Templating are now **Settings**. On a field, Validation and Conditions are now **Rules**, and Templating is under **Advanced**. In Configuration, all but Emails and API are under **Forms**. Use **Search settings** if you can't find one.
 - **HubSpot connections.** They keep using HubSpot's v3 API, which HubSpot stops supporting in September 2027. A health check reminds you. See [how to move them to the new API](/docs/formidable/automation/connections#hubspot).
 - **Dotdigital connections.** They keep using v2, which Dotdigital has deprecated. See [how to move them](/docs/formidable/automation/connections#dotdigital).
 - **Salesforce and Constant Contact connections.** They can now renew their own access, once you've filled in the new settings. Until you do, they work as before. See [Older Salesforce and Constant Contact connections](/docs/formidable/automation/connections#access-tokens).
-- **Workflows that run after a submission action.** Conditions on the submission's status, such as "status is Approved", didn't work after an action like Approve. They do now, so those workflows will start running.
-- **Fields linked to the Field Library.** They stopped following the library once you'd saved them on a form. The update reconnects every setting that still matches the library, and from then on library changes reach your forms again. A setting that no longer matches is left as it is, because it might be yours. To follow the library again, open the field, tick the setting under **Linked to the library** on its **Advanced** tab, and save.
 - **Edits are recorded.** Formidable now keeps what an answer was when someone changes it. If your privacy policy or retention rules need it off, set `$config['formidable_answer_history'] = 'n'` before you update. See [What an answer used to be](/docs/formidable/submissions/managing-submissions#history).
 - **Theme parts you've copied.** Formidable's email and signature parts now take their words from the language files, so the Themes page says it has changed them. Your copies still work. Update them only if you want to translate those words.
 
@@ -70,6 +68,15 @@ Only the names on the screen changed. Everything you've set stays as it was, and
 | **Utilities** | Upgrade encrypted answers | Update how answers are encrypted |
 | | Re-encrypt under the current key | Move to a new encryption key |
 | | Run queued workflows | Run waiting workflows |
+
+## From 1.2.2 to 1.2.3
+
+This release fixes a security problem in the control panel, so update when you can. You don't need to change your templates. After updating, check these:
+
+- **Workflows that run after a submission action.** Conditions on the submission's status, such as "status is Approved", didn't work after an action like Approve. They do now, so those workflows will start running.
+- **Fields linked to the Field Library.** They stopped following the library once you'd saved them on a form. The update reconnects every setting that still matches the library, and from then on library changes reach your forms again. A setting that no longer matches is left as it is, because it might be yours. To follow the library again, open the field, tick the setting under **Linked to Library** on its **Advanced** tab, and save.
+- **Campaign Monitor.** People who unsubscribed now stay off your list unless they send the form again afterwards.
+- **Forms you already have** keep the success message, return pages and other settings they were given when they were made. To make one follow the site, clear the setting, or choose **Inherit** or **Site default**.
 
 ## From 1.2.1 to 1.2.2
 
