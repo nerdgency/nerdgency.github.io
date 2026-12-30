@@ -19,14 +19,14 @@ Added in 1.3.
 
 You need the **Set up member workflows** and **Manage forms** [permissions](/docs/formidable/control-panel/permissions).
 
-1. On the form's **Workflows** tab, choose **Add Workflow**.
-2. Set **Action** to **Create or update a member**.
+1. On the form's **Workflows** tab, choose **Add workflow**.
+2. Set **What it does** to **Create or update a member**.
 3. Choose the role, and which field has the email address.
 4. Check it on the **Preview** tab, then save.
 
 <Screenshot
   img={require('@site/static/img/screenshots/formidable/member-workflow.png')}
-  alt="The workflow’s settings: what to do, the role, when they can sign in, the email, and what fills each part of the member"
+  alt="The workflow’s settings: what to do, the role, when they can log in, the email, and what fills each part of the member"
   caption="The settings for a registration form"
   captured="ExpressionEngine 7.5.27, demo data"
 />
@@ -35,7 +35,7 @@ You need the **Set up member workflows** and **Manage forms** [permissions](/doc
 | --- | --- |
 | **What to do** | Make a new member, update the member who sent it, or update them and make one for a guest. |
 | **Role of a new member** | The role they get. Visitors can't choose it. |
-| **When a new member can sign in** | Your site's own setting, or one just for this workflow. See [Signing in](#signing-in). |
+| **When a new member can log in** | Your site's own setting, or one just for this workflow. See [Signing in](#signing-in). |
 | **If the submission has already made a member** | Change that member, or leave them alone. |
 | **Role when it changes a member** | A new role, or keep the one they have. |
 | **Email them a link to choose a password** | See [Passwords](#passwords). |
@@ -63,7 +63,7 @@ If the email couldn't be sent, or someone lost it, choose **Run again** in the [
 
 ## Signing in {#signing-in}
 
-| When a new member can sign in | What happens |
+| When a new member can log in | What happens |
 | --- | --- |
 | **Straight away** | They have their role as soon as the form is sent. |
 | **After using the link in their email** | They're Pending until they choose a password. |
@@ -76,8 +76,8 @@ This works even if **Allow registrations** is off in ExpressionEngine, because y
 To make the account only once you've said yes:
 
 1. Add an Approve [action](/docs/formidable/submissions/submission-actions) to the form.
-2. Set the workflow's **Event** to **Submission Action**, with the condition *Submission action is Approve*.
-3. Set **When a new member can sign in** to **Straight away**.
+2. Set the workflow's **When it runs** to **Submission action**, with the condition *Submission action is Approve*.
+3. Set **When a new member can log in** to **Straight away**.
 
 Nothing happens until someone presses Approve. Then the member is made and gets their email.
 

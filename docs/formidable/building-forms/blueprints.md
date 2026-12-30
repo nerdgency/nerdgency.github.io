@@ -38,9 +38,9 @@ These are included:
 
 Emails to your team are switched off until you choose who gets them. Emails to the visitor work straight away.
 
-Phone fields ask for the country too, starting with the United States. To start with another, change **Starting Country** on the field's **Phone Number** tab.
+Phone fields ask for the country too, starting with the United States. To start with another, change **Country to start with** on the field's **Phone Number** tab.
 
-Four need something from you first. Submit an Event needs you to choose a channel on its **Make the entry** workflow. The Waiver comes with sample terms, so replace them with your own. The Expense Claim's **Receipts** field needs an upload destination, and its total uses a `$` sign that you can change on the field's **Computation** tab. Contest Entry comes with sample rules to replace, and needs the day it closes, which you set with **Accept submissions until** in the form's [limits](/docs/formidable/building-forms/forms#limits-and-access).
+Four need something from you first. Submit an Event needs you to choose a channel on its **Make the entry** workflow. The Waiver comes with sample terms, so replace them with your own. The Expense Claim's **Receipts** field needs an upload destination, and its total uses a `$` sign that you can change on the field's **Calculation** tab. Contest Entry comes with sample rules to replace, and needs the day it closes, which you set with **Closes** in the form's [limits](/docs/formidable/building-forms/forms#limits-and-access).
 
 You can also save your own forms as blueprints. If you run several sites from one install, they can all use them.
 
@@ -50,7 +50,7 @@ To move a form to another install, export it as a file and import it there. You 
 
 1. Open **Formidable › Blueprints**, or choose **New › From a blueprint** on the Forms screen.
 2. Choose **Use** on a blueprint. You'll see its fields, workflows, statuses and buttons, and anything that needs setting up.
-3. Change the name and handle if you like, then choose **Create the form**.
+3. Change the name and handle if you like, then choose **Make the form**.
 
 ## Saving a form as a blueprint
 
@@ -62,7 +62,7 @@ The blueprint won't change if you edit the form later. To update it, save the fo
 
 1. On the form's page, choose **Export** to download a `.formidable.json` file.
 2. On the other site, choose **New › Import a form** on the Forms screen. Upload the file or paste its contents, and choose **Check it**.
-3. Look over what will and won't be copied, then choose **Create the form**.
+3. Look over what will and won't be copied, then choose **Make the form**.
 
 You can also use the command line, with `formidable:form:export --form=handle > file.json` and `formidable:form:import --file=file.json`. See [Command line](/docs/formidable/reference/command-line).
 

@@ -76,6 +76,7 @@ const sidebars = {
       f('control-panel/registry'),
       f('control-panel/utilities'),
       f('control-panel/permissions'),
+      f('control-panel/translating'),
     ]),
     section('Headless', [f('headless/headless-forms'), f('headless/json-api'), f('headless/form-json')]),
     section('Reference', [

@@ -30,11 +30,11 @@ The list never shows encrypted answers.
 
 ## Adding one yourself {#adding}
 
-For answers you got another way, such as by phone or on paper, choose **Add a Submission** above the list. Added in 1.3.
+For answers you got another way, such as by phone or on paper, choose **Add a submission** above the list. Added in 1.3.
 
 You fill in the form as a visitor would, with its pages and conditions, and the answers are checked the same way.
 
-- **Run Workflows?** is on, so the form does what it always does, such as emailing the person a copy. Turn it off to save the submission quietly.
+- **Run workflows** is on, so the form does what it always does, such as emailing the person a copy. Turn it off to save the submission quietly.
 - **It works after the form has closed**, or is full. It still counts towards the maximum.
 - **Nobody is recorded as having sent it.** The **Notes and activity** tab says who added it.
 - **CAPTCHAs are left out.** So are defaults about whoever is signed in, such as their email address.
@@ -56,7 +56,7 @@ Any [submission actions](/docs/formidable/submissions/submission-actions) you ca
 - **Attribution** can't be edited.
 - **Computed fields** are recalculated when you save.
 
-Saving can run workflows. Changing an answer triggers **Submission Updated**, and changing the status triggers **Submission Status Changed**. Turn off **Run workflows** if you don't want this. If you save without changing anything, nothing runs.
+Saving can run workflows. Changing an answer triggers **Submission updated**, and changing the status triggers **Submission status changed**. Turn off **Run workflows** if you don't want this. If you save without changing anything, nothing runs.
 
 The **Workflow runs** tab shows what each workflow did with this submission and links to the full log.
 
@@ -84,7 +84,7 @@ A submission can have up to 20 tags. The person who sent the form doesn't see th
 
 ## Assigning submissions {#assigning}
 
-Choose who's dealing with a submission under **Assigned To** on its page. To assign several, tick them in the list and choose from **With selected**. Added in 1.3.
+Choose who's dealing with a submission under **Assigned to** on its page. To assign several, tick them in the list and choose from **With selected**. Added in 1.3.
 
 You can choose anyone whose role can view submissions. **Assigned to me** and **Not assigned**, above the list, show those. You can also show the person as a column, export it, or filter by it. **Me** in a saved view means whoever is looking at it.
 
@@ -188,7 +188,7 @@ The page shows every answer, including encrypted ones and any your template does
 | XML | One element per submission. |
 | TXT | Plain text with labels. |
 
-Forms with a [repeating section](/docs/formidable/building-forms/repeating-sections) also have **Export as CSV, one line per row**. The submission's other answers are repeated on each line.
+Forms with a [repeating section](/docs/formidable/building-forms/repeating-sections) also have **Export as CSV, with a line for each row**. The submission's other answers are repeated on each line.
 
 Exports include encrypted answers if you have the **View encrypted answers** permission. Without it, those answers are hidden.
 
@@ -203,9 +203,9 @@ In templates, filter with `status="new|read"` on `{exp:formidable:submissions}`.
 Two form settings control this:
 
 - Turn off **Enable storage** to save nothing. Emails and connections still run.
-- Turn off **Store submission data** to save the submission's name, status, member and dates without the answers. Workflows still get the answers.
+- Turn off **Keep the answers** to save the submission's name, status, member and dates without the answers. Workflows still get the answers.
 
-To encrypt answers, turn on **Encrypt Stored Value** on a field's **Advanced** tab. See [Encryption](/docs/formidable/building-forms/fields#encryption).
+To encrypt answers, turn on **Encrypt answers** on a field's **Advanced** tab. See [Encryption](/docs/formidable/building-forms/fields#encryption).
 
 ## In templates and through the API
 
@@ -215,7 +215,7 @@ To encrypt answers, turn on **Encrypt Stored Value** on a field's **Advanced** t
 
 ## Waiting for someone else {#waiting}
 
-On a form with [hand-offs](/docs/formidable/submissions/hand-offs), a submission is listed as soon as the first person has done their part. **Waiting For** says who's next. See [When someone doesn't finish](/docs/formidable/submissions/hand-offs#in-the-control-panel).
+On a form with [hand-offs](/docs/formidable/submissions/hand-offs), a submission is listed as soon as the first person has done their part. **Waiting for** says who's next. See [When someone doesn't finish](/docs/formidable/submissions/hand-offs#in-the-control-panel).
 
 ## Reports
 
@@ -239,7 +239,7 @@ You need the **View submissions** [permission](/docs/formidable/control-panel/pe
 
 ## Deleting old submissions
 
-Set **Delete Submissions After (Days)** under **What's kept** on a form's **Settings** tab, or for the whole site in **Configuration › Forms**. The form's setting is used first, and `0` keeps that form's submissions forever. Nothing is deleted unless you set this.
+Set **Delete submissions after (days)** under **What's kept** on a form's **Settings** tab, or for the whole site in **Configuration › Forms**. The form's setting is used first, and `0` keeps that form's submissions forever. Nothing is deleted unless you set this.
 
 Run this command every day from cron:
 

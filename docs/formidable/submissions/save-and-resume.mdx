@@ -12,7 +12,7 @@ keywords:
 
 With **save and resume**, each page of a form has a **Save and continue later** button. The visitor gets a link back to their answers. Logged-in members can also open the form again on any device.
 
-Saved answers are called a **draft**. Drafts aren't listed or exported with submissions, don't count toward the form's limit, and don't run **Submission Created** workflows.
+Saved answers are called a **draft**. Drafts aren't listed or exported with submissions, don't count toward the form's limit, and don't run **Submission created** workflows.
 
 <Steps>
   <Step title="Turn it on">
@@ -39,19 +39,19 @@ The link opens the form on the page they left, with their answers and files stil
   </Step>
   <Step title="Email them the link">
 
-Add a workflow with the **Draft Saved** event that emails the visitor. The address needs to come from a field with **Allow as Workflow Recipient** turned on. The **draft** message includes the link. In your own message, use `{resume_url}`.
+Add a workflow with the **Draft saved** event that emails the visitor. The address needs to come from a field with **Let workflows email this address** turned on. The **draft** message includes the link. In your own message, use `{resume_url}`.
 
   </Step>
   <Step title="Save on every page (optional)">
 
 Turn on **Save on each page**, or add `draft_autosave="yes"` to the tag. The draft is then also saved each time the visitor presses **Next**. Files are only kept when they press Save or submit the form.
 
-Guests need the link to find their draft, so also set up a **Draft Saved** email. It's sent the first time the draft is saved, not on every page.
+Guests need the link to find their draft, so also set up a **Draft saved** email. It's sent the first time the draft is saved, not on every page.
 
   </Step>
   <Step title="Remind people who did not finish (optional)">
 
-Set **Reminder after (days)** on the form or in Configuration. Then add a workflow with the **Draft Reminder** event, using the **draft-reminder** message. It runs once, when a draft hasn't been saved for that many days. Saving it again restarts the count.
+Set **Send a reminder after (days)** on the form or in Configuration. Then add a workflow with the **Draft reminder** event, using the **draft-reminder** message. It runs once, when a draft hasn't been saved for that many days. Saving it again restarts the count.
 
 Send reminders from cron:
 
@@ -97,7 +97,7 @@ A form's **Submissions** screen shows how many unfinished drafts there are. Choo
 | Variable | What it is |
 | --- | --- |
 | `{page_has_save}` | Whether the page has a Save button |
-| `{page_save_label}` | The button's text, from **Save button label** or "Save and continue later" |
+| `{page_save_label}` | The button's text, from **Text of the save button** or "Save and continue later" |
 | `{page_save_attributes}` | The button's attributes. It won't save without them. |
 | `{form_draft_saved}` | Whether a draft was just saved. `{form_success}` is false in this case. |
 | `{form_resume_url}` | The link to the draft |

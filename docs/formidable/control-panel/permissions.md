@@ -67,5 +67,5 @@ The [dashboard](/docs/formidable/control-panel/dashboard) and the Jump Menu work
 ## Outside the control panel
 
 - **`{exp:formidable:submissions}`** doesn't check these permissions. Restrict who can see the page, and use `member_id=` to show a member only their own submissions. See [the submissions tag](/docs/formidable/reference/tags/submissions#the-tag-trusts-your-template).
-- **The JSON API** lets a logged-in member read submissions if they have **View submissions**. If you turn on **Configuration › API › Members Read Their Own Submissions**, any member can read their own.
+- **The JSON API** lets a logged-in member read submissions if they have **View submissions**. If you turn on **Configuration › API › Members can read their own submissions**, any member can read their own.
 - **`{exp:formidable:capture}`** only creates or changes forms for a logged-in Super Admin, unless `$config['formidable_capture_public']` is on. Everyone else just sees the form.

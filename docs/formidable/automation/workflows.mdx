@@ -14,45 +14,45 @@ A **workflow** does something after a form is submitted, such as sending an emai
 
 ## Creating a workflow
 
-Choose **Add Workflow** on the form's **Workflows** tab.
+Choose **Add workflow** on the form's **Workflows** tab.
 
 | Setting | What it is |
 | --- | --- |
 | **Name** | A name for you, shown in the log. |
 | **Enabled** | Whether it's switched on. |
-| **Event** | When it runs. See the table below. |
-| **Action** | **Send an email**, **Call a webhook**, **Send to a connection**, **Create or update an entry**, **Create or update a member** or **Assign the submission**. |
+| **When it runs** | See the table below. |
+| **What it does** | **Send an email**, **Call a webhook**, **Send to a connection**, **Create or update an entry**, **Create or update a member** or **Assign the submission**. |
 | **Conditions** | Optional. It only runs if the answers meet these [conditions](/docs/formidable/building-forms/conditions). |
 
 | Event | When it runs |
 | --- | --- |
-| **Submission Created** | Someone submits the form. |
-| **Submission Updated** | Someone edits a submission in the control panel, or a visitor edits their own. |
-| **Submission Created or Updated** | Either of those. |
-| **Submission Status Changed** | A submission's status changes. |
-| **Submission Action** | Someone uses a [submission action](/docs/formidable/submissions/submission-actions#with-workflows). |
-| **Submission Assigned** | Someone is given the submission. |
-| **Mentioned in a Note** | A [note](/docs/formidable/submissions/managing-submissions#notes) mentions someone with @. |
-| **Handed Off** | Someone has finished their part, and it's the [next person's](/docs/formidable/submissions/hand-offs) turn. |
-| **Hand-off Reminder** | They haven't finished after the number of days you set. |
-| **Draft Saved** | A visitor [saves the form](/docs/formidable/submissions/save-and-resume) to finish later. |
-| **Draft Reminder** | A saved draft hasn't been finished after the number of days you set. |
+| **Submission created** | Someone submits the form. |
+| **Submission updated** | Someone edits a submission in the control panel, or a visitor edits their own. |
+| **Submission created or updated** | Either of those. |
+| **Submission status changed** | A submission's status changes. |
+| **Submission action** | Someone uses a [submission action](/docs/formidable/submissions/submission-actions#with-workflows). |
+| **Submission assigned** | Someone is given the submission. |
+| **Mentioned in a note** | A [note](/docs/formidable/submissions/managing-submissions#notes) mentions someone with @. |
+| **Handed off** | Someone has finished their part, and it's the [next person's](/docs/formidable/submissions/hand-offs) turn. |
+| **Hand-off reminder** | They haven't finished after the number of days you set. |
+| **Draft saved** | A visitor [saves the form](/docs/formidable/submissions/save-and-resume) to finish later. |
+| **Draft reminder** | A saved draft hasn't been finished after the number of days you set. |
 
 Workflows get every answer, even if the form doesn't store submissions.
 
 ## When a status changes
 
-**Submission Status Changed** runs when someone changes a submission's status, or when a [submission action](/docs/formidable/submissions/submission-actions) does. You could use it to tell an applicant they've been approved.
+**Submission status changed** runs when someone changes a submission's status, or when a [submission action](/docs/formidable/submissions/submission-actions) does. You could use it to tell an applicant they've been approved.
 
 Use conditions to choose which change. **Status** is the new one and **Previous status** is the old one. "Status is Approved" runs for any change to Approved. Add "Previous status is Pending" to run only when it was Pending before.
 
-Saving the change also runs **Submission Updated** workflows, first. **Submission Created or Updated** workflows run once. To stop all of them, turn off **Run workflows** on the submission's page.
+Saving the change also runs **Submission updated** workflows, first. **Submission created or updated** workflows run once. To stop all of them, turn off **Run workflows** on the submission's page.
 
 ## Send an email
 
 | Setting | What it is |
 | --- | --- |
-| **Recipients** | Who gets it, as **To**, **Cc** or **Bcc**. Each can be an address, a member, everyone in a role, or a **form field**. |
+| **Who gets it** | People to send it to, as **To**, **Cc** or **Bcc**. Each can be an address, a member, everyone in a role, or a **form field**. |
 | **From name**, **From email** | Leave these blank to use the site's webmaster name and address. The name can include answers. The address can't, because emails that claim to come from a visitor are usually rejected. |
 | **Reply-to** | Where replies go. Use `{field:email}` to reply to the visitor. You can have up to five addresses. Invalid ones are left out. |
 | **Subject** | Can include answers, such as `{field:HANDLE}`. If it's blank, the form's name is used. |
@@ -65,7 +65,7 @@ A **form field** recipient has to be one of these, so visitors can't make your s
 
 - a choice field that uses **Recipients**;
 - a choice field that uses **Members**;
-- a field with **Allow as Workflow Recipient** turned on.
+- a field with **Let workflows email this address** turned on.
 
 See [Email notifications](/docs/formidable/automation/email-notifications) for an example.
 
@@ -148,8 +148,8 @@ Sends the submission to a mailing list or CRM, or posts a message in Slack or Te
 | Setting | What it is |
 | --- | --- |
 | **Connection** | Which saved connection to use. |
-| **Where It Goes** | The list, audience or kind of record to add to. Pick it from the menu, or type its ID. |
-| **Field Mapping** | Which form field fills in which of the service's fields. |
+| **Where it goes** | The list, audience or kind of record to add to. Pick it from the menu, or type its ID. |
+| **What to send** | Which form field fills in which of the service's fields. |
 
 You can use `email`, `name`, `first_name`, `last_name`, `phone` and `company` with any service. Formidable translates them to the service's own names. For anything else, choose **Other** and start typing. The service's own fields are suggested, and you're told which ones it needs and nothing fills yet. HubSpot doesn't say which it needs, so check the [workflow log](/docs/formidable/automation/workflow-log) after the first run.
 
@@ -192,9 +192,9 @@ To choose by an answer, add a workflow for each person with a condition, such as
 
 ## Email whoever is dealing with it {#tell-your-team}
 
-To tell people when they're given a submission, add a workflow with the event **Submission Assigned** and choose **Send an email**. Add a recipient of the type **Assigned, mentioned or handed to**, and pick **Whoever it's assigned to**.
+To tell people when they're given a submission, add a workflow with the event **Submission assigned** and choose **Send an email**. Add a recipient of the type **Assigned, mentioned or handed to**, and pick **Whoever it's assigned to**.
 
-For notes, use the event **Mentioned in a Note** and pick **Whoever the note mentions**.
+For notes, use the event **Mentioned in a note** and pick **Whoever the note mentions**.
 
 These work in the subject and the message:
 
@@ -210,7 +210,7 @@ These work in the subject and the message:
 {submission_cp_url}
 ```
 
-You can use **Whoever it's assigned to** with other events too, such as **Submission Status Changed**.
+You can use **Whoever it's assigned to** with other events too, such as **Submission status changed**.
 
 ## Would this run?
 

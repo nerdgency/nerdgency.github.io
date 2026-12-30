@@ -53,7 +53,7 @@ Scripts on your own site don't need a key. They can:
 
 - read any form;
 - submit a form, by sending the CSRF token as an `X-CSRF-Token` header or a `csrf_token` field. The token is in the form's JSON as `submit.csrf_token`, or use ExpressionEngine's `{csrf_token}`;
-- read submissions, if the logged-in member has **View submissions**. Turn on **Configuration › API › Members Read Their Own Submissions** to let every member read their own.
+- read submissions, if the logged-in member has **View submissions**. Turn on **Configuration › API › Members can read their own submissions** to let every member read their own.
 
 Formidable recognises your site from the browser's `Sec-Fetch-Site` header, which has to be `same-origin` or `none`. Subdomains don't count as the same site. Older browsers are checked by `Origin` or `Referer`. Programs that aren't browsers can fake these headers, but they'd still need the CSRF token or a member's session.
 
@@ -147,7 +147,7 @@ If it works, you get `201 Created` with `data.submission` (`id` and `handle`) an
 
 If a form is [handed from one person to the next](/docs/formidable/submissions/hand-offs), `GET forms/{handle}` has only the first person's part, and that's all a submission can answer. The response's `waiting_for` says who's next.
 
-Use the `formidable_handoff` value from their link for the next part. It needs **Submit forms**:
+Use the `formidable_handoff` value from their link for the next part. It needs **Send forms**:
 
 ```text title="Requests"
 GET  …&endpoint=forms/camp/handoffs/{token}

@@ -19,8 +19,8 @@ Added in 1.3.
 
 You need the **Set up entry workflows** and **Manage forms** [permissions](/docs/formidable/control-panel/permissions).
 
-1. On the form's **Workflows** tab, choose **Add Workflow**.
-2. Set **Action** to **Create or update an entry**, and choose a channel.
+1. On the form's **Workflows** tab, choose **Add workflow**.
+2. Set **What it does** to **Create or update an entry**, and choose a channel.
 3. Choose what fills each of the entry's fields.
 4. Check it on the **Preview** tab, then save.
 
@@ -46,8 +46,8 @@ If you don't choose anything for the title, the submission's name is used. The U
 
 There are two ways to check entries before they appear:
 
-- **Approve the submission.** Set **Event** to **Submission Action**, add the condition *Submission action is Approve*, and set the entry's status to **Open**. There's no entry until someone presses Approve. You need an Approve [action](/docs/formidable/submissions/submission-actions) on the form.
-- **Approve the entry.** Set **Event** to **Submission Created** and keep the status **Closed**. The entry is waiting in the channel for an editor to open.
+- **Approve the submission.** Set **When it runs** to **Submission action**, add the condition *Submission action is Approve*, and set the entry's status to **Open**. There's no entry until someone presses Approve. You need an Approve [action](/docs/formidable/submissions/submission-actions) on the form.
+- **Approve the entry.** Set **When it runs** to **Submission created** and keep the status **Closed**. The entry is waiting in the channel for an editor to open.
 
 The **Submit an Event** [blueprint](/docs/formidable/building-forms/blueprints) is set up the first way. Choose your channel on its **Make the entry** workflow, fill in the fields and switch it on.
 
@@ -77,7 +77,7 @@ If ExpressionEngine refuses the entry, usually because a required field is empty
 Formidable remembers which entry each submission made, for each channel. If a workflow runs again for the same submission, it changes that entry instead of making another.
 
 - Only the fields you've filled in on the workflow change. Anything else an editor has done to the entry is kept.
-- To keep the entry matching the submission, use the **Submission Created or Updated** event.
+- To keep the entry matching the submission, use the **Submission created or updated** event.
 - If someone deletes the entry, it isn't made again. To make a new one, choose **Run again** in the workflow log.
 - If the form doesn't store submissions, every run makes a new entry.
 

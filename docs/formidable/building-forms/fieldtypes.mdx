@@ -24,14 +24,14 @@ To add a whole form to an entry, use the [Formidable Form](/docs/formidable/disp
 
 ### Text {#text}
 
-One line of text. **Maximum Length** sets the most characters allowed.
+One line of text. **Maximum length** sets the most characters allowed.
 
-| Setting (under **Limits and Options**) | What it does |
+| Setting (under **Limits and options**) | What it does |
 | --- | --- |
-| **Character Counter** | Shows how much of the Maximum Length has been used, such as "23 of 100 characters". You need to set a Maximum Length first. |
+| **Character counter** | Shows how much of the maximum length has been used, such as "23 of 100 characters". You need to set a maximum length first. |
 | **Format** | Only accepts a Canadian postal code, a US ZIP code, a UK postcode or your own pattern. |
 | **Pattern** | Your own [regular expression](https://www.regular-expressions.info/quickstart.html), such as `[A-Z]{2}-[0-9]{4}` for `AB-1234`. The whole answer has to match it. |
-| **Message When It Doesn't Fit** | What the visitor sees if their answer is refused. Postal codes have a message already. With your own pattern, say what you expect. |
+| **Message when it doesn't fit** | What the visitor sees if their answer is refused. Postal codes have a message already. With your own pattern, say what you expect. |
 
 People can type a postal code any way they like. Formidable tidies it before saving, so `m5v3l9` becomes `M5V 3L9`. It checks that the code looks right, not that the address exists.
 
@@ -39,25 +39,25 @@ The counter needs `formidable.js`, which the form tag adds for you. To style it,
 
 ### Textarea {#textarea}
 
-Several lines of text. It can have a **Character Counter**, as [Text](#text) does.
+Several lines of text. It can have a **Character counter**, as [Text](#text) does.
 
 ### Email {#email}
 
-An email address. New Email fields come with the `email` rule, which checks the address on the server. Turn on **Allow as Workflow Recipient** if a workflow should email this address.
+An email address. New Email fields come with the `email` rule, which checks the address on the server. Turn on **Let workflows email this address** if a workflow should email this address.
 
-To catch typing mistakes, turn on **Ask for It Twice** under **Confirmation**. The form isn't accepted if the two addresses differ. Only the first is saved.
+To catch typing mistakes, turn on **Ask for it twice** under **Confirmation**. The form isn't accepted if the two addresses differ. Only the first is saved.
 
 ### Telephone {#tel}
 
 A phone number. Phones show their number pad for it. Any format is accepted unless you add a rule, such as `startsWith`.
 
-Turn on **International Numbers** under **Phone Number** to add a list of countries:
+Turn on **International numbers** under **Phone Number** to add a list of countries:
 
 - Visitors pick a country and type the number as they would at home, or type the full number starting with `+`.
 - The number is checked against that country's rules. This can't tell you whether anyone actually has the number.
 - It's saved in full, such as `+14165550123`, which is what text message and CRM services need.
 
-**Starting Country** is the one selected at first. Numbers you already have don't change.
+**Country to start with** is the one selected at first. Numbers you already have don't change.
 
 ### URL {#url}
 
@@ -65,7 +65,7 @@ A web address. Add the `url` rule to check it.
 
 ### Password {#password}
 
-Hides what's typed on screen. Turn on **Encrypt Stored Value** on the **Advanced** tab to protect the saved answer too. It can be asked for twice, like Email.
+Hides what's typed on screen. Turn on **Encrypt answers** on the **Advanced** tab to protect the saved answer too. It can be asked for twice, like Email.
 
 ### Number {#number}
 
@@ -93,9 +93,9 @@ A tick box beside a statement, such as "I agree to the [privacy policy](https://
 
 | Setting (under **Consent**) | What it does |
 | --- | --- |
-| **Statement** | What the visitor agrees to. You can use HTML, such as a link to your policy. If it's blank, the field's name is used. |
-| **Agreed value**, **Not agreed value** | What's saved when it's ticked or not. The defaults are `Agreed` and `Not agreed`. |
-| **Record IP address** | Also saves the visitor's IP address. This is off by default, because an IP address is personal data. |
+| **What they agree to** | What the visitor agrees to. You can use HTML, such as a link to your policy. If it's blank, the field's name is used. |
+| **Answer when it's ticked**, **Answer when it isn't** | What's saved when it's ticked or not. The defaults are `Agreed` and `Not agreed`. |
+| **Keep their IP address** | Also saves the visitor's IP address. This is off by default, because an IP address is personal data. |
 
 When someone ticks the box, Formidable saves the statement as it was worded then, a fingerprint of it, and the time. If you reword it later, earlier records don't change. You can see the record on the submission's page.
 
@@ -103,7 +103,7 @@ A Consent field is never ticked in advance. Turn on **Required** if visitors hav
 
 ### Name {#name}
 
-Boxes for first and last name. Under **Name** you can add **Title**, **Middle name** and **Suffix**, change the labels, and choose the **Required parts**. When the field is required, that's first and last name unless you change it.
+Boxes for first and last name. Under **Name** you can add **Title**, **Middle name** and **Suffix**, change the labels, and choose the **Parts that must be filled in**. When the field is required, that's first and last name unless you change it.
 
 The answer is saved as one name, such as `Ada Lovelace`. The parts are saved too:
 
@@ -113,7 +113,7 @@ The answer is saved as one name, such as `Ada Lovelace`. The parts are saved too
 
 ### Address {#address}
 
-Boxes for **Street address**, **Address line 2**, **City**, **State / Province**, **Postal code** and **Country**. Under **Address** you can choose which to show, change the labels, and choose the **Required parts**. When the field is required, that's street, city and postal code unless you change it.
+Boxes for **Street address**, **Address line 2**, **City**, **State / Province**, **Postal code** and **Country**. Under **Address** you can choose which to show, change the labels, and choose the **Parts that must be filled in**. When the field is required, that's street, city and postal code unless you change it.
 
 The answer is saved on one line, such as `1 Main St, Springfield, IL 62701, United States`. The parts work the same way as a Name's, such as `{field:HANDLE:city}` in an email.
 
@@ -135,7 +135,7 @@ The value is in the page's HTML, and anyone can edit it before submitting. Don't
 
 ### File {#file}
 
-A file upload. Under **File**, choose the ExpressionEngine **upload destination**, a subfolder if you want one, and whether to allow several files. Cloud storage works too, through an ExpressionEngine file adapter.
+A file upload. Under **File**, choose the ExpressionEngine **upload directory**, a subfolder if you want one, and whether to allow several files. Cloud storage works too, through an ExpressionEngine file adapter.
 
 - The upload destination decides which file types and sizes are allowed. Change them in **Files › Upload Directories**.
 - Uploads appear in ExpressionEngine's file manager like any other file.
@@ -163,7 +163,7 @@ A start and an end date, such as for a booking or a leave request.
 
 | Setting (under **Date Range**) | What it does |
 | --- | --- |
-| **Earliest Date**, **Latest Date** | The first and last days allowed. Use a date such as `2026-07-01`, `today`, or a time from today such as `+2 weeks` or `-3 days`. |
+| **Earliest date**, **Latest date** | The first and last days allowed. Use a date such as `2026-07-01`, `today`, or a time from today such as `+2 weeks` or `-3 days`. |
 | **Shortest**, **Longest** | How many days, counting the first and last. One night away is 2 days. |
 | **Start date Label**, **End date Label** | Labels for the two boxes, such as *Arrive* and *Leave*. |
 
@@ -241,7 +241,7 @@ On a phone, the choices are stacked under each statement. A Matrix can't go in a
 
 Choices that visitors put in order. They can drag them or use the buttons beside each one. Without JavaScript, they get a dropdown for each position.
 
-Under **Options**, add choices from [any source](#where-choices-come-from). Set **How Many to Rank** to ask for only the top few, or leave it blank to rank them all.
+Under **Options**, add choices from [any source](#where-choices-come-from). Set **How many to rank** to ask for only the top few, or leave it blank to rank them all.
 
 Nothing is ranked until the visitor moves a choice or selects **Keep this order**. If the field is **Required**, they have to fill every position.
 
@@ -254,7 +254,7 @@ A Ranking can't go in a repeating section.
 | Source | Choices are |
 | --- | --- |
 | **Manual** | Typed on the field, each with a value and a label. |
-| **Number Range** | A range of numbers. |
+| **Number range** | A range of numbers. |
 | **Built-in list** | Countries, languages, U.S. states, Canadian provinces and territories, states and provinces of the U.S., Canada and Australia together, days of the week, weeks of the year, or months. You choose what's saved and what's shown, such as a country's code or its name. |
 | **Your lists** | A list from **Registry › Lists**, which several forms can share. |
 | **Entries**, **Categories**, **Members**, **Roles** | Content from your site. The choices update when it does. |
@@ -266,7 +266,7 @@ You can leave out choices you don't want. Manual, Recipients, built-in and numbe
 
 ### Choices that depend on another field
 
-One field's choices can depend on another field's answer, such as showing only the chosen country's states. Set **Depends On** under the second field's **Options**. Then:
+One field's choices can depend on another field's answer, such as showing only the chosen country's states. Set **Depends on** under the second field's **Options**. Then:
 
 - For **Manual** choices, use the **Parent** column to say which answer each choice belongs to. Separate several with commas. A choice with no parent always shows.
 - The **States & Provinces** built-in list already knows each state's country, by code (`CA`) and by name (`Canada`).
@@ -291,14 +291,14 @@ A heading, paragraph or other content between fields. It's shown exactly as writ
 
 Shows people everything they've answered, so they can check it before they send it. Put it on the last page of a form. Added in 1.3.
 
-Each page has a **Change** link. After a change, **Back to Review** goes straight back.
+Each page has a **Change** link. After a change, **Back to review** goes straight back.
 
 | Setting | What it does |
 | --- | --- |
-| **Pages to Show** | Tick the pages to go over. None ticked shows them all. |
-| **Leave Out Unanswered Questions?** | Off shows them as "Not answered", so people can see what they skipped. |
-| **What to Say for No Answer** | Your own words instead of "Not answered". |
-| **Show Answers to Encrypted Fields?** | Off says "Answered" instead. |
+| **Pages to show** | Tick the pages to go over. None ticked shows them all. |
+| **Leave out questions without an answer** | Off shows them as "Not answered", so people can see what they skipped. |
+| **What to say when there's no answer** | Your own words instead of "Not answered". |
+| **Show encrypted answers** | Off says "Answered" instead. |
 
 - Passwords are never shown. Neither are questions that weren't asked because of a condition.
 - It stores nothing, and isn't in emails or exports.
@@ -347,13 +347,13 @@ Visitors don't see it on the form. It's given when the form is sent, and it neve
 | **Digits** | How many digits to fill with zeros. Four gives `0042`. |
 | **Start at** | The first number. You can raise it later, but lowering it does nothing. |
 
-**Show it to the visitor** by putting its handle in the form's **Success Message** or a workflow email:
+**Show it to the visitor** by putting its handle in the form's **Success message** or a workflow email:
 
 ```text
 Thanks. Your reference is {field:reference}.
 ```
 
-It's also in the submissions list, exports, the submissions tag and the [JSON API](/docs/formidable/headless/json-api). To see it first in the list, put it in the form's **Submission Name**.
+It's also in the submissions list, exports, the submissions tag and the [JSON API](/docs/formidable/headless/json-api). To see it first in the list, put it in the form's **Name of each submission**.
 
 **To number only some submissions**, give the field a condition, such as *Kind is Business*.
 

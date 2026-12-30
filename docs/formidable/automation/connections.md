@@ -48,14 +48,14 @@ You can **test** a connection from the Connections screen before you use it.
 ## HubSpot {#hubspot}
 
 1. In HubSpot, open **Development › Keys › Service keys** and create a key with the `crm.objects.contacts.write` scope.
-2. Paste it into the connection's **Access Token**. A token from an older private app works too.
-3. Leave **API Version** on **2026-09**, and test the connection.
+2. Paste it into the connection's **Access token**. A token from an older private app works too.
+3. Leave **API version** on **2026-09**, and test the connection.
 
 HubSpot stops supporting its older API, v3, in September 2027. Connections made before Formidable 1.3 stay on v3 until you change them, because the new version is stricter: if your HubSpot account makes a contact property required and the form doesn't send it, HubSpot refuses the contact.
 
 To move an older connection:
 
-1. Open the connection, choose **2026-09** under **API Version** and save.
+1. Open the connection, choose **2026-09** under **API version** and save.
 2. Send the form once.
 3. Look at the [workflow log](/docs/formidable/automation/workflow-log). If HubSpot refused the contact, the log says which property is missing. Add it to the workflow's field mapping, then choose **Run again**.
 
@@ -63,9 +63,9 @@ To move an older connection:
 
 ## Dotdigital {#dotdigital}
 
-Leave **API Version** on **v3**. The list's ID goes in the workflow. Dotdigital used to call lists address books, and their IDs haven't changed.
+Leave **API version** on **v3**. The list's ID goes in the workflow. Dotdigital used to call lists address books, and their IDs haven't changed.
 
-Connections made before Formidable 1.3 stay on v2, which Dotdigital has deprecated. To move one, choose **v3** under **API Version**, save, send the form once and look at the [workflow log](/docs/formidable/automation/workflow-log). Your workflows don't need changing.
+Connections made before Formidable 1.3 stay on v2, which Dotdigital has deprecated. To move one, choose **v3** under **API version**, save, send the form once and look at the [workflow log](/docs/formidable/automation/workflow-log). Your workflows don't need changing.
 
 ## Campaign Monitor {#campaign-monitor}
 
@@ -77,7 +77,7 @@ In Brevo, open **Settings › SMTP & API › API Keys** and create a key. If you
 
 - The list is optional. Without one, the contact is saved and isn't on any list. To use several, type their IDs with commas between them.
 - Anything other than a name, email or phone number goes into a contact attribute, which has to exist in Brevo already.
-- Brevo only takes phone numbers with their country code. Turn on **International Numbers** on the Telephone field.
+- Brevo only takes phone numbers with their country code. Turn on **International numbers** on the Telephone field.
 - Someone who has unsubscribed in Brevo stays unsubscribed.
 
 ## ActiveCampaign {#activecampaign}
@@ -94,7 +94,7 @@ In ActiveCampaign, open **Settings › Developer** and copy the **URL** and **Ke
 1. Go to [api.slack.com/apps](https://api.slack.com/apps) and create an app for your workspace.
 2. Open **Incoming Webhooks** and switch it on.
 3. Choose **Add New Webhook to Workspace**, and pick the channel.
-4. Copy the address into the connection's **Webhook Address**, save, and test it. The test doesn't post anything.
+4. Copy the address into the connection's **Webhook address**, save, and test it. The test doesn't post anything.
 
 Each address posts in one channel. For another channel, add another webhook and make a connection for it.
 
@@ -102,7 +102,7 @@ Each address posts in one channel. For another channel, add another webhook and 
 
 1. In Teams, open the menu beside the channel and choose **Workflows**.
 2. Pick the template that posts to a channel when a webhook request is received, and follow its steps.
-3. Copy the address it gives you into the connection's **Webhook Address**, and save.
+3. Copy the address it gives you into the connection's **Webhook address**, and save.
 4. Send the form once. Teams can't be tested without posting.
 
 Teams accepts a message before it posts it, so the workflow log can say it worked when nothing appears. If that happens, look at the workflow's run history in Teams.
@@ -128,14 +128,14 @@ Salesforce can take a few minutes to recognise a new app.
 
 1. Go to **My Applications** on [Constant Contact's developer site](https://app.constantcontact.com/pages/dma/portal/) and create an application. Choose **Authorization Code Flow** and **Long Lived Refresh Tokens**.
 2. In Formidable, create the connection and copy the address shown under **Connect**. Add it to your application as its **Redirect URI**, exactly as it is.
-3. Copy the application's **API Key** and **App Secret** into the connection, and save.
+3. Copy the application's **API key** and **App Secret** into the connection, and save.
 4. Press **Connect to Constant Contact**, sign in and approve it. You can then go back to the connection and test it.
 
 You only do this once. If you change the API key or secret, press **Connect** again. If you move the site to a new address, update the Redirect URI first.
 
 ## Older Salesforce and Constant Contact connections {#access-tokens}
 
-Before Formidable 1.3, you pasted an **Access Token** for these two. Those connections still work, but only until the token runs out, which is within a day for Constant Contact and often two hours for Salesforce. To fix one for good, follow the steps above on the connection you already have. Your workflows don't need to change.
+Before Formidable 1.3, you pasted an **Access token** for these two. Those connections still work, but only until the token runs out, which is within a day for Constant Contact and often two hours for Salesforce. To fix one for good, follow the steps above on the connection you already have. Your workflows don't need to change.
 
 [Health checks](/docs/formidable/control-panel/configuration#health-checks) name the connections that still use a pasted token.
 

@@ -16,7 +16,7 @@ You'll find it in the **Special** group.
 
 ## What it can calculate
 
-Choose one of these on the field's **Computation** tab:
+Choose one of these on the field's **Calculation** tab:
 
 | Calculate | Example | Result |
 | --- | --- | --- |
@@ -25,7 +25,7 @@ Choose one of these on the field's **Computation** tab:
 | The time between two dates | from `{birthday}` to Today, in years | 34 |
 | A date moved | `{start_date}` plus 30 days | 2026-11-10 |
 
-Refer to fields by handle, in braces. **Insert field** adds one for you. **Depends on** lists the fields the calculation uses.
+Refer to fields by handle, in braces. **Insert field** adds one for you. **Uses** lists the fields the calculation uses.
 
 ### Text
 
@@ -49,7 +49,7 @@ Formidable checks the formula when you save it. It won't save one with an unknow
 
 ### Dates
 
-**The time between two dates** can be in days, weeks, months, years, hours or minutes. Only complete months and years are counted, the way you'd count an age. **Count both ends** adds a day, so 1 to 3 October is 3 days.
+**The time between two dates** can be in days, weeks, months, years, hours or minutes. Only complete months and years are counted, the way you'd count an age. **Count the first and last day** adds a day, so 1 to 3 October is 3 days.
 
 **A date moved** adds or subtracts days, weeks, months or years. If the day doesn't exist in the new month, the last day is used, so 31 January plus a month is the end of February.
 
@@ -67,7 +67,7 @@ New Computed fields are hidden on the form. Turn on **Show on the form** to disp
 
 ## When the calculation changes
 
-Changing a calculation doesn't change submissions you already have. The form shows a notice with a **Recalculate** button if you want to update them. You can also run **Recalculate computed answers** from [Utilities](/docs/formidable/control-panel/utilities), or use the command line for a large form:
+Changing a calculation doesn't change submissions you already have. The form shows a notice with a **Recalculate** button if you want to update them. You can also run **Recalculate computed fields** from [Utilities](/docs/formidable/control-panel/utilities), or use the command line for a large form:
 
 ```bash
 php system/ee/eecli.php formidable:recalculate --form=order

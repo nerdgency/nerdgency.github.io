@@ -17,15 +17,15 @@ Every form has spam protection and security checks from the start. This page exp
 
 | Protection | On by default | What it does | Settings |
 | --- | --- | --- | --- |
-| **Honeypot** | Yes | Adds a hidden text box. People can't see it, but bots fill it in and are refused. | **Enable honeypot** on the form or in **Configuration › Forms › Spam protection**. It's called `formidable_hp`. Rename it with `honeypot=`. |
-| **JavaScript honeypot** | No | Adds a box that a script fills in. Bots that don't run JavaScript are refused. | **Enable JavaScript honeypot**. It's called `_formidable_js_ok`. Rename it with `honeypot_js=`. |
+| **Honeypot** | Yes | Adds a hidden text box. People can't see it, but bots fill it in and are refused. | **Honeypot** on the form or in **Configuration › Forms › Spam protection**. It's called `formidable_hp`. Rename it with `honeypot=`. |
+| **JavaScript honeypot** | No | Adds a box that a script fills in. Bots that don't run JavaScript are refused. | **JavaScript honeypot**. It's called `_formidable_js_ok`. Rename it with `honeypot_js=`. |
 | **Rate limit** | Yes, 5 per 60 seconds | Limits how many submissions one IP address can send. | **Configuration › Forms › Spam protection**, or `$config['formidable_rate_limit']` and `$config['formidable_rate_window']`. `0` turns it off. |
 | **Duplicate detection** | Yes, 30 seconds | Ignores the same answers sent again from the same IP address. The visitor still sees the success message. | **Configuration › Forms › Spam protection**, or `$config['formidable_duplicate_window']`. `0` turns it off. |
 | **CAPTCHA** | No | Adds a **Captcha** (ExpressionEngine's own), **Turnstile** or **hCaptcha** field. | Add the field to the form. Turnstile and hCaptcha need a [connection](/docs/formidable/automation/connections). |
 
 Keep the rate limit on. Without it, a form that emails visitors could be used to send spam.
 
-Bots see the same response as everyone else. The **Forms** screen shows how much spam each form has caught as **Spam Count**. To keep your own record, use the [`formidable_spam_caught`](/docs/formidable/extending/hooks) hook. Formidable doesn't save the IP addresses.
+Bots see the same response as everyone else. The **Forms** screen shows how much spam each form has caught in the **Spam** column. To keep your own record, use the [`formidable_spam_caught`](/docs/formidable/extending/hooks) hook. Formidable doesn't save the IP addresses.
 
 ## What's built in {#built-in-to-every-form}
 
@@ -38,7 +38,7 @@ You don't need to set these up:
 - **Return URLs.** `return=` only works for your own site and any you've allowed in `$config['formidable_return_hosts']`. Others go to the site index.
 - **Uploads.** If a submission has an error, its files are kept for 15 minutes so the visitor doesn't have to choose them again. Change this with `$config['formidable_upload_quarantine_ttl']`.
 - **Answers in templates.** `{exp:formidable:submissions}` escapes every answer, so HTML or template tags in one can't run.
-- **Encryption.** The workflow log, submission activity and connection details are always encrypted, along with any fields you choose. Altered values are refused. Values from earlier versions still work. Run **Upgrade encrypted answers** on [Utilities](/docs/formidable/control-panel/utilities) to protect them too.
+- **Encryption.** The workflow log, submission activity and connection details are always encrypted, along with any fields you choose. Altered values are refused. Values from earlier versions still work. Run **Update how answers are encrypted** on [Utilities](/docs/formidable/control-panel/utilities) to protect them too.
 - **API keys.** Only a hash is saved. You see the key once, when you create it.
 
 ### Encryption keys
@@ -60,7 +60,7 @@ To change the key later:
    $config['formidable_encryption_key']  = 'the new key';
    $config['formidable_encryption_keys'] = ['the old key'];
    ```
-2. Run **Formidable › Utilities › Re-encrypt under the current key**, or `php eecli.php formidable:rotate-key`. This moves your answers, connection details, workflow log and activity to the new key. You can run it more than once.
+2. Run **Formidable › Utilities › Move to a new encryption key**, or `php eecli.php formidable:rotate-key`. This moves your answers, connection details, workflow log and activity to the new key. You can run it more than once.
 3. When there's nothing left to move, remove the old key from `formidable_encryption_keys`.
 
 ### Answers only you can read
@@ -98,4 +98,4 @@ Entries are kept for 365 days. Change this with `$config['formidable_access_log_
 - Visitors can change **Hidden** fields.
 - Anyone with a submission's handle can see its answers on a page that uses `submission_handle=`. Restrict those pages. See [Front-end editing](/docs/formidable/submissions/front-end-editing).
 - `{exp:formidable:submissions}` lists everyone's submissions. On pages for members, add `member_id="{logged_in_member_id}"`.
-- **Allow as Workflow Recipient** lets visitors choose who your site emails. Only turn it on for fields that need it.
+- **Let workflows email this address** lets visitors choose who your site emails. Only turn it on for fields that need it.

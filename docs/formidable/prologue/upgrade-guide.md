@@ -35,9 +35,41 @@ You don't need to change your templates. After updating, check this:
 - **Dotdigital connections.** They keep using v2, which Dotdigital has deprecated. See [how to move them](/docs/formidable/automation/connections#dotdigital).
 - **Salesforce and Constant Contact connections.** They can now renew their own access, once you've filled in the new settings. Until you do, they work as before. See [Older Salesforce and Constant Contact connections](/docs/formidable/automation/connections#access-tokens).
 - **Workflows that run after a submission action.** Conditions on the submission's status, such as "status is Approved", didn't work after an action like Approve. They do now, so those workflows will start running.
-
-- **Fields linked to the Field Library.** They stopped following the library once you'd saved them on a form. The update reconnects every setting that still matches the library, and from then on library changes reach your forms again. A setting that no longer matches is left as it is, because it might be yours. To follow the library again, open the field, tick the setting under **Linked to Library** on its **Advanced** tab, and save.
+- **Fields linked to the Field Library.** They stopped following the library once you'd saved them on a form. The update reconnects every setting that still matches the library, and from then on library changes reach your forms again. A setting that no longer matches is left as it is, because it might be yours. To follow the library again, open the field, tick the setting under **Linked to the library** on its **Advanced** tab, and save.
 - **Edits are recorded.** Formidable now keeps what an answer was when someone changes it. If your privacy policy or retention rules need it off, set `$config['formidable_answer_history'] = 'n'` before you update. See [What an answer used to be](/docs/formidable/submissions/managing-submissions#history).
+- **Theme parts you've copied.** Formidable's email and signature parts now take their words from the language files, so the Themes page says it has changed them. Your copies still work. Update them only if you want to translate those words.
+
+### Settings with new names {#new-names}
+
+Only the names on the screen changed. Everything you've set stays as it was, and so do your templates and `config.php`.
+
+| Where | It was | Now |
+| --- | --- | --- |
+| **A form** | Return To | Page to go to |
+| | Accept Submissions From, Until | Opens, Closes |
+| | Store Submissions | Keep submissions |
+| | Store Submission Data | Keep the answers |
+| | Submission Name | Name of each submission |
+| | Disable Submit Button While Processing | Switch off the Submit button while sending |
+| | Template Columns | Columns in your grid |
+| | Instructions Position | Where instructions go |
+| **A field** | Encrypt Stored Value | Encrypt answers |
+| | Allow as Workflow Recipient | Let workflows email this address |
+| | Cast Storage To | Store the answer as |
+| | Upload Destination | Upload directory |
+| | Encrypt Uploaded Files | Encrypt uploads |
+| | Agreed Value, Not Agreed Value | Answer when it's ticked, Answer when it isn't |
+| | Templating | Classes and attributes |
+| **A workflow** | Event | When it runs |
+| | Action | What it does |
+| | Recipients | Who gets it |
+| | Field Mapping | What to send |
+| **Configuration** | Rate limit window | Time for that limit |
+| | Duplicate window | Ignore repeats for |
+| | Default Status Name | First status |
+| **Utilities** | Upgrade encrypted answers | Update how answers are encrypted |
+| | Re-encrypt under the current key | Move to a new encryption key |
+| | Run queued workflows | Run waiting workflows |
 
 ## From 1.2.1 to 1.2.2
 

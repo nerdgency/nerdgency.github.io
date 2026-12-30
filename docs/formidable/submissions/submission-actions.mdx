@@ -35,7 +35,7 @@ Edit the form, open **Actions** and choose **New action**. You need the **Manage
 | --- | --- |
 | **Name** | The text on the button. |
 | **Handle** | What templates, the API and conditions call it, such as `approve`. |
-| **Button style** | **Plain**, **Prominent** or **Warning**. |
+| **Button style** | **Plain**, **Stands out** or **Warning**. |
 | **Icon** | Optional. A Font Awesome icon name without `fa-`, such as `circle-check`. |
 
   </Step>
@@ -43,10 +43,10 @@ Edit the form, open **Actions** and choose **New action**. You need the **Manage
 
 | Setting | What it does |
 | --- | --- |
-| **Move to status** | The new status, if any. |
+| **Change the status to** | The new status, if any. |
 | **Set answers** | Pick a field and type its value. You can use `{now}`, `{today}`, `{member_id}`, `{member_name}`, `{member_email}` and `{note}`. For fields with several answers, separate them with commas. |
 | **Assign it to** | Who [has it](/docs/formidable/submissions/managing-submissions#assigning) afterwards: whoever used the action, someone you choose, or nobody. Added in 1.3. |
-| **Run workflows** | Runs the form's **Submission Action** workflows. On by default. |
+| **Run workflows** | Runs the form's **Submission action** workflows. On by default. |
 
   </Step>
   <Step title="Choose what it asks">
@@ -54,16 +54,16 @@ Edit the form, open **Actions** and choose **New action**. You need the **Manage
 | Setting | What it does |
 | --- | --- |
 | **Ask first** | Asks "Are you sure?" You can change this in **Question**. |
-| **Note** | **Don't ask**, **Ask, optional** or **Ask, required**. **Note label** is the box's name, such as *Reason for rejection*. |
+| **Note** | **Don't ask**, **Ask, but they can skip it** or **Ask, and they have to answer**. **Label of the note** is the box's name, such as *Reason for rejection*. |
 
   </Step>
   <Step title="Choose who can use it, and when">
 
 | Setting | What it does |
 | --- | --- |
-| **Offered when** | [Conditions](/docs/formidable/building-forms/conditions) for showing the button, such as *Status is Pending*. |
+| **Only show it when** | [Conditions](/docs/formidable/building-forms/conditions) for showing the button, such as *Status is Pending*. |
 | **Roles** | Who can use it. They also need **Manage submissions**. If you don't tick any, everyone with that permission can. Super Admins always can. |
-| **Offer in bulk** | Adds it to the **With selected** menu in the list of submissions. On by default. |
+| **Use on several at once** | Adds it to the **With selected** menu in the list of submissions. On by default. |
 | **Allow through the API** | Lets an API key use it. Off by default. See [Through the API](#through-the-api). |
 
   </Step>
@@ -78,7 +78,7 @@ When you use an action, Formidable:
 1. checks that you're allowed to, that its conditions are still met, and that a required note was given;
 2. changes the status and answers, and recalculates Computed fields;
 3. records it on the **Notes and activity** tab;
-4. runs the form's **Submission Action** workflows. If the status changed, **Submission Status Changed** workflows run too.
+4. runs the form's **Submission action** workflows. If the status changed, **Submission status changed** workflows run too.
 
 ### In bulk
 
@@ -92,7 +92,7 @@ Activity is kept as long as the submission is. Notes and changed answers are enc
 
 ## With workflows
 
-To run a workflow after an action, choose the **Submission Action** event. Add the **Submission action** condition to limit it to certain actions, such as *Submission action is Reject*.
+To run a workflow after an action, choose the **Submission action** event. Add the **Submission action** condition to limit it to certain actions, such as *Submission action is Reject*.
 
 In the email you can use `{action_name}`, `{action_by}` and `{action_note}`:
 

@@ -32,7 +32,7 @@ A chart of submissions per day in the site's time zone. Hover over a bar for the
 
 The eight newest submissions, with their status, form and time. Click one to open it. Drafts aren't included.
 
-Choose a form from **Show submissions of** to see only its submissions in the list and the chart. **All submissions to…** opens its full list. You need **View submissions** for this.
+Choose a form from **Show submissions to** to see only its submissions in the list and the chart. **All submissions to…** opens its full list. You need **View submissions** for this.
 
 ## Forms
 

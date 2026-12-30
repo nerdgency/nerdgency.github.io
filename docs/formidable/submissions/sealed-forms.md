@@ -15,14 +15,14 @@ If you lose it, the answers can't be recovered by you, your host or Nerdgency. K
 ## Setting it up
 
 1. Turn on [Encrypt Stored Value](/docs/formidable/building-forms/fields#encryption) for each field you want to seal.
-2. On the form's **Settings** tab, open **What's kept**. Under **Sealing Key**, choose **Create a key pair**, then **Download private key**.
+2. On the form's **Settings** tab, open **What's kept**. Under **Sealing key**, choose **Make a pair of keys**, then **Download private key**.
 3. Save the form.
 
 New submissions are now sealed. The private key is made in your browser and never sent to the site.
 
 To use the same key for several forms, choose **Use a key I have** and paste the public key. It has to be a P-256 key.
 
-To seal the answers you already have, run **Utilities › Seal existing answers** or `formidable:answers:seal`. You'll see how many there are before you confirm. This doesn't seal copies of them in the workflow log, submission activity, submission names, exports, emails or backups.
+To seal the answers you already have, run **Utilities › Seal the answers you already have** or `formidable:answers:seal`. You'll see how many there are before you confirm. This doesn't seal copies of them in the workflow log, submission activity, submission names, exports, emails or backups.
 
 ## Reading the answers
 
@@ -51,5 +51,5 @@ Create a new key pair and save the form. New answers use the new key. Keep the o
 
 - Your site can see an answer while it's being submitted.
 - The page that opens answers comes from your site. If you think the site has been hacked, don't use your private key there.
-- Files, signatures, choices and fields without **Encrypt Stored Value** aren't sealed. You can [encrypt uploads](/docs/formidable/building-forms/fields#encrypted-uploads), but the site can read those.
+- Files, signatures, choices and fields without **Encrypt answers** aren't sealed. You can [encrypt uploads](/docs/formidable/building-forms/fields#encrypted-uploads), but the site can read those.
 - It doesn't prove who wrote an answer.

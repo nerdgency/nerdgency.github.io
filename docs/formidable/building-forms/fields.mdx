@@ -16,7 +16,7 @@ Click a field in the builder to edit it. Its settings are on three tabs:
 | --- | --- |
 | **Field** | Label, handle, instructions and default value, then whatever its fieldtype adds, such as **Options** or **File**. |
 | **Rules** | Whether it's required, the rules its answer must follow and whether it must be unique (see [Validation](./validation.mdx)), then when to show, hide or require it (see [Conditions](./conditions.md)). |
-| **Advanced** | **Allow as Workflow Recipient**, **Encrypt Stored Value**, **Cast Storage To**, the Field Library link, and classes and attributes for its label, input and other parts. See [Regions and attributes](/docs/formidable/displaying-forms/regions-and-attributes). |
+| **Advanced** | **Let workflows email this address**, **Encrypt answers**, **Store the answer as**, the Field Library link, and classes and attributes for its label, input and other parts. See [Regions and attributes](/docs/formidable/displaying-forms/regions-and-attributes). |
 
 <Screenshot
   img={require('@site/static/img/screenshots/formidable/field-editor.png')}
@@ -56,13 +56,13 @@ The variables work in the form's JSON (`output="json"`) and the [JSON API](/docs
 
 ## Encryption
 
-Turn on **Encrypt Stored Value** on the **Advanced** tab to encrypt a field's answers in the database. They're readable on a submission's page, in exports, in workflows and through `{exp:formidable:submissions}`. The list of submissions never shows them.
+Turn on **Encrypt answers** on the **Advanced** tab to encrypt a field's answers in the database. They're readable on a submission's page, in exports, in workflows and through `{exp:formidable:submissions}`. The list of submissions never shows them.
 
 You can turn this on at any time. The answers you already have are encrypted too. You can't turn it off again. See [which fieldtypes can be encrypted](./fieldtypes.mdx#which-fields-can-be-encrypted).
 
 ### Encrypted uploads
 
-For files, turn on **Encrypt Uploaded Files** under **File** on a File field. Files are encrypted before they reach the upload directory, so a copy of the folder or a link to the file is useless on its own.
+For files, turn on **Encrypt uploads** under **File** on a File field. Files are encrypted before they reach the upload directory, so a copy of the folder or a link to the file is useless on its own.
 
 - **Control panel:** open files from the submission's page. You need **View encrypted answers**, and each view goes in the [access log](/docs/formidable/submissions/spam-and-security#the-access-log).
 - **Templates:** a file's `{url}` works for an hour, for anyone who has it. Don't cache pages that show one. You can't resize encrypted images with `:resize`.
@@ -75,21 +75,21 @@ You can turn this off later. Files that are already encrypted stay encrypted and
 
 ## Storage casting
 
-**Cast Storage To** saves an answer as a whole number, a decimal or true/false. This also changes how [conditions](./conditions.md) and filters compare it. It isn't available for File, Signature, Multi-select or Checkboxes.
+**Store the answer as** saves an answer as a whole number, a decimal or true/false. This also changes how [conditions](./conditions.md) and filters compare it. It isn't available for File, Signature, Multi-select or Checkboxes.
 
 ## Workflow recipients
 
-**Allow as Workflow Recipient** lets a workflow send email to the address typed in this field, such as for a "send me a copy" option. Only turn it on where you need it, because it lets visitors choose who your site emails. See [Email notifications](/docs/formidable/automation/email-notifications#let-visitors-choose-the-recipient).
+**Let workflows email this address** lets a workflow send email to the address typed in this field, such as for a "send me a copy" option. Only turn it on where you need it, because it lets visitors choose who your site emails. See [Email notifications](/docs/formidable/automation/email-notifications#let-visitors-choose-the-recipient).
 
 ## The Field Library
 
 The Field Library holds fields you use on several forms, such as a phone number or a list of provinces.
 
-- **Formidable › Field Library** lists them and shows how many forms use each. If you run several sites, a field can be **Available To** one site or all of them.
+- **Formidable › Field Library** lists them and shows how many forms use each. If you run several sites, a field can be **Available to** one site or all of them.
 - To use one, choose it from the **Library** tab in the builder's palette.
 - A linked field follows the library. If you change a setting on the form, that setting stops following it. The editor lists your changes, and you can undo any of them.
 - A change replaces the whole setting. If you edit one choice in a list, the form keeps its own copy of the whole list.
 - The handle, layout and conditions always belong to the form. The fieldtype always comes from the library.
-- **Save to Library** adds an ordinary field to the library and links it. **Unlink from Library** keeps the current settings and stops following.
+- **Save to library** adds an ordinary field to the library and links it. **Unlink from the library** keeps the current settings and stops following.
 
 You can't delete a library field while a form still uses it. Changing the library never affects submissions.
