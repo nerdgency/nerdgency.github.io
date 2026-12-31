@@ -31,7 +31,7 @@ Click the section's name in the builder and turn on **Repeats** under **Repeatin
 
 Add fields as usual. Each one is checked, and shown or hidden, separately for each row.
 
-You can use almost any field, such as a receipt for each line of an expense claim, or a name and address for each guardian. You can't use **Matrix**, **Ranking**, **Hidden**, **CAPTCHA** or **Computed** fields. **File**, **Signature**, **Name**, **Address** and **Date Range** can go in one since 1.3.
+You can use almost any field, such as a receipt for each line of an expense claim, or a name and address for each guardian. You can't use **Matrix**, **Ranking**, **Hidden** or **CAPTCHA** fields. **File**, **Signature**, **Name**, **Address**, **Date Range** and **Computed** can go in one since 1.3.
 
   </Step>
   <Step title="Try it">
@@ -54,15 +54,24 @@ Rows are saved in the order the visitor puts them. Without JavaScript, visitors 
 
 Inside a row, conditions use that row's answers. From outside the section, they look at all the rows. See [Conditions in repeating sections](/docs/formidable/building-forms/conditions#repeating-sections).
 
-## Totals
+## Calculations and totals {#totals}
 
-A Computed field outside the section can add up its rows with `sum()`, `count()` and `average()`:
+A [Computed field](/docs/formidable/building-forms/computed-fields#repeating-sections) can go in the section, and is worked out for each row. On a mileage claim, the amount for each trip could be:
 
 ```text
-sum({price}) * 1.2
+{miles} * {rate}
 ```
 
-`count({price})` is the number of rows with a price. See [Computed fields](/docs/formidable/building-forms/computed-fields#numbers).
+Another one, in a different section, adds up the rows. It can add up every row, or only some:
+
+```text
+sum({amount})
+sum({amount}, {billable} = "yes")
+```
+
+You can also skip the field in the rows and use `sum({miles} * {rate})`.
+
+Both change as people type, and are worked out again on the server when the form is sent.
 
 ## The answers
 
@@ -72,7 +81,7 @@ Each field's answer is a list with one entry per row:
 | --- | --- |
 | **Submissions** listing and exports | The rows in one column, separated by `; ` |
 | **Export as CSV, with a line for each row** | Each row on its own line, with the other answers repeated. This is on the Submissions screen of forms with a repeating section. |
-| A submission's page | A table. You can edit, add, remove and move rows. |
+| A submission's page | A table. You can edit, add, remove and move rows. Computed results change when you save. |
 | Emails | `{field:handle}` is the rows separated by commas |
 | Connections | A mapped field is sent as its rows separated by commas |
 | [JSON API](/docs/formidable/headless/json-api) | A list. In the form's JSON, the section has `repeat` with its limits and labels, and its fields have `repeated: true`. |

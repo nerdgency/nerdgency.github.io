@@ -67,6 +67,7 @@ To update, replace the two Formidable folders and choose **Update** on the **Add
 - **Content fieldtype.** Headings, text, notices and pictures between fields, without writing HTML. It's safe for anyone who can edit a form. See [Content](/docs/formidable/building-forms/fieldtypes#content).
 - **Formatted Text fieldtype.** A long answer with bold, italics, links and lists, for an event or a story that becomes an entry. No HTML is saved, so your templates can't print someone else's. Use `{story:html}` to show it formatted. See [Formatted Text](/docs/formidable/building-forms/fieldtypes#formatted-text).
 - **Computed fields that choose.** `if({guests} > 10, 50, 0)`, `min`, `max`, `round`, `floor` and `ceil`, comparing with `and`, `or` and `not`, and `{stay:days}` for the days in a Date Range. See [Numbers](/docs/formidable/building-forms/computed-fields#numbers).
+- **Calculations in each row.** A Computed field can go in a repeating section, such as miles times a rate for each trip. Totals can work something out in each row, with `sum({miles} * {rate})`, and add up only the rows that match, with `sum({amount}, {billable} = "yes")`. `count` and `average` can too. See [In a repeating section](/docs/formidable/building-forms/computed-fields#repeating-sections).
 - **More in a repeating section.** Name, Address, Date Range, File and Signature fields can go in one, such as a receipt for each line of an expense claim. A section can also be shown as a table. See [Repeating sections](/docs/formidable/building-forms/repeating-sections).
 - **Suggested addresses.** People type the start of their address and choose it from a list. It uses your own Google Places, Mapbox, Loqate or Canada Post account, and your key is never in the page. See [Suggesting addresses](/docs/formidable/building-forms/fieldtypes#address-search).
 - **Addresses that fit the country.** Start with a country, suggest countries as people type, and use the labels that country uses, such as *Postcode* and *County*. See [Address](/docs/formidable/building-forms/fieldtypes#address).
@@ -109,6 +110,7 @@ To update, replace the two Formidable folders and choose **Update** on the **Add
 - **Signatures were lost** when a form came back with an error, or when someone edited a submission. The field looked signed, but a blank picture was saved.
 - **A missing signature** switched off the Submit button for 15 seconds.
 - **Datalist** refused an answer that wasn't one of its suggestions.
+- **`count()` in a Computed field** was blank for a field with words in it, such as names. It now counts the rows that were filled in.
 - **Encrypted answers in a repeating section** were kept unencrypted in ExpressionEngine's cache for up to five minutes after an error on the form.
 - **HubSpot refusals.** If HubSpot refused a contact but answered as if all was well, the workflow log said it succeeded. It now says it failed, and why.
 - **Error messages in repeating sections** now name the field and the row, such as "Date (row 2)", instead of `date[1]`.

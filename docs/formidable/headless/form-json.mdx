@@ -42,7 +42,7 @@ A form's JSON describes its pages, fields, choices, rules and conditions, how it
 - `attributes` has the attributes you've added, without `id`, `name` and `value`.
 - `templating` has the theme, `display` (`pages` or `one-at-a-time`), grid width, where instructions go, and the attributes for each part. `templating.columns` is a field's width on the grid.
 - `depends_on` is there if a field's choices depend on another field. Each option then has a `parent` list. Only offer options whose `parent` includes the other field's answer, and those with no `parent`.
-- `computed` has a Computed field's formula, so you can show the result. Any value you send is ignored.
+- `computed` has a Computed field's formula, so you can show the result. Any value you send is ignored. If the formula uses fields in a repeating section, `computed.rows` has the section each one is in.
 - `accepts` has the limits the server checks, such as `earliest`, `latest`, `weekdays`, `closed`, `decimals`, `step`, or the most files. For choices, it's the `fewest` and `most`.
 - `around` has what's shown beside the field, such as a `hint`, or `$` in `affix`.
 - `look` says how choices are drawn: `buttons`, `across` or `rating`.

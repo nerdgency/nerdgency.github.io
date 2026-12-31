@@ -60,10 +60,41 @@ A choice is compared by its saved value, not its label. Capitals don't matter.
 - Fields must contain plain numbers, such as `1234.5` or `-3`. With `1,234` or `three`, the result is blank.
 - If a field is empty, the result is blank. Choose **count as 0** to change that.
 - Dividing by zero gives a blank result.
-- `sum({field})`, `count({field})` and `average({field})` work across the rows of a [repeating section](/docs/formidable/building-forms/repeating-sections), and so do `min({field})` and `max({field})`. Empty rows aren't counted. A field outside a repeating section counts as one row.
 - Results are rounded to the number of decimals you choose, with halves rounded away from zero. You can also set the thousands separator, the decimal point, and text before or after, such as `$` or ` days`. This only changes how the result looks. The saved answer is always a plain number, such as `1234.50`.
 
 Formidable checks the formula when you save it. It won't save one with an unknown field, a mistake in it, or Computed fields that depend on each other in a loop.
+
+#### In a repeating section {#repeating-sections}
+
+Added in 1.3. A Computed field in a [repeating section](/docs/formidable/building-forms/repeating-sections) is worked out for each row, from that row's answers. It can also use fields outside the section, such as one tax rate for the whole form:
+
+```text
+{quantity} * {price} * (1 + {tax_rate} / 100)
+```
+
+For a total, add a Computed field to another section. These go through every row:
+
+| Write | To get |
+| --- | --- |
+| `sum({line_total})` | One field, added up. This also worked before 1.3. |
+| `sum({miles} * {rate})` | A formula worked out in each row, then added up. You don't need a Computed field in the rows. |
+| `sum({line_total}, {billable} = "yes")` | Only the rows that match. The test after the comma works like the one in `if`. |
+| `count({name}, {age} < 18)` | How many rows match |
+| `average({score}, {score} > 0)` | The average of the rows that match |
+
+- Rows that are blank, or only half filled in, are left out. To count a blank as 0 in a half filled in row, choose **count as 0**.
+- If there are rows but none match, `sum` and `count` are 0. `average` is blank.
+- Inside a row, `sum({line_total})` still adds up every row, so `{line_total} / sum({line_total})` is that row's share.
+- `min({field})` and `max({field})` find the smallest and largest in the rows. They take one field, without a test.
+- A total can only go through one repeating section. For two, add the totals together: `sum({travel}) + sum({meals})`.
+- A field outside a repeating section counts as one row.
+
+<Screenshot
+  img={require('@site/static/img/screenshots/formidable/row-calculations.png')}
+  alt="A mileage claim with three trips in a table. Each row has an amount worked out from its kilometres. Below are a total of every trip and a smaller one of the billable trips."
+  caption="An amount in each row, a total, and a total of only the billable trips"
+  captured="ExpressionEngine 7.5.27, demo data"
+/>
 
 ### Dates
 
@@ -76,6 +107,8 @@ You can use date fields, other Computed fields, **Today** or **Now**. Today and 
 ## Showing it
 
 New Computed fields are hidden on the form. Turn on **Show on the form** to display the result. Screen readers announce it when it changes.
+
+In a repeating section, a Computed field that isn't shown is still worked out and saved for each row. The builder lists it under **Hidden fields**, with the name of its section.
 
 ## Using it
 
