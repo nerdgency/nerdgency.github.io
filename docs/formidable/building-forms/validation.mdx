@@ -18,6 +18,8 @@ Fields that are hidden by [conditions](./conditions.md), or on a skipped page or
 
 Turn on **Required** on a field's **Rules** tab. To require it only sometimes, use **Require if** on the same tab. For example, require *Phone* if *Contact me by* is *Phone*.
 
+**Message when it's blank** is what people see if they leave it out. "Choose a session" helps more than "This field is required".
+
 Required fields also get the HTML `required` attribute, so most browsers point them out before the form is sent.
 
 ## Rules
@@ -61,6 +63,15 @@ You can add more ExpressionEngine rules under **Registry › Validation Rules**.
 :::tip Keep the email rule
 `type="email"` only checks the address in the browser, which people can get around. The `email` rule checks it on the server.
 :::
+
+## Limits on some fieldtypes
+
+These have settings of their own, which are checked on the server too:
+
+- **[Dates and times](./fieldtypes.mdx#dates-and-times):** the earliest and latest, the days you're open, closed dates, and times every so many minutes.
+- **[Fields that take several choices](./fieldtypes.mdx#options):** the fewest and most.
+- **[Number and Range](./fieldtypes.mdx#number):** decimal places, and whether it has to match the step.
+- **[File](./fieldtypes.mdx#file):** the most files. The upload destination sets the kinds and the largest size.
 
 ## Choices are checked too
 

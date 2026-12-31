@@ -41,6 +41,35 @@ The counter needs `formidable.js`, which the form tag adds for you. To style it,
 
 Several lines of text. It can have a **Character counter**, as [Text](#text) does.
 
+### Formatted Text {#formatted-text}
+
+A long answer with bold, italics, links and lists. Use it for an event listing, a job post or a story that becomes a channel entry. Added in 1.3.
+
+People get a few buttons above the box. What they paste from a web page or Word keeps its bold, links and lists, and loses everything else.
+
+**No HTML is saved.** The answer is text with a few marks, so a template that prints it can't print someone else's HTML:
+
+```text title="What's saved"
+The **big** show is back. See [our site](https://example.com).
+
+- Doors at 7
+- Starts at 8
+```
+
+To show it formatted:
+
+| Where | Use |
+| --- | --- |
+| [The submissions tag](/docs/formidable/reference/tags/submissions) | `{story:html}`. `{story}` has the marks, and `{story:label}` is only the words. |
+| An email | `{field:story:html}`. `{submission_answers}` shows it formatted too. |
+| A channel entry | Fill a Rich Text field with it. |
+
+- **Let people add links** is on. Links have `rel="nofollow ugc noopener"`, so they do nothing for spammers in search results. Only web and email addresses can be linked.
+- The maximum length counts the marks.
+- Without JavaScript it's an ordinary box, and people can type the marks.
+- In a repeating section, emails and listings show the words without formatting.
+- To style the box, use the class `formidable-rich-area`. The theme part is `control-formatted_text`.
+
 ### Email {#email}
 
 An email address. New Email fields come with the `email` rule, which checks the address on the server. Turn on **Let workflows email this address** if a workflow should email this address.
@@ -50,6 +79,8 @@ To catch typing mistakes, turn on **Ask for it twice** under **Confirmation**. T
 ### Telephone {#tel}
 
 A phone number. Phones show their number pad for it. Any format is accepted unless you add a rule, such as `startsWith`.
+
+Any other phone number can be asked for twice, like Email.
 
 Turn on **International numbers** under **Phone Number** to add a list of countries:
 
@@ -63,17 +94,31 @@ Turn on **International numbers** under **Phone Number** to add a list of countr
 
 A web address. Add the `url` rule to check it.
 
+| Setting (under **URL**) | What it does |
+| --- | --- |
+| **Add https:// when it's left off** | Takes `example.com` as `https://example.com`, instead of refusing it. |
+| **Must be a video** | Only takes a YouTube or Vimeo address. You can watch the video on the submission's page. It isn't loaded until you press **Watch**. |
+
 ### Password {#password}
 
 Hides what's typed on screen. Turn on **Encrypt answers** on the **Advanced** tab to protect the saved answer too. It can be asked for twice, like Email.
 
 ### Number {#number}
 
-A number, saved as a decimal. Set `min`, `max` and `step` in the field's input attributes.
+A number, saved as a decimal. Set the lowest, highest and **Step** under **Limits and options**.
+
+| Setting (under **Number**) | What it does |
+| --- | --- |
+| **Decimal places** | Refuses a number with more than this, or anything that isn't a whole number. |
+| **Has to match the step** | Checks the step on the server too. Otherwise a step is only how far the arrows move. |
+| **Before and after the number** | Shown beside the box, such as `$` or `kg`, and with the answer in emails and printed copies. |
+| **Commas and points** | How the answer is written there, such as `$1,234.50`. |
+
+The saved answer and exports are always the plain number, such as `1234.5`, so a spreadsheet can add them up.
 
 ### Range {#range}
 
-A slider, saved as a number. It goes from 0 to 100 unless you set `min`, `max` and `step`.
+A slider, saved as a number. It goes from 0 to 100 unless you change it. Turn on **Show the value** to show the number as it moves, with the lowest and highest at each end. It has the same settings as [Number](#number).
 
 ### Color {#color}
 
@@ -117,7 +162,27 @@ Boxes for **Street address**, **Address line 2**, **City**, **State / Province**
 
 The answer is saved on one line, such as `1 Main St, Springfield, IL 62701, United States`. The parts work the same way as a Name's, such as `{field:HANDLE:city}` in an email.
 
-Name and Address can't go in a repeating section.
+| Setting (under **Address**) | What it does |
+| --- | --- |
+| **Country to start with** | Already filled in, for people to change. An address with nothing but this country counts as blank. |
+| **Suggest countries** | Lists the countries that match as people type. |
+| **Labels that fit the country** | Asks for a *State* and *ZIP code* in the United States, a *Province* in Canada, a *County* and *Postcode* in the United Kingdom, and so on. Labels you've typed yourself stay. It never changes what has to be filled in. |
+| **Suggest addresses** | Finds addresses as people type. See below. |
+| **Only look in these countries** | Where suggested addresses can be. |
+
+#### Suggesting addresses {#address-search}
+
+People type the start of their address, choose it from a list, and the rest is filled in. They can change any of it, or ignore the list. In the UK they can type a postcode and pick their house, if your service is Loqate.
+
+1. Add a [connection](/docs/formidable/automation/connections#address-search) to Google Places, Mapbox, Loqate or Canada Post AddressComplete.
+2. Choose it under **Suggest addresses** on the field.
+
+:::note Privacy
+After three letters, what people type is sent to the service you chose. Say so in your privacy policy. This is true even if the field is encrypted, because encryption only protects what you save.
+:::
+
+- Your site asks the service, not the visitor's browser. So your key is never in the page, and the [rate limit](/docs/formidable/submissions/spam-and-security) stops anyone from running up your bill. Each IP address can look up 20 times as often as it can send a form.
+- If the service is down, or there's no JavaScript, it's an ordinary address field.
 
 If you make your own theme, the `control-name` and `control-address` parts loop through `{field_parts}`. Inside the loop you have `{part_label}`, `{part_id}`, `{part_name}`, `{part_value}`, `{part_autocomplete}` and `{if part_required}`. The width is `{part_span}` in quarters or `{part_columns}` in twelfths.
 
@@ -125,13 +190,17 @@ If you make your own theme, the `control-name` and `control-address` parts loop 
 
 A text box with suggestions. Visitors can pick one or type something else.
 
+Turn on **Take several** under **Options** to let them add more than one, like tags. Each is saved separately, so the answer is a list. **Fewest choices** and **Most choices** set how many.
+
 ### Hidden {#hidden}
 
 A value the visitor doesn't see, such as a campaign code or part of the URL (`{segment_3}` as its [default](/docs/formidable/building-forms/fields#default-values)).
 
 :::caution Visitors can change hidden fields
-The value is in the page's HTML, and anyone can edit it before submitting. Don't rely on it for anything important.
+The value is in the page's HTML, and anyone can edit it before submitting. Don't rely on it for anything important, unless you keep it out of the page.
 :::
+
+Turn on **Keep it out of the page** for a price or a note for your staff. The value isn't in the page at all, and whatever a visitor sends for it is ignored. The **Default value** is saved when the form is sent. A [Computed](/docs/formidable/building-forms/computed-fields) field that uses it is worked out then too, so its total can't be shown on the form.
 
 ### File {#file}
 
@@ -143,11 +212,45 @@ A file upload. Under **File**, choose the ExpressionEngine **upload directory**,
 - When someone edits a submission on your site, they see its files and can untick any they want to remove. See [Front-end editing](/docs/formidable/submissions/front-end-editing).
 - Workflows can attach uploads to emails.
 
+| Setting (under **File**) | What it does |
+| --- | --- |
+| **Most files** | The most someone can upload here. |
+| **Say what's allowed** | Puts the limits under the field, such as "Up to 3 files. PDF or JPG. Up to 5 MB each." They come from the upload destination. |
+| **Drop area** | A box to drop files on, with a list of what's been chosen and a button to remove each one. |
+| **Make photos smaller** | Shrinks big photos in the visitor's browser before they're sent, so they upload faster. Don't rely on it as a limit. |
+| **Remove hidden details from photos** | Takes out where and when a photo was taken. It's done on the server, for JPEG, PNG and WebP. HEIC photos and videos keep theirs. |
+| **Delete it once it's been sent on** | See below. |
+
+The drop area and smaller photos need JavaScript. Without it, it's an ordinary file box.
+
 You can also [encrypt uploads](/docs/formidable/building-forms/fields#encrypted-uploads).
+
+#### Don't keep the file {#delete-after-sending}
+
+Turn on **Delete it once it's been sent on** if the file only has to reach someone's inbox, such as a passport scan. Once the form's workflows have finished, the file is deleted from your site. The submission says "Deleted after sending" and the file's name.
+
+Make sure a workflow sends it, such as an email with **Attach files** on. The file is kept if:
+
+- the form has no workflows
+- a workflow failed, until you run it again and it works
+- the [queue](/docs/formidable/automation/workflows) is on and the workflow log is off, because Formidable can't tell when they've finished
 
 ## Dates and times
 
-These use the browser's own date and time pickers. [Conditions](/docs/formidable/building-forms/conditions) and filters compare dates by day, so "on or after the 3rd" includes 3 pm on the 3rd. To start with the current date or time, use `{current_time}` as the default, with the [format for that field](/docs/formidable/building-forms/fields#default-values).
+These use the browser's own date and time pickers. [Conditions](/docs/formidable/building-forms/conditions) and filters compare dates by day, so "on or after the 3rd" includes 3 pm on the 3rd. To start with the current date or time, use `today` or `now` as the default. `+1 week` works too.
+
+| Setting | What it does |
+| --- | --- |
+| **Earliest allowed**, **Latest allowed** | A date such as `2026-07-01`, `today`, or some time from now such as `+3 months` or `-3 days`. For a time, use the 24-hour clock, such as `09:00`. |
+| **Times to offer** | Every 5, 10, 15, 20, 30 or 60 minutes. Other times are refused. |
+| **Open on** | The days of the week people can choose. |
+| **Closed dates** | Dates people can't choose, one to a line. `12-25` is every year, and `2026-12-24 to 2027-01-02` is a run of days. |
+
+A browser's date picker can't hide the days you're closed. So the field says which days are open, and tells people as soon as they choose one that isn't.
+
+:::note Limits are now checked on the server
+Before 1.3, only the browser checked the earliest and latest dates. Now they're checked when the form is sent, through the API as well.
+:::
 
 ### Date {#date}
 
@@ -166,12 +269,14 @@ A start and an end date, such as for a booking or a leave request.
 | **Earliest date**, **Latest date** | The first and last days allowed. Use a date such as `2026-07-01`, `today`, or a time from today such as `+2 weeks` or `-3 days`. |
 | **Shortest**, **Longest** | How many days, counting the first and last. One night away is 2 days. |
 | **Start date Label**, **End date Label** | Labels for the two boxes, such as *Arrive* and *Leave*. |
+| **Open on** | The days of the week it can start and end on. Other days can fall in between. |
+| **Closed dates** | Dates that can't be part of it. |
 
 If someone fills in only one of the dates, they're asked for the other.
 
 The answer is saved as `2026-07-01 to 2026-07-05`. In an email, use `{field:HANDLE:start}` and `{field:HANDLE:end}` for the dates, and `{field:HANDLE:days}` for the number of days.
 
-A Date Range can't go in a repeating section, and [Computed](#computed) fields can't use its dates.
+A [Computed](#computed) field can use the number of days, such as `{stay:days} * {rate}`.
 
 ### Time {#time}
 
@@ -189,39 +294,41 @@ A week of the year in ISO 8601 format, saved as `2026-W42`.
 
 Select, Multi-select, Checkboxes, Radio Buttons, Rating, Scale, Image Choice and Image Choices all have an **Options** heading, where you set their choices.
 
+Checkboxes, Multi-select, Image Choices and a Datalist that takes several can have a **Fewest choices** and **Most choices**. The field says "Choose 2 to 3", then counts them. To make people choose at all, turn on **Required** too.
+
 ### Select {#select}
 
-One choice from a dropdown.
+One choice from a dropdown. For a long list, such as countries, turn on **Let people search**. They type part of a choice to find it. Without JavaScript it's an ordinary dropdown.
 
 ### Multi-select {#multiselect}
 
-Several choices from a list.
+Several choices from a list. With **Let people search** on, people find each one by typing, and what they've chosen is shown above the box with a button to remove it.
 
 ### Checkboxes {#checkboxes}
 
-A tick box for each choice. Visitors can tick more than one.
+A tick box for each choice. Visitors can tick more than one. **Show as buttons** and **How many across** work as they do for Radio Buttons.
 
 ### Radio Buttons {#radio}
 
-A list where visitors pick one choice.
+A list where visitors pick one choice. **Show as buttons** draws each as a button, which suits a few short choices such as Yes and No. **How many across** sets how many go in a row. On a phone it's never more than two.
 
 ### Rating {#rating}
 
-Stars, from 1 to 5 unless you change the range under **Options**. Conditions and filters treat the answer as a number, so you can look for *4 or more*.
+Stars, from 1 to 5 unless you change the range under **Options**. **Shown as** changes them to hearts, thumbs up or numbers. Conditions and filters treat the answer as a number, so you can look for *4 or more*.
 
 Change the colours with the `--formidable-rating-on` and `--formidable-rating-off` CSS properties. Keep a contrast of at least 3:1 against the background.
 
 ### Scale {#scale}
 
-A row of numbered buttons, from 0 to 10 unless you change it. Use it for questions like "How likely are you to recommend us?" Explain what each end means in the field's instructions. The answer is treated as a number, like a Rating.
+A row of numbered buttons, from 0 to 10 unless you change it. Use it for questions like "How likely are you to recommend us?" **Words at the low end** and **Words at the high end** say what each end means, such as "Not at all likely" and "Very likely". The answer is treated as a number, like a Rating.
 
 `--formidable-scale-accent` sets the colour of the chosen button.
 
 ### Image Choice {#image_choice}
 
-One choice from a set of picture cards. Under **Options**, type each choice's value and label, then use **Choose image** to pick or upload a picture. Pictures only work with **Manual** choices. A choice without a picture shows its label.
+One choice from a set of picture cards. Under **Options**, type each choice's value and label, then use **Choose image** to pick or upload a picture. Pictures only work with **Manual** choices. A choice without a picture shows its label. **Description** is a line under the label, and **How many across** sets how many go in a row.
 
-You can style the cards with these CSS properties: `--formidable-image-choice-accent` for the chosen card, `--formidable-control-line` for the edge of the others, and `--formidable-image-choice-size` for the width. In your own markup, `{image}` is the picture's address.
+You can style the cards with these CSS properties: `--formidable-image-choice-accent` for the chosen card, `--formidable-control-line` for the edge of the others, and `--formidable-image-choice-size` for the width. In your own markup, `{image}` is the picture's address and `{description}` is the line under the label.
 
 ### Image Choices {#image_choices}
 
@@ -254,15 +361,29 @@ A Ranking can't go in a repeating section.
 | Source | Choices are |
 | --- | --- |
 | **Manual** | Typed on the field, each with a value and a label. |
-| **Number range** | A range of numbers. |
-| **Built-in list** | Countries, languages, U.S. states, Canadian provinces and territories, states and provinces of the U.S., Canada and Australia together, days of the week, weeks of the year, or months. You choose what's saved and what's shown, such as a country's code or its name. |
+| **Number range** | A range of numbers, or of times, such as 9:00 to 17:00 every 30 minutes. |
+| **Built-in list** | [A list that comes with Formidable](#built-in-lists). |
 | **Your lists** | A list from **Registry › Lists**, which several forms can share. |
 | **Entries**, **Categories**, **Members**, **Roles** | Content from your site. The choices update when it does. |
 | **Recipients** | Names for the visitor to choose from, each with email addresses they can't see. See [Let visitors choose the recipient](/docs/formidable/automation/email-notifications#let-visitors-choose-the-recipient). |
 
 To select a choice in advance, tick it in the **Default** column.
 
+**Copy into Manual** turns any built-in list or range into choices you can change. They stop following the list.
+
 You can leave out choices you don't want. Manual, Recipients, built-in and number-range choices are checked when the form is submitted, so visitors can't send anything else.
+
+### Built-in lists
+
+| Kind | Lists |
+| --- | --- |
+| **Places** | Countries, continents, U.S. states, Canadian provinces and territories, and states and provinces of several countries together |
+| **Dates and times** | Days of the week, weeks of the year, months, time zones |
+| **Survey answers** | Agreement, satisfaction, how often, importance, likelihood |
+| **About people** | Languages, age ranges, employment |
+| **About business** | Currencies, company sizes, industries |
+
+You choose what's saved and what's shown, such as a country's code or its name. **States and provinces** has the U.S., Canada and Australia, and you can add the UK, Germany, France, Italy and the Netherlands.
 
 ### Choices that depend on another field
 
@@ -286,6 +407,14 @@ What the visitor writes is saved as their answer. Conditions can check what was 
 ### HTML {#html}
 
 A heading, paragraph or other content between fields. It's shown exactly as written, including scripts, so only let people you trust edit it.
+
+### Content {#content}
+
+A heading, some text, a notice, a picture or a line between fields, made without writing HTML. Added in 1.3.
+
+Add blocks under **What it shows** and drag them into order. **Insert an answer** shows something people have already typed, such as "Thanks, Ann". A **Notice** can be information, good news, a warning or a problem.
+
+Nothing in it can run a script or a template tag, so it's safe for anyone who can edit a form. That's the difference from [HTML](#html). It asks nothing and stores nothing. To change how it looks, use the classes that start with `formidable-content` and `formidable-notice`.
 
 ### Review {#review}
 
@@ -387,6 +516,8 @@ php system/ee/eecli.php formidable:references:give --form=applications
 ### Signature {#signature}
 
 A box to sign with a mouse, trackpad or finger. You can set its size, pen width and colours, and whether signatures are saved in the submission or as files in an upload destination.
+
+Turn on **Can be typed instead** for people who can't draw one. They press **Type it instead** and type their name, which is saved as a picture like a drawn one.
 
 Signing needs JavaScript. Without it, visitors see a short message instead.
 

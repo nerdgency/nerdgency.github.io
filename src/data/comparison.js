@@ -59,7 +59,7 @@ export const groups = [
       ['Multi-page forms', yes(), yes(), yes(), `${D}/building-forms/multi-page-forms`],
       ['Pages without JavaScript', no('Shows every page at once'), yes('If you turn off its JavaScript honeypot'), unknown(), `${D}/building-forms/multi-page-forms`],
       ['Show or hide by an answer', yes('Fields, sections and pages'), unknown(), yes('Fields'), `${D}/building-forms/conditions`],
-      ['Rows people can add', yes('Any fields'), partly('A table of text, menus and checkboxes'), unknown(), `${D}/building-forms/repeating-sections`],
+      ['Rows people can add', yes('Nearly any field, files too'), partly('A table of text, menus and checkboxes'), unknown(), `${D}/building-forms/repeating-sections`],
       ['Calculations', yes(), unknown(), partly('Order totals'), `${D}/building-forms/computed-fields`],
       ['Signatures', yes(), unknown(), unknown(), `${D}/building-forms/fieldtypes#signature`],
       ['Choices from entries, members and categories', yes(), yes(), yes(), `${D}/building-forms/fieldtypes`],

@@ -235,11 +235,12 @@ A form's **Report** tab covers the last 7 days, 30 days, 12 weeks or 12 months:
 - **Submissions over time** by day, week or month. Point at a bar for its number, or choose **Show as a table**.
 - **By status**, using the status each submission has now.
 - **Workflow runs** that succeeded, failed or were skipped. The [workflow log](/docs/formidable/automation/workflow-log) only keeps 30 days unless you change `formidable_workflow_log_days`, so longer periods may be incomplete. The tab tells you if so.
-- **Answers** to each field with choices:
+- **Answers** to each field with choices or numbers:
   - Select, Checkboxes, Radio Buttons and other fields with **Options** show how many people picked each choice, and what share of the answers that is. When people can pick more than one, the shares add up to more than 100%. The 15 most picked are shown if there are more.
   - Rating and Scale also show the average.
   - [Matrix](/docs/formidable/building-forms/fieldtypes#matrix) fields show a table with a row for each statement.
   - [Ranking](/docs/formidable/building-forms/fieldtypes#ranking) fields show each choice's average position, how often it came first and how many people ranked it.
+  - Number, Range and Computed fields show the average, lowest, highest and total, and how many answers were in each group, such as 0 to 10.
 
 The answers come from the newest 5,000 submissions in the period. Encrypted fields aren't counted.
 

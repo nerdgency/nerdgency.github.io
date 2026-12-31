@@ -138,12 +138,13 @@ The base path for the page links.
 
 ### Answers
 
-Each field has four variables. For a field with the handle `colour`:
+Each field has five variables. For a field with the handle `colour`:
 
 | Variable | What it is |
 | --- | --- |
 | `{colour}` | The answer. Several answers are joined with `, `. |
 | `{colour:label}` | The choice's label instead of its value, or a file's name |
+| `{colour:html}` | The same, ready to print. A [Formatted Text](/docs/formidable/building-forms/fieldtypes#formatted-text) answer has its bold, links and lists, and others keep their line breaks. Added in 1.3. |
 | `{colour:name}` | The field's name, such as "Favourite colour" |
 | `{colour:values}…{/colour:values}` | Loops through the answers, with `{value}` and `{label}` |
 
@@ -160,13 +161,13 @@ To show every answer, use the `{answers}` loop:
 </dl>
 ```
 
-It also has `{answer_handle}` and `{answer_value}`.
+It also has `{answer_handle}`, `{answer_value}` and `{answer_html}`.
 
 **File fields** work like ExpressionEngine's own. Use `{cv}` for the URL, `{cv wrap="link"}`, `{cv:resize width="200"}`, or a pair such as `{cv}{url} ({file_size:human}){/cv}`. `{cv:label}` is the file's name. For [encrypted uploads](/docs/formidable/building-forms/fields#encrypted-uploads), `{url}` works for an hour and `:resize` doesn't work.
 
 ### Escaping
 
-Answers and `{name}` are escaped, so any HTML or template tags a visitor types won't run.
+Answers and `{name}` are escaped, so any HTML or template tags a visitor types won't run. In `{colour:html}`, the only HTML is Formidable's own.
 
 ## Pagination
 

@@ -221,6 +221,7 @@ export function HookList() {
 const FIELDTYPE_BLURBS = {
   text: ['Aa', 'A single line of text.'],
   textarea: ['¶', 'Several lines of text.'],
+  formatted_text: ['𝐁', 'A long answer with bold, links and lists.'],
   email: ['@', 'An email address, checked on the server.'],
   tel: ['☏', 'A phone number, with the phone keypad on mobile.'],
   url: ['↗', 'A web address.'],
@@ -252,7 +253,8 @@ const FIELDTYPE_BLURBS = {
   image_choices: ['▣▣', 'Several choices from pictures.'],
   matrix: ['▦', 'Statements on one scale (Likert).'],
   ranking: ['1·2', 'Choices put in order of preference.'],
-  html: ['</>', 'Content between the fields.'],
+  html: ['</>', 'Your own HTML between the fields.'],
+  content: ['H¶', 'Headings, text and pictures between the fields.'],
   review: ['✓≡', 'Everything answered so far, to check before sending.'],
   captcha: ['?!', "ExpressionEngine's CAPTCHA."],
   turnstile: ['☁', 'Cloudflare Turnstile.'],

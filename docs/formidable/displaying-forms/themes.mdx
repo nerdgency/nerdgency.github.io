@@ -166,6 +166,8 @@ Your own `_control` doesn't replace Default's `_control-textarea`, because the m
 
 "Other, please specify", asking for an email or password twice, and international phone numbers add a second input. Their parts are `_extra-other`, `_extra-confirm` and `_extra-country`. The field's own input goes at `{field_control}`. The second one uses `{field_extra_label}`, `{field_extra_id}`, `{field_extra_attributes}` and, for countries, the `{field_extra_options}` loop.
 
+A few settings put something around the control. Their parts are `_hint` (a line saying what the field takes), `_affix` (`$` or `kg` beside a number), `_range` (a slider's value) and `_ends` (words at each end of a Scale). A theme you've copied without them uses Default's. Added in 1.3.
+
 ### What a part can contain
 
 - Formidable's variables, conditionals (`{if}`, `{if:else}`) and the `:bag` modifier. Don't use prefixes. Write `{field_label}`, even if the tag has a `prefix=`.

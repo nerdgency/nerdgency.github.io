@@ -139,6 +139,27 @@ Thanks, {field:first_name|there}. What's your email?
 
 "Thanks, there" is what people see if they haven't given a name. It works in ordinary forms too, and your emails and exports still call the field "Email". See [One question at a time](/docs/formidable/displaying-forms/one-question-at-a-time) and [Questions](/docs/formidable/building-forms/fields#questions).
 
+## Fields that do more
+
+We went through every fieldtype and asked what people work around. Nearly all of them have something new.
+
+- **Receipts, line by line.** Names, addresses, dates, signatures and files can go in a repeating section, and it can be laid out as a table. An expense claim can finally ask for each receipt beside its amount.
+- **Dates you can take.** Allow only the next three months, only weekdays, or times every half hour, and list the days you're closed.
+- **Totals that decide.** `if({guests} > 10, 50, 0)` in a Computed field adds a charge for big groups. There's also `min`, `max` and rounding.
+- **Addresses people don't have to type.** Connect Google Places, Mapbox, Loqate or Canada Post, and they choose theirs from a list. Your key is never in the page.
+- **Better uploads.** Drop files on the form, see what's allowed first, and shrink big photos before they're sent. A passport scan can be emailed to your office and then deleted from the site.
+
+<Screenshot
+  img={require('@site/static/img/screenshots/formidable/receipts-table.png')}
+  alt="A form with three receipts in a table. Each has a date, what it was for, an amount with a dollar sign and a file. Below is a box with bold text and a list, and buttons for formatting."
+  caption="Receipts in a table, and a Formatted Text field"
+  captured="ExpressionEngine 7.5.27, demo data"
+/>
+
+There are two new fieldtypes. **Content** puts headings, text, notices and pictures between your fields, without writing HTML. **Formatted Text** gives people bold, links and lists. It's meant for stories and event listings that end up on your site, so it never saves any HTML. Your templates can't print someone else's.
+
+Long lists can be searched, choices can be buttons, signatures can be typed, and Name and Address can be encrypted. It's all off until you turn it on. See [Fieldtypes](/docs/formidable/building-forms/fieldtypes).
+
 ## An accessibility check in the builder
 
 Formidable's own HTML has always been built for screen readers and keyboards. But a picture with no description, or two fields both called "Phone", can still make a form hard to use, and those are easy to miss.
@@ -206,7 +227,7 @@ And when just one field needs different markup, you no longer have to change its
 - **[Unique answers](/docs/formidable/building-forms/validation#unique)** stop the same email address entering twice, and a form can take [one submission per member](/docs/formidable/building-forms/forms#limits-and-access).
 - **Nine more [blueprints](/docs/formidable/building-forms/blueprints)**, including Expense Claim, Waiver, Time-off Request and Contest Entry.
 - **[Text fields](/docs/formidable/building-forms/fieldtypes#text)** can check postal codes, or a pattern of your own, and show a character count.
-- **The [Report](/docs/formidable/submissions/managing-submissions#reports) tab** shows how many people picked each choice.
+- **The [Report](/docs/formidable/submissions/managing-submissions#reports) tab** shows how many people picked each choice, and the average and total for numbers.
 - **[Honeypots](/docs/formidable/submissions/spam-and-security#caught)** can show a message to anyone they catch by mistake, and change their names every day.
 - **[Show part of a form](/docs/formidable/reference/tags/form#part)** with `part=`, and leave out Formidable's CSS with `include_css="no"`.
 - **For developers**, there are [new hooks](/docs/formidable/extending/hooks), and your add-on can bring its own [workflow actions](/docs/formidable/extending/custom-workflow-actions).
@@ -217,7 +238,7 @@ There are several fixes as well. The [changelog](/docs/formidable/prologue/chang
 
 You need ExpressionEngine 7.5 or later and PHP 8.2 or later. Back up your database, replace the two Formidable folders, then choose **Update** on the **Add-Ons** screen.
 
-Two things to know before you do. Formidable now keeps what an answer was before someone changed it, so check that against your privacy policy. You can turn it off. And `{submission_answers}` now shows labels, which matters if another system reads those emails. The [upgrade guide](/docs/formidable/prologue/upgrade-guide#from-12-to-13) covers both, and what to check afterwards.
+Four things to know before you do. Formidable now keeps what an answer was before someone changed it, so check that against your privacy policy. You can turn it off. `{submission_answers}` now shows labels, which matters if another system reads those emails. The earliest and latest dates you've set are now checked on the server, not only in the browser. And if you collect signatures, look through the ones you have: older versions could save a blank one after an error on the form. The [upgrade guide](/docs/formidable/prologue/upgrade-guide#from-12-to-13) covers all four, and what to check afterwards.
 
 If you don't have Formidable yet, it's in the [ExpressionEngine add-on store](https://expressionengine.com/add-ons/formidable).
 

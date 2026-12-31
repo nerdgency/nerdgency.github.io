@@ -108,4 +108,7 @@ You can also implement these interfaces:
 - `DerivesValueInterface` for a value that's calculated from other fields, like Computed.
 - `FieldtypeVisibilityInterface` for a field that goes in the hidden inputs.
 - `QuarantinesUploadsInterface` for a field that keeps uploads when a submission has errors.
+- `AnswersInHtmlInterface` for an answer that can be shown as HTML, such as `{story:html}`. Escape whatever the visitor typed, template tags too.
+- `GoesInRowsInterface` for a field with several inputs that can go in a repeating section.
+- `SurroundsControlInterface` for a field with a hint, a unit or limits of its own.
 - `FieldtypeTabInterface` for a field with its own settings. They go under a heading of their own on the **Field** tab.

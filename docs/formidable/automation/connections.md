@@ -33,6 +33,7 @@ A **connection** holds the login details for another service. Set it up once on 
 | ActiveCampaign | Workflows | API URL and API key. See [ActiveCampaign](#activecampaign). |
 | Slack | Workflows | A webhook address. See [Slack](#slack). |
 | Microsoft Teams | Workflows | A webhook address. See [Microsoft Teams](#teams). |
+| Google Places, Mapbox, Loqate, Canada Post AddressComplete | The Address fieldtype | A key. See [Address search](#address-search). |
 | Turnstile | The Turnstile fieldtype | Site key and secret key |
 | hCaptcha | The hCaptcha fieldtype | Site key and secret key |
 
@@ -44,6 +45,27 @@ You can **test** a connection from the Connections screen before you use it.
 
 - **In a workflow:** choose **Send to a connection**, then pick the connection, the list or audience, and which form fields to send. Slack and Teams have a message to write instead. See [Workflows](/docs/formidable/automation/workflows#send-to-a-connection).
 - **In a CAPTCHA field:** choose the connection in the Turnstile or hCaptcha field's settings. Different forms can use different ones.
+
+- **In an Address field:** choose the connection under **Suggest addresses**. See [Suggesting addresses](/docs/formidable/building-forms/fieldtypes#address-search).
+
+## Address search {#address-search}
+
+These find addresses as people type one. Each needs your own account, and charges for lookups in its own way, so check its prices first. Added in 1.3.
+
+| Service | Good for | Getting a key |
+| --- | --- | --- |
+| **Google Places** | Anywhere | In the Google Cloud console, switch on **Places API (New)** and make a key. |
+| **Mapbox** | Anywhere | Make an access token in your Mapbox account. |
+| **Loqate** | The UK, where people type a postcode and pick their house. It covers other countries too. | Make a key for Address Capture. |
+| **Canada Post AddressComplete** | Canada, in English and French | Make a key in your AddressComplete account. It looks in one country at a time. |
+
+:::caution Limit the key to your server
+If you limit the key, limit it to your server's IP address, not to your website's address. Your site asks the service, not the visitor's browser.
+:::
+
+What people type is sent to the service, so mention it in your privacy policy. Google's name is shown under its suggestions, because its terms ask for that.
+
+Pressing **Test** looks up one address, which some services count as a search.
 
 ## HubSpot {#hubspot}
 

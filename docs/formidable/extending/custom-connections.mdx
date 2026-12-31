@@ -127,6 +127,39 @@ public function sendMessage(mixed $connection, string $message): void
 
 If the address itself is a secret, extend `Nerdgency\Formidable\App\Connections\ChatConnection`. It has the setting, and keeps the address out of the workflow log. `Slack.php` is a short example.
 
+## Find addresses {#address-search}
+
+For a service that finds addresses, extend `Nerdgency\Formidable\App\Connections\AddressConnection`. It has the API key setting and the **Test** button. Your connection can then be chosen under **Suggest addresses** on an Address field. Added in 1.3.
+
+```php
+/** Matches for what's been typed so far, best first. */
+public function suggest(mixed $connection, string $typed, array $options): array
+{
+    $found = $this->requestJson('GET', 'https://api.example.com/find?' . http_build_query([
+        'q' => $typed,
+        'countries' => implode(',', $options['countries']),
+    ]), [], $this->bearerAuth($this->requireSetting($connection, 'api_key')))['body'];
+
+    return array_map(fn (array $one) => [
+        'id' => $one['id'],
+        'label' => $one['street'],
+        'detail' => $one['city'],
+        'more' => false,
+    ], $found['results'] ?? []);
+}
+
+/** The parts of the one they chose. */
+public function find(mixed $connection, string $id, array $options): array
+{
+    // line1, line2, city, region, postal and country (its two-letter code)
+}
+```
+
+- Set `more` to true for a street or building with several addresses in it. When someone chooses it, `suggest()` is called again with its id in `$options['within']`.
+- `$options` also has `language` and `session`, which is the same for everything one person asks about one address.
+- Return your service's name from `credit()` if its terms say to show it.
+- Throw a `RuntimeException` if the service can't be reached. The field carries on as an ordinary one, and the reason goes in the developer log.
+
 ## Access tokens that run out {#access-tokens}
 
 If the service's tokens run out, add the `Nerdgency\Formidable\App\Connections\RenewsAccess` trait. It keeps the token encrypted, and gets a new one when the old one has run out or is refused. Send with `authorisedJson($connection, $method, $url, $body)` instead of `requestJson()`, and write four methods:

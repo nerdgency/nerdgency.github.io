@@ -39,10 +39,28 @@ You can use numbers, fields, `+ - * /`, brackets and percentages (`15%` is `0.15
 ({subtotal} + {shipping}) * 120%
 ```
 
+You can also use these, which were added in 1.3:
+
+| Write | To get | Example |
+| --- | --- | --- |
+| `if(test, yes, no)` | One of two results | `if({guests} > 10, 50, 0)` |
+| `min(a, b)`, `max(a, b)` | The smallest or largest | `max({total}, 25)` for a smallest charge of 25 |
+| `round(a, 2)` | A rounded number. Leave out the `2` for a whole one. | `round({price} / 3, 2)` |
+| `floor(a)`, `ceil(a)` | The whole number below or above | `ceil({people} / 8)` tables of 8 |
+| `{stay:days}` | The days in a [Date Range](/docs/formidable/building-forms/fieldtypes#date_range) | `{stay:days} * {rate}` |
+
+In a test, compare numbers with `=`, `<>` (not equal), `<`, `<=`, `>` and `>=`. Compare words with `=` and `<>`, in quotation marks. Join tests with `and`, `or` and `not`:
+
+```text
+if({member} = "yes" and {guests} <= 4, 0, {guests} * 15)
+```
+
+A choice is compared by its saved value, not its label. Capitals don't matter.
+
 - Fields must contain plain numbers, such as `1234.5` or `-3`. With `1,234` or `three`, the result is blank.
 - If a field is empty, the result is blank. Choose **count as 0** to change that.
 - Dividing by zero gives a blank result.
-- `sum({field})`, `count({field})` and `average({field})` work across the rows of a [repeating section](/docs/formidable/building-forms/repeating-sections). Empty rows aren't counted. A field outside a repeating section counts as one row.
+- `sum({field})`, `count({field})` and `average({field})` work across the rows of a [repeating section](/docs/formidable/building-forms/repeating-sections), and so do `min({field})` and `max({field})`. Empty rows aren't counted. A field outside a repeating section counts as one row.
 - Results are rounded to the number of decimals you choose, with halves rounded away from zero. You can also set the thousands separator, the decimal point, and text before or after, such as `$` or ` days`. This only changes how the result looks. The saved answer is always a plain number, such as `1234.50`.
 
 Formidable checks the formula when you save it. It won't save one with an unknown field, a mistake in it, or Computed fields that depend on each other in a loop.

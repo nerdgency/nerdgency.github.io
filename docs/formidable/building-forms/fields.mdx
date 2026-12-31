@@ -68,11 +68,25 @@ You can also use your own **Template Variables** (Developer › Templates › Te
 
 The variables work in the form's JSON (`output="json"`) and the [JSON API](/docs/formidable/headless/json-api) too, using the details of whoever makes the request.
 
+You can use `today`, `now` and times from now such as `+1 week` in date and time fields too.
+
+## What the browser can fill in {#autofill}
+
+Someone's browser may already know their name, address or phone number. **Browser can fill in** on the **Field** tab says which of those a field asks for, so it can offer to fill it in. It saves typing, and it's an [accessibility requirement](https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html) for questions about the person themselves.
+
+It's on Text, Textarea, Datalist, Email, Telephone, URL, Number, Date and Select fields. Name and Address fields do it without being asked. Don't use it when the question is about someone else, such as an emergency contact.
+
+## Asking twice {#confirm}
+
+**Ask for it twice** adds a second box, and the form isn't accepted if the two don't match. Use it when a mistake would be hard to notice, such as in a membership number. Only the first is saved. It's on Email, Password, Text, Number and Telephone fields, but not Telephone fields with international numbers.
+
 ## Encryption
 
 Turn on **Encrypt answers** on the **Advanced** tab to encrypt a field's answers in the database. They're readable on a submission's page, in exports, in workflows and through `{exp:formidable:submissions}`. The list of submissions never shows them.
 
-You can turn this on at any time. The answers you already have are encrypted too. You can't turn it off again. See [which fieldtypes can be encrypted](./fieldtypes.mdx#which-fields-can-be-encrypted).
+You can turn this on at any time. The answers you already have are encrypted too. You can't turn it off again.
+
+For a Name, Address or Date Range, each part is encrypted too. See [which fieldtypes can be encrypted](./fieldtypes.mdx#which-fields-can-be-encrypted).
 
 ### Encrypted uploads
 
